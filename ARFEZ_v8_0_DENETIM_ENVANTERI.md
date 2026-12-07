@@ -338,7 +338,7 @@ Tüm kaynaklardan (`CHAD`, `KALANDENETİMLER.md` v7, `A3`, `A4`, `Qwen`, `Z.ai`,
 2. **Faz 1 — Çekirdek Gerçek Depo İnşası (P0/P1 Kod Kapısı):**
    - GitHub deposunda gerçek `arfez/`, `config/thresholds.yaml`, `schemas/`, `tests/` ağacını oluşturun.
    - 7 eksik modülü (`pit_store`, `risk_engine`, `audit_trail`, `scoring_engine`, `backtest_engine`, `forecast_engine`, `execution_adapter`) ve güncellenmiş `EK-G` modüllerini tek bir atomik mimaride (`DBAdapter` + `OutboxWorker` + `CashLedger` + `FillProcessor` + `PortfolioStateStore`) birleştirin.
-   - **Çıkış Kapısı:** Tüm `31 + 1` (`test_min_edge_safety_margin_asymmetric`) + v7 güvenlik testleri gerçek CI `pytest` altında `%100 PASS`, `Bölüm 82` coverage hedefleri tutturulmuş ve gerçek PostgreSQL üzerinde doğrulanmış olmalıdır (`PHASE_1_CORE_ONLY = True`, `LIVE_EXECUTION_ALLOWED = False` korunarak).
+   - **Çıkış Kapısı:** Tüm `31 + 1` (`test_min_edge_safety_margin_asymmetric`) + v7 güvenlik testleri gerçek CI `pytest` altında `%100 PASS`, `Bölüm 82` coverage hedefleri tutturulmuş ve gerçek PostgreSQL üzerinde doğrulanmış olmalıdır (`PHASE_1_CORE_ONLY = True`, `LIVE_EXECUTION_ALLOWED = False` korunarak). 
 3. **Faz 2 — Araştırma Mutabakatı & Walk-Forward / Ablation Kapısı:**
    - `A1` evreni (`41` vs `42` vs `45` vs `46`) ve SEC birincil verilerini mutabık hale getirin; portföy yoğunluğu (`V8-32`) ve `A1 JSON` / `A4` script arşivini tamamlayın.
    - `81A` 4'lü walk-forward ablation (`A/B/C/D`), `100/100` tam çıktı regresyonu ve `MaxDD <= %20`, `PF >= 1.25`, `PPR >= 0.60`, `PBO < 0.50`, `DSR >= 0` koşullarını gerçek PIT veriyle kanıtlayın.

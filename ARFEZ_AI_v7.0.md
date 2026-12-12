@@ -1,7 +1,8 @@
 # ARFEZ AI v7.0 — KANONİK BÜTÜNLEŞİK ANA ŞARTNAME VE TEK DOĞRULUK KAYNAĞI
 
 **Sürüm:** `ARFEZ AI v7.0` (`DOCUMENT_VERSION = 7.0`)  
-**Tarih:** `2026-12-08` *(Tek Ajanlı Sentez ve Doğrulanmış Bütünleşik Konsolidasyon — Tek Kanonik Dosya)*  
+**Resmî Sürüm Tarihi:** `2026-12-08` *(İlk kanonik `v7.0` Tek Ajanlı Sentez ve Bütünleşik Konsolidasyon yayın tarihi — `Bölüm 0.3` ve `DUZELTME_ARFEZ2.md` tabanı)*  
+**Güncel Depo Dosyası ve Denetimli Revizyon Tarihi:** `ARFEZ_AI_v7.0_11122026.md` *(`2026-12-11` / `_11122026`: `EK-O` kapatması, `ENABLE_PYRAMIDING: false` Step 13 / `EK-G.4c` çelişki giderimi, **`P0-01..P0-10` teknik entegrasyon yamaları, `40` senaryoluk analitik/birim sınavı (`EK-O.2`) ve `EK-L VER-08..VER-12` statik/aritmetik doğrulamaları**; resmî sürüm kimliği `v7.0` / `2026-12-08` ve `8` güvenlik/faz kilidi değiştirilmeden korunmuştur; harici `.metadata.json` AI Studio aracı yan çıktısı olup GitHub deposunda yer almaz)*  
 **Çalışma Modeli:** Güncel sentez ve karar ajanı **`Google/Gemini`** olup kendisine sağlanan kanonik şartnameyi, `REV-D` belgelerini ve konsolide teknik raporları tek başına değerlendirir. Yedi ayrı yapay zekâ ajanı yeniden çalıştırılmaz veya zorunlu girdi olarak yeniden talep edilmez; önceki çoklu-ajan belgeleri yalnızca tarihsel köken/arka plan referansıdır.  
 **Kapsam:** `GOOGLEAI_ARFEZ_AI_MASTER_SPEC_v6.2.1_REV-D.md` (`8.924` satır — kanonik gövde, doğrulanan satır düzeyinde korunum) üzerine depodaki **`24`** gerçek kaynak dosyasının (`16` ana/denetim/ortak rapor/tarihsel köken belgesi + `AK-10` gereği aktarılmayan `8` `*_PROMPT.md` dosyası) doğrulanmış konsolidasyonu:
 - `GOOGLEAI_ARFEZ_AI_MASTER_SPEC_v6.2.1_REV-D.md` (`8.924` satır — ana şartname gövdesi)
@@ -225,10 +226,10 @@ Her konuda (ağırlık tablosu, ana döngü şeması, Excel sekmeleri, risk eşi
 | v6.2.1-REV-B | 2026-12-03 | **22 Bağımsız Denetim Bulgusunun (BULGU-001–022) Entegrasyonu:** Birim tutarlılığı (USD/pay), mesafe bazlı `STOP_STRUCTURAL_BREAK` (`D_struct > 1.5·D_ATR`), `Target_blended` + `c_round_trip` tabanlı `Effective_RR_Net`, `R_gain` tabanlı Profit Floor, `tc_util`/`net_ret_adv` rotasyonu, NYSE iş günü cooldown, Bölüm 87 öz-yeterli çekirdek sözleşmeleri ve EK-G düzeltmeleri eklendi. |
 | v6.2.1-REV-C | 2026-12-07 | **Kanonik Tekilleştirme ve İç Tutarlılık Revizyonu (Google & Z.AI REV-C Aşaması):** `80.4` ↔ `EK-F` rejim parametreleri eşlendi; `79.2`/`76.11.7.1` `Effective_RR_Net` tekilleştirildi; `79.1` short yapısal stop mesafe bazlı yapıldı; `EK-F` `TRIM_75_THRESHOLD=85`/`EXIT_THRESHOLD=92` düzeltildi; `76.11.6` `0.62` payda düzeltildi; `LIVE_EXECUTION_ALLOWED` ↔ `PaperTradingGate` ayrımı netleştirildi; `TRIM_25` cooldown `1` iş günü yapıldı; `R_max`/`0.95` kalıntıları temizlendi; `77` `%95`/`%70` ve `78A.5.3` `GrowthLoss` düzeltildi; `77A` Intraday Collar & JSON düzeltildi; `86.2` `tc_util`/`net_ret_adv`, `80A.6`, `EK-E.3.2`, `76.7.1` ve `EK-G` yamalandı. |
 | v6.2.1-REV-D | 2026-12-07 | **Nihai Birleştirme ve Bağımsız Doğrulama Revizyonu:** Orijinal (`v6.2.1-REV-B`), Google `REV-C` (`REV-C-01..13`) ve Z.AI `REV-C` (`RC-01..30`) çalışmaları tek tek doğrulandı. Doğrulanmış Z.AI katkıları (`RC-23` `liquidity_confidence_eod_no_intraday`, `RC-24` 3 koşullu `LIVE_EXECUTION_ALLOWED` kuralı, `RC-25` `PYRAMID_CANDIDATE` erteleme notu) entegre edildi; her iki REV-C'de kalan 5 kalıntı (`76.11.5`/`86` `TC_{i→j}`, `85.1` `ROTATION_CASH_DEFAULT`, `EK-E.1` tablo + Notion `text` artıkları, `EK-E.2.5.3`/`E.3.1` çelişkili statü metni, `EK-G.3` `liquidity_confidence_eod_no_intraday` okuması) giderildi; tüm karar bekleyen noktalar `OWNER_DECISION_REQUIRED` olarak işaretlendi. |
-| v7.0 | 2026-12-08 | **Tek Ajanlı (Google/Gemini) Bütünleşik Konsolidasyon ve Denetimli Kapatma Sürümü:** `GOOGLEAI_ARFEZ_AI_MASTER_SPEC_v6.2.1_REV-D.md` (`8.922/8.924` satır birebir, `2` satır eklemeli) temel alınarak `REV-D` denetim/değişiklik/açık konu belgeleri, `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu` (konsolide teknik kaynak), `ARFEZ_v8_0_DENETIM_ENVANTERI`, `ARFEZ_AJAN_BELGELERI_KONTROL_RAPORU` ve tarihsel köken belgeleri birleştirildi (`24` gerçek girdi kaynağı). 8 güvenlik/faz kilidi (`LIVE_EXECUTION_ALLOWED=false`, `AUTO_EXECUTE_DEFAULT=false`, `PHASE_1_CORE_ONLY=true`, `ENABLE_PYRAMIDING=false`, `ENABLE_ASYMMETRIC_TPSL=false`, `ENABLE_CAPITAL_ROTATION=false`, `ENABLE_S_VOLUME_INST=false`, `ENABLE_S_VALUATION=false`) korundu; aktif kurallar ile `[ORTAK TEKNİK ÖNERİ / REV-E TASLAK — OWNER_DECISION_REQUIRED]` önerileri ayrıştırıldı; `EK-E`'nin durum-bildirici yetkisi tanımlandı ve `EK-I..EK-N` eklendi. |
+| v7.0 | 2026-12-08 *(rev. 2026-12-11 P0)* | **Tek Ajanlı (Google/Gemini) Bütünleşik Konsolidasyon ve P0 Teknik Entegrasyon Sürümü:** `GOOGLEAI_ARFEZ_AI_MASTER_SPEC_v6.2.1_REV-D.md` temel alınarak konsolide kaynaklar birleştirildi; 8 güvenlik/faz kilidi (`LIVE_EXECUTION_ALLOWED=false`, `AUTO_EXECUTE_DEFAULT=false`, `PHASE_1_CORE_ONLY=true`, `ENABLE_PYRAMIDING=false`, `ENABLE_ASYMMETRIC_TPSL=false`, `ENABLE_CAPITAL_ROTATION=false`, `ENABLE_S_VOLUME_INST=false`, `ENABLE_S_VALUATION=false`) ve `null == LOCKED` korundu. **`2026-12-11` P0 Entegrasyonu (`P0-01..P0-10`):** SSOT kural yaşam döngüsü (`76.0`), `W-2026-11-B` kalan `%43` yön faktör formülleri (`78.6–78.8`), `SLIPPAGE_BP = 0.0005` fiyat-orantılı birim tekilleştirmesi (`79.2`), `class_probability` `BULLISH` argmax kapısı (`76.3`, `77`, `78.5`), sektör adaptörlü değerleme + tam `EV→Equity` köprüsü + 4 sektör örneği (`78.3–78.4`), üretici–kör doğrulayıcı–hakem ajan yönetişimi (`76.6`, `76.12`, `87.2`), stop fazları + `Gap_99`/gap-through modeli (`79.1–79.2`, `79A`), kanonik `36/31/34` şema sözleşmesi (`EK-O.1.4`, `77A` `-5.89` düzeltmesi), `12m` OOS istatistiksel uyumluluk türetimi (`81.5.1` + `ODR-11`), `EK-G.3`/`G.4a`/`G.4c` sahte varsayılan & öncelik hatası temizliği ve `40` senaryoluk birleşik sınav (`EK-O.2`) eklendi. |
 
 
-DOCUMENT_VERSION, APP_VERSION, MODEL_VERSION, SCORE_VERSION, DATA_SCHEMA_VERSION, PROMPT_VERSION kimlikleri v3.2-A maddesi uyarınca ayrı izlenir. **v7.0 itibarıyla DOCUMENT_VERSION = 7.0** olarak sabitlenmiştir; `config/thresholds.yaml` temel kilitli sürümü `v6.2.1-REV-D / v7.0-LOCKED` olarak korunur (`OWNER_DECISION_REQUIRED` maddeleri onaylanana kadar ek taslak anahtarlar `null`/kilitlidir). Eski "DOCUMENT_VERSION = 3.3 / 6.2 / 6.2.1-REV-B / 6.2.1-REV-C" ifadeleri tarihsel nottur; aktif hüküm değildir.
+DOCUMENT_VERSION, APP_VERSION, MODEL_VERSION, SCORE_VERSION, DATA_SCHEMA_VERSION, PROMPT_VERSION kimlikleri v3.2-A maddesi uyarınca ayrı izlenir. **v7.0 itibarıyla DOCUMENT_VERSION = 7.0** (resmî sürüm tarihi `2026-12-08`; güncel depo dosya adı `ARFEZ_AI_v7.0_11122026.md`, denetim/revizyon tarihi `2026-12-11`) olarak sabitlenmiştir; `config/thresholds.yaml` temel kilitli sürümü `v6.2.1-REV-D / v7.0-LOCKED` olarak korunur (`OWNER_DECISION_REQUIRED` maddeleri onaylanana kadar ek taslak anahtarlar `null`/kilitlidir). Eski "DOCUMENT_VERSION = 3.3 / 6.2 / 6.2.1-REV-B / 6.2.1-REV-C" ifadeleri tarihsel nottur; aktif hüküm değildir.
 
 ## BÖLÜM 1 — ARFEZ SCORE AĞIRLIK TABLOSU (Tespit 1: Bölüm 8 vs C.3)
 
@@ -3583,6 +3584,39 @@ Bu koşullardan herhangi biri sağlanmazsa, asimetrik mod atomik olarak devre d�
 
 Bu bölüm, sistemin tek doğruluk kaynağıdır. Tüm kanonik eşikler tek tabloda toplanmıştır. Bu dosyada olmayan hiçbir eşik kodda kullanılamaz.
 
+### 76.0. SSOT Kural Yaşam Döngüsü, Parametre Statü Modeli ve Çapraz Referans Ayrımı (`P0-04`)
+
+Dokümandaki aktif kurallar ile taslak/öneri/tarihsel/prototip katmanlarının karışmasını önlemek için her kural, formül ve sayısal parametre tek bir **yaşam döngüsü statüsü** taşır:
+
+| Yaşam Döngüsü Statüsü | Anlamı ve Yürürlük Yetkisi | Sistem Davranışı |
+|---|---|---|
+| `ACTIVE_CANONICAL` | `KISIM VI` + `EK-F` (`REV-D` kilitli) içinde yürürlükte olan bağlayıcı kural/parametre. | Üretim ve doğrulamada doğrudan uygulanır. |
+| `OWNER_DECISION_REQUIRED` | Proje Sahibi / Risk Komitesi imzası bekleyen açık karar (`EK-M`, `ODR-01..ODR-12`). | `null == LOCKED`; kilitli varsayılan korunur, tahmini sayı konmaz. |
+| `APPROVED_INACTIVE` | Tasarım olarak onaylanmış ancak Faz-2/Faz-3 bayrakları (`PHASE_1_CORE_ONLY`, `ENABLE_*`) arkasında kapalı hüküm. | İlgili bayraklar resmi prosedürle açılana kadar `PASSIVE`. |
+| `DRAFT_PROPOSAL` | Denetim/sentez raporlarından gelen, henüz kanonikleşmemiş teknik teklif. | Otomatik kurala dönüştürülmez (`PROPOSAL_ONLY`). |
+| `EXAMPLE_ONLY` | Öğretici sayısal örnek veya senaryo girdisi. | Eşik veya varsayılan sabit olarak kodda kullanılamaz. |
+| `NEEDS_CALIBRATION` | İstatistiksel/sektörel örneklem ile ampirik doğrulama bekleyen hipotez eşik. | Kalibrasyon kanıtı olmadan normatif kabul edilmez. |
+| `HISTORICAL_SUPERSEDED` | `KISIM I–V`, `EK-A..EK-D` veya eski REV sürümlerindeki yürürlükten kalkmış hüküm. | Yalnızca izlenebilirlik içindir; aktif karara giremez. |
+| `SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED` | `EK-G` gömülü referans Python prototipi (depoda çalışan paket/CI yok). | Çalışan yazılım kanıtı sayılmaz (`RUNTIME_UNVERIFIED`). |
+
+**Kanonik Çapraz Referans ve Tekilleştirme Kayıt Defteri (`P0-04`):**
+
+| Parametre / Konu | Eski / Çelişkili veya Taslak Görünüm | Aktif Kanonik Durum (`v7.0`) | Bağlayıcı Kaynak | Statü |
+|---|---|---|---|---|
+| `SLIPPAGE_BP` (`0.0005`) | `79.2` metninde `"USD/pay"` vs `79.1`/`EK-F` `"0.0005 * Entry"` | `SLIPPAGE_BP = 0.0005` (`5 bp` oransal: `0.0005 * reference_price` USD/pay) | `79.1`, `79.2`, `EK-F` | `ACTIVE_CANONICAL` |
+| `class_probability` AL Kapısı | `max(P) >= 65` yalnız güven büyüklüğüne bakıyordu | `argmax == "BULLISH" AND P_BULLISH >= 65` zorunlu | `76.3`, `77`, `78.5` | `ACTIVE_CANONICAL` |
+| `ROUND_UP_REMAINING` (`ceil`) | `79A.4` ve `EK-F`'de `floor` + `ceil` çelişkisi | `Q_remaining < 1` ise `EXIT` (`CLEARING_RULE_BELOW_1_EXIT: true`) | `79A.4`, `EK-F` | `ACTIVE_CANONICAL` |
+| `AK-07` (`0.35`, `6.0σ`, `0.005`, `20`) | Sentez/REV-E taslağındaki önerilen eşikler | `EK-F` içinde `null == LOCKED`; yapısal/PIT/NaN kontrolü aktif | `80A.4`, `EK-F`, `ODR-08` | `OWNER_DECISION_REQUIRED` |
+| `AK-02` (`LCB95 = 0.65`, `EF_MIN`) | Önerilen `0.65` eşiği | `EK-F` içinde `null == LOCKED`; `LIVE_EXECUTION_ALLOWED: false` | `85.1`, `EK-F`, `ODR-02` | `OWNER_DECISION_REQUIRED` |
+| `AK-05` (`HYSTERESIS_CONFIRM_EOD_BARS`) | `1` bar (`REV_D_LEGACY`) vs `2` EOD kapanışı | `null == LOCKED` (eski `1` bar davranışı korunur; `ODR-06`) | `77A`, `EK-F`, `ODR-06` | `OWNER_DECISION_REQUIRED` |
+| `12m OOS` + `t>2.0` + `CI>0.5` | `SHARPE_MIN > 1.0` ile aynı anda `12` ayda matematiksel gerilim | Mevcut eşikler korunur; `N_eff` türetimi ve çözüm seçenekleri açık | `76.1`, `81.5.1`, `ODR-11` | `OWNER_DECISION_REQUIRED` |
+| `EK-G` Magic Numbers (`1.15`, `0.015`, `50M`, `0.999`, `100-0.5*ERS`) | Prototipte sessiz fallback & ters `confidence_score` | Prototip fail-closed temizlendi; `confidence_score = None` | `EK-G.3`, `EK-G.4a`, `EK-J.5` | `ACTIVE_CANONICAL` *(Kod `RUNTIME_UNVERIFIED`)* |
+| Ajan Bütçe Kesim Sırası (`CLAUDE` ilk) | `76.6`/`87.2` doğrulayıcı ajanı ilk sırada kesiyor | Eleştirel doğrulama en son kesilecek rol olmalı (`ODR-12`) | `76.6`, `76.12`, `87.2` | `OWNER_DECISION_REQUIRED` |
+| Değerleme Hipotez Eşikleri (`TV/EV`, `Runway`, `Accruals`) | Denetimlerde önerilen oranlar | Yalnız raporlama şablonunda; eşikler kalibre edilmeden sabitlenmez | `78.3`, `78.4` | `NEEDS_CALIBRATION` / `DRAFT_PROPOSAL` |
+
+> **Kural:** Hiçbir `DRAFT_PROPOSAL`, `EXAMPLE_ONLY` veya `NEEDS_CALIBRATION` değeri (`0.35`, `6.0σ`, `0.005`, `20`, `0.65`, vb.) Proje Sahibi / Risk Komitesi imzası olmadan `ACTIVE_CANONICAL` statüsüne terfi ettirilemez (`null == OWNER_APPROVAL_PENDING → LOCKED`).
+
+
 ### 76.1. Backtest ve İstatistiksel Kabul
 
 | Parametre | Kanonik Değer | Birim | Kural ve Kapsam |
@@ -3655,12 +3689,36 @@ DIR < 60 OR RET < 55 OR CLS < 65 → WAIT
 - RET 55–59 → Çarpan 0.50 uygulanır (pozisyon boyutu %50'ye iner). WAIT üretilmez, ancak ana eşik 60'ın altında olduğu için pozisyon küçültülür.
 - RET ≥ 60 → Çarpan tablosu normal uygulanır (60–64 → 0.50, 65–79 → 0.75, ≥80 → 1.00).
 
-**`class_probability` için kullanılacak sınıf olasılığı (v6.1):**
-- `class_probability` üç sınıfın (BULLISH / BEARISH / NEUTRAL) olasılıklarıdır (toplam = 1).
-- WAIT eşikleri **en yüksek sınıf olasılığına** uygulanır: `max(P_BULLISH, P_BEARISH, P_NEUTRAL) < 65 → WAIT`.
-- Seçilen sınıf (mode) ile en yüksek sınıf olasılığı aynıdır; çünkü sistem en yüksek olasılıklı sınıfı seçer.
+**`class_probability` Kalibrasyon Yeterliliği ve Yön Kapısı Ayrımı (`v6.1 + v7.0 P0-03 Güncellemesi`):**
+- `class_probability` üç sınıfın `(P_BULLISH, P_BEARISH, P_NEUTRAL)` olasılıklarıdır (yüzde cinsinden toplam = `100`, oran cinsinden `1.0`).
+- **1) Kalibrasyon Güven Kapısı (Genel Yeterlilik):** `max(P_BULLISH, P_BEARISH, P_NEUTRAL) < 65` ise model baskın bir sınıf ayrımı yapamıyor demektir → **`WAIT("LOW_CONFIDENCE")`**.
+- **2) Zorunlu Yön Kapısı (`BUY_CANDIDATE` Önkoşulu):** Yüksek sınıf olasılığı **tek başına AL izni vermez**. `BUY_CANDIDATE` (ve `BUY_CANDIDATE (PULLBACK)`) için mutlaka:
+  $$\operatorname{argmax}(P_{\text{BULLISH}},\ P_{\text{BEARISH}},\ P_{\text{NEUTRAL}}) = \text{BULLISH} \quad \text{VE} \quad P_{\text{BULLISH}} \ge 65$$
+  sağlanmalıdır (`DIR >= 60` ve `RET >= 55` eşiklerine ek olarak).
+- **Yasak Durumlar:** En yüksek sınıf `BEARISH` veya `NEUTRAL` ise (ör. `P_BEARISH = 80 >= 65`), kalibrasyon güveni yüksek olsa dahi **hiçbir senaryoda `BUY_CANDIDATE` üretilmez**; açık pozisyon yoksa **`WAIT("CLASS_DIRECTION_NOT_BULLISH")`**, açık pozisyon varsa Bölüm 77 Adım 13 / SAT motoru kuralları uygulanır.
 
-Bölüm 78.5 ve EK-F'deki eşikler bu tabloyla senkronize edilmiştir. Eşikler tek kaynakta (Bölüm 76.3 + EK-F `confidence:` bloğu) tutulur.
+**Kapı Önceliği ve `ARFEZ_Score > 55` ile Birlikte Zorunlu `BUY_CANDIDATE` Koşulu (`Bölüm 77 Adım 8 & 13` + `78.1` ile Tam Uyumlu):**
+- **Sıra 1 (`LOW_CONFIDENCE`):** `CALIBRATED` modda `(DIR < 60) OR (RET < 55) OR (max(class_probability) < 65)` ise sınıfa bakılmaksızın **`WAIT("LOW_CONFIDENCE")`**.
+- **Sıra 2 (`CLASS_DIRECTION_NOT_BULLISH`):** `max(class_probability) >= 65` geçse dahi `argmax(class_probability) != "BULLISH"` ise **`WAIT("CLASS_DIRECTION_NOT_BULLISH")`**.
+- **Sıra 3 (Açık Pozisyon Yok + Yön Skoru Kapısı):** Bölüm 78.1 boşluksuz bantları uyarınca `ARFEZ_Score = 55.0` **`NEUTRAL` (`[45, 55]`)** sınırındadır; standart **`BUY_CANDIDATE`** için **`ARFEZ_Score > 55.0`** (`WEAK_BULLISH (55, 75)` veya `STRONG_BULLISH [75, 100]`) **VE** `DIR >= 60` **VE** `RET >= 55` **VE** `argmax(class_probability) == "BULLISH"` (`P_BULLISH >= 65`) koşulları **aynı anda (AND)** zorunludur. *(İstisna yalnızca Bölüm 77 Adım 13'teki Günlük BEARISH + 1Y/3M BULLISH Ufuk Çelişkisi `BUY_CANDIDATE (PULLBACK)` kuralıdır ve o da `argmax == BULLISH` + `%50` boyut kısıtına tabidir.)*
+
+| Senaryo | `DIR` (`>= 60`) | `RET` (`>= 55`) | `ARFEZ_Score` (`> 55`) | `P_BULLISH` | `P_BEARISH` | `P_NEUTRAL` | `argmax` Sınıfı | `P_BULLISH >= 65` | `max >= 65` | Çıktı Kararı |
+|---|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| Standart Geçiş | `68` (**PASS**) | `65` (**PASS**) | `74.11` (**PASS**) | `72` | `18` | `10` | `BULLISH` (**PASS**) | **PASS** (`72`) | **PASS** (`72`) | **`BUY_CANDIDATE`** |
+| `DIR` Alt Sınırı (`= 60`) | `60` (**PASS**) | `62` (**PASS**) | `64.00` (**PASS**) | `68` | `20` | `12` | `BULLISH` (**PASS**) | **PASS** (`68`) | **PASS** (`68`) | **`BUY_CANDIDATE`** |
+| `DIR` Sınır Altı (`< 60`) | `59` (**FAIL**) | `62` (**PASS**) | `64.00` (**PASS**) | `72` | `18` | `10` | `BULLISH` (**PASS**) | **PASS** (`72`) | **PASS** (`72`) | **`WAIT("LOW_CONFIDENCE")`** *(Sıra 1: `DIR < 60`)* |
+| `RET` Alt Sınırı (`= 55`) | `65` (**PASS**) | `55` (**PASS**) | `61.50` (**PASS**) | `66` | `20` | `14` | `BULLISH` (**PASS**) | **PASS** (`66`) | **PASS** (`66`) | **`BUY_CANDIDATE`** |
+| `RET` Sınır Altı (`< 55`) | `65` (**PASS**) | `54` (**FAIL**) | `61.50` (**PASS**) | `72` | `18` | `10` | `BULLISH` (**PASS**) | **PASS** (`72`) | **PASS** (`72`) | **`WAIT("LOW_CONFIDENCE")`** *(Sıra 1: `RET < 55`)* |
+| `P_BULLISH` Alt Sınırı (`= 65`) | `64` (**PASS**) | `58` (**PASS**) | `60.00` (**PASS**) | `65` | `20` | `15` | `BULLISH` (**PASS**) | **PASS** (`65`) | **PASS** (`65`) | **`BUY_CANDIDATE`** |
+| `P_BULLISH` Sınır Altı (`< 65`) | `68` (**PASS**) | `65` (**PASS**) | `66.00` (**PASS**) | `64` | `22` | `14` | `BULLISH` (**PASS**) | **FAIL** (`64`) | **FAIL** (`64`) | **`WAIT("LOW_CONFIDENCE")`** *(Sıra 1: `max < 65`)* |
+| `BEARISH` Baskın (Yüksek Olasılık) | `68` (**PASS**) | `65` (**PASS**) | `68.00` (**PASS**) | `10` | `80` | `10` | `BEARISH` (**FAIL**) | **FAIL** (`10`) | **PASS** (`80`) | **`WAIT("CLASS_DIRECTION_NOT_BULLISH")`** *(AL yasak)* |
+| `NEUTRAL` Baskın (Yüksek Olasılık) | `68` (**PASS**) | `65` (**PASS**) | `62.00` (**PASS**) | `15` | `15` | `70` | `NEUTRAL` (**FAIL**) | **FAIL** (`15`) | **PASS** (`70`) | **`WAIT("CLASS_DIRECTION_NOT_BULLISH")`** *(AL yasak)* |
+| `BULLISH` Düşük Güven | `68` (**PASS**) | `65` (**PASS**) | `65.00` (**PASS**) | `50` | `30` | `20` | `BULLISH` (**PASS**) | **FAIL** (`50`) | **FAIL** (`50`) | **`WAIT("LOW_CONFIDENCE")`** *(Sıra 1: `max=50<65`)* |
+| `BEARISH` Düşük Güven | `68` (**PASS**) | `65` (**PASS**) | `65.00` (**PASS**) | `35` | `40` | `25` | `BEARISH` (**FAIL**) | **FAIL** (`35`) | **FAIL** (`40`) | **`WAIT("LOW_CONFIDENCE")`** *(Sıra 1: `max=40<65`)* |
+| `ARFEZ_Score == 55.0` Sınır (`<= 55`) | `68` (**PASS**) | `65` (**PASS**) | `55.00` (**FAIL**) | `72` | `18` | `10` | `BULLISH` (**PASS**) | **PASS** (`72`) | **PASS** (`72`) | **`WAIT`** *(77 Adım 13 / 78.1: `55.0` `NEUTRAL` bandında)* |
+| `ARFEZ_Score > 55` Üst Sınır | `60` (**PASS**) | `55` (**PASS**) | `55.10` (**PASS**) | `65` | `20` | `15` | `BULLISH` (**PASS**) | **PASS** (`65`) | **PASS** (`65`) | **`BUY_CANDIDATE`** |
+
+Bölüm 77 (Adım 8 & 13), 78.1, 78.5 ve EK-F'deki eşikler bu tabloyla senkronize edilmiştir (`COLD_START` modunda ise Bölüm 75.2 uyarınca `MANUAL_PORTFOLIO` / `BROKER_CONNECTED` `COLD_START_LOCK` ile `WAIT` üretir; `PAPER` `COLD_START_RISK_PCT = 0.005` ile sanal çalışır). Eşikler tek kaynakta (Bölüm 76.3 + EK-F `confidence:` bloğu) tutulur.
 
 
 ### 76.4. Risk Motoru
@@ -3745,10 +3803,12 @@ Günlük $50 LLM bütçesi aşağıdaki öncelik sırasına göre dağıtılır:
 3. **DEEPSEEK** (Nicel doğrulama) — %20 ($10)
 4. **CLAUDE** (Mimari denetim) — %10 ($5)
 
-**Bütçe aşımı kuralı (v6.1):**
-- Bütçe %80'e ulaştığında uyarı üretilir (Bölüm 7.1).
-- Bütçe %100'e ulaştığında yeni çağrı durur. İlk durdurma sırası (kritik risk analizleri manuel onayla muaf): CLAUDE → DEEPSEEK → GEMINI → KIMI.
-- Her ajan çağrısının token/maliyet/süre/kalan bütçe değeri `audit_trail.py`'ye yazılır (Bölüm 45, 82 modül 3).
+**Bütçe aşımı ve Aktif Çalışma Modeli Kuralı (`v6.1 + v7.0 P0-07 Birleştirmesi`):**
+- Bütçe %80'e ulaştığında uyarı üretilir.
+- **Tarihsel Çoklu-Ajan Sırası vs Güncel Çalışma Modeli Ayrımı (`P0-07`):**
+  - *Güncel Doküman/Sentez Çalışma Modeli (Tek Sağlayıcı Sınırı):* Sistem şu aşamada **tek sağlayıcılı (`Google/Gemini`) rol-izoleli 3 katmanlı akış** (`1. Üretici`, `2. Kör Doğrulayıcı / Red-Team`, `3. Nihai Hakem`) kullanır. **Kritik Ayrım:** Tek sağlayıcı/model ailesi içindeki rol ve bağlam izolasyonu yalnızca iç tutarlılık ve kör kontrol disiplini sağlar; paylaşımlı model ağırlıkları/önyargıları nedeniyle **gerçek bağımsız çoklu-sağlayıcı / çoklu-model doğrulaması SAYILMAZ**. Aynı modelin kendi ilk çıktısını kör kontrol olmadan onaylaması (`self-rubber-stamping`) **YASAKTIR** (bkz. Bölüm 76.12).
+  - *Çoklu Sağlayıcı Gereksinimi & Bütçe Kesim Sırası (`OWNER_DECISION_REQUIRED` — `ODR-12`):* Kritik üretim kararlarında farklı model/sağlayıcı (`KIMI / GEMINI / DEEPSEEK / CLAUDE` vb.) zorunluluğu getirilip getirilmeyeceği ile Faz-1/2 çoklu-sağlayıcı bütçe kesim sırasının (`REV-D` tarihsel `CLAUDE → DEEPSEEK → GEMINI → KIMI` sırası denetimi ilk sırada kestiği için) tersine çevrilmesi **`OWNER_DECISION_REQUIRED` (`ODR-12`)** kapsamındadır; mevcut mimari sahip onayı olmadan sessizce değiştirilmez.
+- Her ajan çağrısının token/maliyet/süre/kalan bütçe değeri ile **kaynak, zaman damgası ve araç erişimi kapsamı** `audit_trail`'e yazılır.
 - Kritik risk analizleri (risk motoru çağrıları) `RISK_ANALYSIS_BUDGET`'ten karşılanır; LLM bütçesi tükense dahi çalışır.
 
 Risk motoru ve Kill Switch kontrolleri bu bütçeden **BAĞIMSIZ** çalışır (Bölüm 74 İlke 5). LLM bütçesi tükense dahi risk kontrolleri kesintisiz çalışır.
@@ -3804,7 +3864,9 @@ Bölüm 38.1'deki eski earnings gap kuralı (Bölüm 41.4 referansı) tarihseldi
 | `available_at` | Zorunlu | alan | Verinin sistem tarafından erişilebilir olduğu ilk zaman (PIT açısından kullanılabilirlik zamanı) |
 | `revision_no` | Zorunlu | alan | Tüm veri |
 | `source` | Zorunlu | alan | Tüm veri |
-| `quality_status` | Zorunlu | alan | Tüm veri (VALID/DELAYED/STALE/MISSING/CONFLICT/INVALID) |
+| `quality_status` | Zorunlu | global | Kayıt/snapshot seviyesinde zorunlu global kalite durumu (`VALID/DELAYED/STALE/MISSING/CONFLICT/INVALID/UNKNOWN`) |
+| `macro_quality_status` | Makro veri için zorunlu (`is_macro=True`) | makro blok | Makro/rejim verileri (`regime`, `s_regime`, `vix`, `sp500_below_sma50`, `nh_nl_negative`, `dxy_spike_2sigma`) için zorunlu blok kalitesi; eksikse `MISSING` döner ve makro veri kabul edilmez |
+| `field_quality` | Zorunlu alt harita | alan | Alan bazındaki kalite durumu haritası (`dict[str, QualityEnum]`; alan/sözlük eksikse sessiz `VALID` sayılmaz → `MISSING`) |
 | Backtest filtresi | `available_at <= decision_time` | kural | Backtest — veri karar anında erişilebilir olmalıdır |
 | Karar akışı filtresi | `available_at <= decision_time` | kural | Bölüm 77 Adım 3 |
 | PIT ihlali | Test GEÇERSİZ | kural | Backtest |
@@ -3820,6 +3882,44 @@ PIT filtresi `available_at <= decision_time` kullanır (veri karar anında eriş
 
 Bölüm 77 Adım 3'teki "Tek alan adı: `available_at`" ifadesi, PIT filtresi için tek kanonik alanın `available_at` olduğunu belirtir; `asof_date` ayrıca zorunludur ancak filtreleme `available_at` üzerinden yapılır. Audit kaydı, veri şeması (`REQUIRED_FIELDS`), PIT filtresi ve testler aynı tanımı kullanır (EK-F `data_quality:` bloğu ile senkron).
 
+**Veri Kalite Doğrulama Hiyerarşisi ve Öncelik Kuralı (`GLOBAL > MACRO > FIELD` — `EK-G.3` `_resolve_quality_status`):**
+1. **Rol ayrımı:** `quality_status` kayıt/snapshot düzeyindeki **global** kalite durumunu; `macro_quality_status` makro veri bloğunun kalite durumunu; `field_quality` (`dict[field, status]`) ise tekil **alan bazındaki** kalite durumunu temsil eder.
+2. **Sıkı öncelik sırası (`GLOBAL > MACRO > FIELD`):**
+   - **Global `quality_status` belirleyicidir:** Global `quality_status` eksikse (`MISSING`) veya `"VALID"` değilse (`INVALID`, `CONFLICT`, `STALE`, `DELAYED`, `UNKNOWN` veya tanımsız değer), alan bazında `field_quality[key] == "VALID"` olsa bile veri **kabul edilmez** ve global durumla reddedilir (sessizce `VALID` sayılmaz).
+   - **Makro kalite (`is_macro=True` — ZORUNLU):** Makro/rejim verileri hisse OHLCV akışından bağımsız makro kaynaklardan (`FRED`/`Treasury`/`CBOE` — aşağıda kaynak mutabakatı) geldiği için `is_macro=True` iken `macro_quality_status` **zorunludur**. Anahtar eksikse veya `None` ise `MISSING` döner ve global + alan kalitesi `VALID` olsa dahi makro veri **kabul edilmez**; `"VALID"` değilse kendi durumuyla (`INVALID`, `CONFLICT`, `STALE`, `DELAYED`, `UNKNOWN`) reddedilir.
+   - **Alan bazlı `field_quality` zorunluluğu:** Global `quality_status == "VALID"` olsa bile `field_quality` sözlüğü veya ilgili alanın `field_quality[key]` girişi yoksa (`None` / anahtar eksik), ilgili alan **otomatik olarak `VALID` kabul edilmez** → `MISSING` döner (`field_quality` `dict` dışı ise `INVALID`).
+3. **Durum ayrımı & değer doğrulama:** `None` (değer yokluğu), `MISSING` (alan veya kalite bilgisi yok), `UNKNOWN` (doğrulanamayan/belirsiz kalite), `STALE` (bayat veri), `DELAYED` (gecikmeli), `CONFLICT` (kaynak çelişkisi) ve `INVALID` (bozuk tip/`NaN`/`Inf`/`<= 0`/geçersiz enum) birbirine karıştırılmaz. Sayısal alanlar sonlu (`isfinite`) kontrolünden geçer (`bool`, `NaN`, `Inf` reddedilir); Boolean alanlarda eksik veri asla `False` varsayılmaz.
+
+**Kalite Hiyerarşisi Doğrulama Senaryoları (`EK-G.5` Prototip Test Tanımları — `SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED` / `RUNTIME_UNVERIFIED`):**
+
+| Senaryo | Girdi Durumu | Beklenen Davranış |
+|---|---|---|
+| Global `VALID` + alan `VALID` | `quality_status="VALID"`, `field_quality[k]="VALID"`, geçerli değer | Diğer kontroller (`isfinite`, `bool` vb.) de geçerliyse veri kabul edilir (`VALID`) |
+| Global `INVALID` + alan `VALID` | `quality_status="INVALID"`, `field_quality[k]="VALID"` | Global kalite önceliğiyle reddedilir (`INVALID`) |
+| Global `STALE` + alan `VALID` | `quality_status="STALE"`, `field_quality[k]="VALID"` | `STALE` politikası uygulanır; sessizce `VALID` sayılmaz (`STALE`) |
+| Global kalite eksik | `quality_status` yok veya `None` (`UNKNOWN` dahil) | Otomatik geçerli kabul edilmez (`MISSING` / `UNKNOWN`) |
+| Alan kalitesi eksik | `quality_status="VALID"`, `field_quality` veya `field_quality[k]` eksik | Otomatik geçerli kabul edilmez (`MISSING`) |
+| Alan `INVALID` | `quality_status="VALID"`, `field_quality[k]="INVALID"` | Alan verisi reddedilir (`INVALID`) |
+| Sayısal değer `NaN` | `quality_status="VALID"`, `field_quality[k]="VALID"`, `NaN` | Reddedilir (`INVALID` — sonlu sayı kontrolü) |
+| Sayısal değer `Infinity` | `quality_status="VALID"`, `field_quality[k]="VALID"`, `±Inf` | Reddedilir (`INVALID` — sonlu sayı kontrolü) |
+| Boolean alan eksik | `quality_status="VALID"`, `field_quality[k]="VALID"`, anahtar yok/`None` | Asla `False` varsayılmaz (`MISSING`, `SAT_DATA_WARNING`) |
+| Makro kalite (`macro_quality_status`) eksik | `quality_status="VALID"`, `field_quality[k]="VALID"`, `macro_quality_status` yok/`None` | Zorunlu makro kalite eksik olduğu için `MISSING` döner; makro veri kabul edilmez (`compute_regime_score` → `None`) |
+| Global ve alan çelişkili | Ör. `CONFLICT`/`STALE` vs `VALID` veya `VALID` vs `STALE`/`INVALID` | `GLOBAL > MACRO > FIELD` önceliği uygulanır |
+
+**Veri Türü Bazlı Kaynak Mutabakatı Sözleşmesi (`P1`):**
+
+| Veri Türü | Birincil Kaynak | İkincil Teyit Kaynağı | Maksimum Zaman Farkı | Fark Toleransı | Çözülemeyen Çelişki Davranışı |
+|---|---|---|---|---|---|
+| Fiyat / OHLCV & Hacim | Borsa resmi akışı (NASDAQ/NYSE SIP) | Kurumsal veri sağlayıcı | EOD: yayın + 4s; Intraday: ≤ 15 dk | Kapanış farkı `≤ %0.20` | `quality_status = "CONFLICT"` → **`WAIT("DATA_QUALITY")`** |
+| Kurumsal Aksiyon (Split/Temettü) | Borsa bildirimi / SEC 8-K | Sağlayıcı corporate-action akışı | Olay günü `T+0` öncesi | Oran veya tutar birebir (`0` sapma) | `CORPORATE_ACTION_GLITCH_DETECTED` → **`HOLD` / `WAIT`** |
+| Bilanço / Temel Veriler | SEC EDGAR (10-Q / 10-K XBRL) | Sağlayıcı normalize tablo | Yayın (`available_at`) anından itibaren | Ana gelir/nakit kalemlerinde `≤ %0.50` | İkincil kaynak reddedilir; XBRL doğrulaması yoksa **`WAIT`** |
+| Makro / Oran / VIX | FRED / Treasury / CBOE resmi | İkincil makro terminali | Yayın takvimi + 1 saat | Seviye farkı `≤ 2 bp` / `%0.5` | `WAIT("DATA_QUALITY")` / muhafazakar rejim kilidi |
+
+**Kurumsal Aksiyonlarda Açık Pozisyon Ölçekleme ve Kontrol Listesi (`P1`):**
+1. **Split / Ters Split (`S = yeni_adet / eski_adet`):** Geçmiş fiyat serisine ek olarak, açık pozisyonun `current_quantity × S`, `initial_quantity × S`, `avg_entry_price / S`, `avg_entry_cost / S`, `initial_stop / S`, `current_stop / S`, `highest_high_since_entry / S`, `profit_floor / S`, `target_price / S` ve `ATR_{14,T_0} / S` alanları **atomik olarak aynı işlemde** ölçeklenir (`P/L` değişmez).
+2. **Özel / Nakit Temettü (`>= %5` veya olağan temettü):** Fiyat bazlı stop/hedef ayarı split-düzeltmeli seriyi bozmaz; toplam elde tutma değeri (`P_hold_value`) `AK-02 F-12` uyarınca nakit temettüyü ekler, günlük sıçrama filtresi (`AK-07`) özel temettüyü sahte glitch saymaz.
+3. **Ticker Değişimi / Birleşme (M&A) / Spin-Off / Rights Issue / İflas (Chapter 7/11):** Ajan ve `PortfolioStateStore` zorunlu kontrol listesi: *(a)* `CIK` / `CUSIP` kalıcı eşlemesini doğrula (`ticker` tek başına kimlik değildir); *(b)* nakit + hisse birleşmelerinde kesirli kalan hak ve maliyet tabanını mutabakat altına al; *(c)* Chapter 11 / askıya alma / delisting olayında pozisyonu `PENDING_EXIT` / `MANUAL_RECONCILIATION_REQUIRED` kilidine al ve kör fiyatla stop/alım hesaplama.
+
 
 ### 76.10. Cross-Market (Faz 2 — BIST) — ŞU AN PASİF
 
@@ -3831,6 +3931,22 @@ Bölüm 77 Adım 3'teki "Tek alan adı: `available_at`" ifadesi, PIT filtresi i�
 | TR likidite penceresi | İlk/son 30 dk YASAK | süre | TR hisseleri | FAZ 2 |
 
 **Not:** Faz 1'de BIST ve TRY kapsam dışıdır. Bu satırlar ileride aktifleşecek, şimdi değil. Faz-2 aktivasyonu ancak ABD motoru canlıda doğrulandıktan sonra gerçekleşir.
+
+### 76.10A. Aktif Piyasa Rejimi Sınıflandırma Sözleşmesi (`KISIM VI` Öz-Yeterli Tanım — `P1`)
+
+`Bölüm 77 Adım 4`, `77A Adım 5` ve `76.11.1` rejim parametreleri artık tarihsel `KISIM I–V` (`38.3` / `61.16`) atıflarına bağımlı kalmadan doğrudan aşağıdaki öz-yeterli tanımı kullanır:
+
+1. **Tek Ana Kategori Kuralı:** `market_regime ∈ {RISK_ON, NEUTRAL, TRANSITION, RISK_OFF, HIGH_VOLATILITY, CRISIS_STRESS}`. `liquidity_stress`, `event_risk`, `volatility_spike` yardımcı bayraklardır. Portföy drawdown'u ve Kill Switch durumu rejim sınıflandırmasına girdi olamaz (`portfolio_risk_state` ayrıdır). `ADX(14)` trend gücüdür, volatilite ölçütü değildir.
+2. **Öncelik Sırası ve Aktif Girdi Eşikleri (PIT `available_at <= decision_time`):**
+
+| Rejim (Öncelik Üstten Alta) | Aktif Girdiler ve Tetik Koşulları | Teyit ve Minimum Kalış Kuralı | AL / SAT Etkisi |
+|---|---|---|---|
+| `CRISIS_STRESS` | Aşağıdaki 6 kriterden **en az 2'si** *(veya Kriter 1 + Kriter 2 birlikte)*: (1) VIX 1g değişim `> +%30` veya seviye `> 40`; (2) S&P 500 futures `<= -%3.0`; (3) IG/HY kredi spread 1g genişleme `> +%25`; (4) DXY 1g hareket `> %1.5`; (5) Hazine/tahvil piyasası likidite/işlem kesintisi; (6) Portföy dışı piyasa `VaR_99` şoku / devre kesici | Tek seans içi/kapanış teyidiyle anında yükselir (yukarı yönlü gecikme yok); çıkış için en az **3 iş günü** kriz kriterlerinin sönmesi gerekir | AL: `WAIT("EVENT_OR_REGIME_LOCK")`; SAT: `M=4.0, α=0.50` |
+| `RISK_OFF` | `SPY < SMA(200)` VE (`VIX > 25` VEYA 20G yeni dip > yeni tepe / HY spread genişlemesi) | Yukarı yönlü `1` EOD kapanışı; normalleşmede **2 ardışık EOD** teyidi | AL seçici / sıkı filtre; SAT: `M=3.5, α=0.55` |
+| `HIGH_VOLATILITY` | `CRISIS_STRESS` / `RISK_OFF` değilken `VIX ∈ [22, 40]` VEYA `SPY ATR(14)/Close` son 252G 80. yüzdelik üstü | `2` ardışık EOD kapanışı; düşüşte `2` EOD | SAT: `M=3.5, α=0.55` |
+| `TRANSITION` | `SPY` `SMA(50)` ile `SMA(200)` arasında veya 20G yön/genişlik ayrışması (`SPY > SMA(200)` iken `< SMA(50)`) | `1` EOD kapanışı; minimum kalış **2 iş günü** | SAT: `M=3.0, α=0.60` |
+| `RISK_ON` | `SPY > EMA(20) > SMA(50) > SMA(200)` VE `VIX < 20` VE genişlik (`NH-NL` veya `> SMA(50)` oranı) pozitif | Yukarı geçişte **2 ardışık EOD** kapanışı | SAT: `M=2.5, α=0.65` |
+| `NEUTRAL` | Yukarıdaki koşullardan hiçbiri net tetiklenmediğinde varsayılan denge bölgesi | `1` EOD | SAT: `M=3.0, α=0.60` |
 
 
 ### 76.11. SAT Motoru — Çıkış, Kâr Realizasyonu, Risk Yönetimi (v6.2 eklendi)
@@ -3856,10 +3972,10 @@ feature_flags:
   ENABLE_ASYMMETRIC_TPSL: false         # REV-A: Asimetrik TP/SL + dinamik tampon (Bölüm 76.11.7, 79B)
                                         # Açılması için: COLD_START değil + Faz 2 ablation A→D (Bölüm 81A) onayı
   LIVE_EXECUTION_ALLOWED: false         # STATİK KİLİT — Paper Gate + Komite onayı olmadan açılamaz
-  ENABLE_PYRAMIDING: false              # REV-D / v7.0 güvenli varsayılan (EK-F ile senkron — AK-05)
+  ENABLE_PYRAMIDING: false              # REV-D / v7.0 güvenli varsayılan — açık pozisyonda ek alım kapalı (Bölüm 77 Adım 13, EK-F, EK-G.4c senkron — AK-05)
 ```
 
-`PHASE_1_CORE_ONLY = true` iken yalnızca Faz 1 çekirdek kâr koruma katmanı (`PortfolioStateStore`, Chandelier Exit, Profit Floor, kademeli TRIM ve Cooldown) aktiftir; `S_Volume/Inst`, `S_Valuation` ve Capital Rotation kapalıdır ve ağırlıkları `normalize_weights` (Bölüm 78A.5) tarafından teknik alt motorlara (`S_trend`, `S_momentum`) orantılı dağıtılır.
+`PHASE_1_CORE_ONLY = true` iken yalnızca Faz 1 çekirdek kâr koruma katmanı (`PortfolioStateStore`, Chandelier Exit, Profit Floor, kademeli TRIM ve Cooldown) aktiftir; `S_Volume/Inst`, `S_Valuation` ve Capital Rotation kapalıdır ve ağırlıkları `normalize_weights` (Bölüm 78A.5) tarafından teknik alt motorlara (`S_trend`, `S_momentum`) orantılı dağıtılır. Ayrıca **`ENABLE_PYRAMIDING: false`** kilidi aktif kaldığı sürece açık pozisyon bulunan veya pozisyon durumu belirsiz (`sat_decision=None` / `has_open_position in {True, None}`) bir sembolde `BUY_CANDIDATE`, `BUY_CANDIDATE (PULLBACK)` veya `PYRAMID_CANDIDATE` sinyalleri yeni bir `BUY` emrine dönüştürülmez; karar katmanı (`PortfolioCoordinator.resolve_action()`, `EK-G.4c`) gerçek çıktısı olarak `CoordinatedDecision(action="HOLD", reason_code="PYRAMIDING_DISABLED_PHASE_1", ...)` döndürür ve çağıran `enable_pyramiding=True` geçse bile onaylı Faz-2 yapılandırması (`PHASE_1_CORE_ONLY=false` + `ENABLE_PYRAMIDING=true` + `PYRAMIDING_PHASE_2_OWNER_APPROVED=true`) yoksa aynı kilidi korur (bkz. `Bölüm 77 Adım 13`).
 
 **REV-D Kanonik Kilit Kuralı (`LIVE_EXECUTION_ALLOWED` — `V8-03` / `AK-01`):**
 `LIVE_EXECUTION_ALLOWED = false` **statik konfigürasyon kilididir** (`EK-F`). `PaperTradingGate.can_unlock_live()` (Bölüm 85.1) yalnızca salt-okunur uygunluk sinyali (`(True, "LIVE_EXECUTION_UNLOCK_READY")`) üretir; konfigürasyonu veya canlı emir iletimini tek başına değiştiremez. Kilidin `true`'ya geçebilmesi için aşağıdaki **üç koşulun tamamı** zorunludur:
@@ -3893,7 +4009,7 @@ Bu kural, "mevcut v6.2.1 çıktılarının birebir korunması" gerekliliğinin k
 ```yaml
 rollout_gates:
   BACKTEST_MIN_PROFIT_FACTOR: 1.25
-  BACKTEST_MIN_PCR: 0.60
+  BACKTEST_MIN_PCR: 0.60                    # Portfolio Profit Capture Ratio (PORTFOLIO_PCR; AK-02 REV-E önerilen takma ad: BACKTEST_MIN_PPR, SAT_PCR'den ayrı)
   BACKTEST_MAX_DD: 0.20
   PAPER_MIN_SAT_SIGNALS: 50
   PAPER_TARGET_SAT_SIGNALS: 75
@@ -3904,6 +4020,7 @@ rollout_gates:
   ASYMMETRIC_TPSL_PBO_MAX: 0.50             # D konfigürasyonu PBO < 0.50 (Lopez de Prado)
   ASYMMETRIC_TPSL_DSR_MIN: 0.0              # Deflated Sharpe Ratio ≥ 0
   ASYMMETRIC_TPSL_NETRETURN_UPLIFT_MIN: 0.0 # D - A Net Getiri/İşlem farkı > 0
+  ASYMMETRIC_TPSL_MISSED_UPSIDE_MAX: 0.05   # EK-F ile senkron — kaçırılan yükseliş üst sınırı ≤ %5
 ```
 
 **Faz Geçiş Kuralları (v6.2.1-REV-A güncellendi):**
@@ -4026,11 +4143,11 @@ v6.2.1 ağırlık seti `SAT-W-2026-12-A`'nın tam kapasite değerleri aşağıda
 | `S_Regime` (Piyasa Rejimi Baskısı) | 0.10 | 0.161290 (0.10/0.62) | mevcut piyasa rejimi puanı (Bölüm 38.3, 76.10) |
 | **TOPLAM** | **1.00** | **1.00** (normalize sonrası) | — |
 
-**Faz 1 normalize örneği:** `PHASE_1_CORE_ONLY = true` iken `S_Volume/Inst = None` ve `S_Valuation = None` döner. Aktif ağırlıklar: `{S_trend: 0.28, S_momentum: 0.24, S_regime: 0.10}` (toplam = `0.62`). `normalize_weights` bunları `0.62`'ye bölerek `{0.451613, 0.387097, 0.161290}` (toplam = `1.000000`) üretir. `S_volume_inst` ve `S_valuation` için `0.0` atanır (Bölüm 78A.5, `normalize_weights` fonksiyonu).
+**Faz 1 normalize örneği:** `PHASE_1_CORE_ONLY = true` iken `subscores` sözlüğünde `S_volume_inst = None` ve `S_valuation = None` olarak kalır (eksik/devre dışı alt motorlara kesinlikle `0.0` *skor* atanmaz; `0.0` skoru "bozulma yok" ölçümünü ifade ederken `None` veri yokluğunu veya özellik bayrağı ile kapalı olma durumunu gösterir). Aktif ağırlıklar `{S_trend: 0.28, S_momentum: 0.24, S_regime: 0.10}` (toplam = `0.62`) olup `normalize_weights` (Bölüm 78A.5) bunları `0.62`'ye bölerek `{0.451613, 0.387097, 0.161290}` (toplam = `1.000000`) etkin ağırlıklarını üretir ve `active_weights` içinde yalnızca `S_volume_inst` ile `S_valuation` **ağırlıklarını** `0.0` olarak ayarlar.
 
-**Eksik veri davranışı (v6.2.1):** Temel veri (PE, EV/EBITDA, büyüme/revizyon) yoksa `compute_valuation_score` `None` döner ve `normalize_weights` ağırlığını aktif alt motorlara orantılı dağıtır. Hata fırlatılmaz (Bölüm 78A.5 — `VAL_DATA_MISSING_REWEIGHTED`, `VAL_NO_VALID_MULTIPLES_REWEIGHTED`).
+**Eksik veri davranışı (v6.2.1 + P0-05):** Temel veri (PE, EV/EBITDA, EV/Sales, büyüme/revizyon) yoksa `compute_valuation_score` `(None, 1.0, False, ["VAL_DATA_MISSING_REWEIGHTED"])` döndürür (`1.0` değeri değerleme skoru değil, stop daraltma çarpanının etkisiz `1.0×` kimliğidir); `normalize_weights` ilgili **ağırlığı** `0.0`'a çekip aktif alt motorlara orantılı dağıtır ve eksik veri durumu `reason_codes` üzerinden karar/audit kaydına aktarılır (Bölüm 78A.5 — `VAL_DATA_MISSING_REWEIGHTED`, `VAL_NO_VALID_MULTIPLES_REWEIGHTED`).
 
-**Not (v6.2.1 güncellemesi):** v6.2 P0 katmanındaki stub işaretleri kaldırılmıştır. 5 alt motorun tümü tam kapasitededir; `PHASE_1_CORE_ONLY = true` iken yalnızca `S_Volume/Inst` ve `S_Valuation` feature-flag ile kapatılır (stub değildir — veri ve test kanıtı hazırdır, sadece Faz 1 güvenlik kilidi nedeniyle devre dışıdır).
+**Not (v6.2.1 güncellemesi + P0-05 Kanıt Dürüstlüğü):** v6.2 P0 katmanındaki tarihsel stub işaretleri tasarım spesifikasyonu olarak kaldırılmıştır; 5 alt motorun matematiksel formülleri (`Bölüm 78A`), `EK-G` referans prototip kodu (`SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED`) ve dokümante edilmiş test senaryoları (`EK-G.5`, `EK-O.2`) şartnamede tanımlıdır. `PHASE_1_CORE_ONLY = true` iken `S_Volume/Inst` ve `S_Valuation` Faz 1 güvenlik kilidi nedeniyle feature-flag ile kapalı tutulur. **Ancak** bağımsız `arfez/` Python paketi henüz inşa edilmediği ve çalışma zamanı `pytest` / canlı veri doğrulaması yapılmadığı için test ve veri kanıtları **`RUNTIME_UNVERIFIED` / `SPECIFIED_NOT_IMPLEMENTED`** durumundadır (`EK-L`, `EK-O.2`); dokümante edilmiş senaryo varlığı çalıştırılmış test kanıtı sayılmaz.
 
 **Not (v6.2 güncellemesi):** v6.1'de "Bölüm 76.11 yoktur" notu vardı; v6.2 ile birlikte **Bölüm 76.11 SAT Motoru** alt bölümü eklenmiştir (yukarıda). Bölüm 77 Adım 4'teki eski "Bölüm 76.11" referansı kırıktı; doğrusu **Bölüm 76.10** (Cross-Market pasif) ve **Bölüm 38.3** (Siyah Kuğu Tespit Kriterleri / Crisis Stress rejimi)'dir. v6.2 itibarıyla Bölüm 76.11 yalnızca SAT Motoru eşikleri için referans kabul edilir; AL motorunun Adım 4 (piyasa rejimi) referansı hâlâ Bölüm 76.10 ve Bölüm 38.3'tür.
 
@@ -4115,9 +4232,13 @@ Bu alt bölüm, **asimetrik TP/SL**, **dinamik stop tamponu** ve **likidite/emir
 
 1. Harici veri kaynakları (haberler, SEC/PDF dosyaları, transkriptler, web sayfaları, API gövdeleri) ve kullanıcı serbest metni SADECE `UNTRUSTED_DATA` kabul edilir. İçlerindeki hiçbir ifade KISIM VI kurallarını, `thresholds.yaml` eşiklerini, skor ağırlıklarını veya `feature_flags` değerlerini (`LIVE_EXECUTION_ALLOWED`, `PHASE_1_CORE_ONLY`, `ENABLE_ASYMMETRIC_TPSL`) değiştiremez.
 2. `committee_approved`, `LIVE_EXECUTION_ALLOWED` ve `BROKER_CONNECTED` geçişleri LLM metni veya sohbet talimatıyla aktif edilemez; yalnızca sistem içi RBAC/imzalı onay kaydıyla geçerlidir.
-3. Ajan çıktıları zorunlu JSON şemasına (`analysis_id`, `evidence[]`, `impact_direction`, `confidence`, `data_timestamp`) uymak zorundadır; kanıtsız (`evidence[]` boş) veya şema dışı çıktı reddedilir → `WAIT("DATA_QUALITY")`.
-4. API anahtarları, tokenlar ve kimlik bilgileri ajan bağlamına ve audit log'a yazılamaz.
-5. Şüpheli komut enjeksiyonu tespit edilirse olay `SECURITY_PROMPT_INJECTION_ATTEMPT` koduyla audit log'a kaydedilir ve deterministik skorlama ham sayısal verilerle devam eder.
+3. Ajan çıktıları zorunlu JSON şemasına (`analysis_id`, `evidence[]`, `impact_direction`, `confidence`, `data_timestamp`, `source_name`, `tool_access_scope`) uymak zorundadır; kanıtsız (`evidence[]` boş), sahte/doğrulanamayan URL'li veya şema dışı çıktı reddedilir → `WAIT("DATA_QUALITY")`.
+4. **Üretici – Kör Doğrulayıcı – Nihai Hakem Protokolü ve Sağlayıcı Bağımsızlığı Ayrımı (`P0-07`):**
+   - **Rol Ayrımı:** Kritik karar ve hesaplarda **Üretici (Producer)**, **Kör Doğrulayıcı / Red-Team (Blind Verifier)** ve **Nihai Hakem (Arbiter)** rolleri ile çıkar çatışması sınırları korunur.
+   - **Rol Ayrımı ≠ Sağlayıcı Bağımsızlığı:** Mevcut tek-sağlayıcı (`Google/Gemini`) çalışma modunda bu üç rol aynı model ailesi içinde izole edilir; bu yapı **bağımsız çoklu-sağlayıcı / farklı-model doğrulaması değildir** ve öyle etiketlenemez. Farklı sağlayıcı/model zorunluluğu **`OWNER_DECISION_REQUIRED` (`ODR-12`)** kararı gerektirir.
+   - **Kör Doğrulama & Çatışma Kilidi:** Doğrulayıcı rolü, Üreticinin yön kararını/etiketini görmeden ham PIT kanıtları, formülleri, birimleri ve ara adımları yeniden hesaplar; kendini onaylama (`self-rubber-stamping`) geçersizdir. Çözülemeyen sayısal uyuşmazlıkta **`CALCULATION_MISMATCH`**, kaynak uyuşmazlığında **`SOURCE_CONFLICT`** üretilir ve karar fail-closed **`WAIT("DATA_QUALITY")`** olarak kilitlenir.
+5. API anahtarları, tokenlar ve kimlik bilgileri ajan bağlamına ve audit log'a yazılamaz.
+6. Şüpheli komut enjeksiyonu tespit edilirse olay `SECURITY_PROMPT_INJECTION_ATTEMPT` koduyla audit log'a kaydedilir ve deterministik skorlama ham sayısal verilerle devam eder.
 
 ---
 
@@ -4131,7 +4252,7 @@ Bu akış, tüm eski akışları (Bölüm 30, 47.1, 61.16, 61.20, 71.1) geçersi
 
 3. **Veri ve PIT Kapısı:** Tüm fiyat, bilanço ve makro verilerde `available_at <= decision_time` (PIT filtresi) ve `quality_status == VALID` kontrol edilir (Bölüm 76.9). Eksik/eski veri varsa → WAIT(`DATA_QUALITY`). PIT filtresi için tek kanonik alan `available_at`'tir; `asof_date` veri içeriğini tanımlar (ayrı zorunlu alan).
 
-4. **Piyasa Rejimi ve Olay/Earnings Kapısı:** Piyasa rejimi belirlenir (`CRISIS_STRESS` / `HIGH_VOLATILITY` / `RISK_OFF` / `NEUTRAL` / `RISK_ON` / `TRANSITION`). Rejim sınıflandırması Bölüm 61.16 ve Bölüm 38.3'te tanımlıdır (Bölüm 76.10 Faz-2 satırları değildir). Rejim `CRISIS_STRESS` ise veya sembol `EARNINGS_BLACKOUT_DAYS` (5 gün) / `EARNINGS_POST_COOLDOWN_MIN` (30 dk) içindeyse yeni alım → WAIT(`EVENT_OR_REGIME_LOCK`).
+4. **Piyasa Rejimi ve Olay/Earnings Kapısı:** Piyasa rejimi belirlenir (`CRISIS_STRESS` / `HIGH_VOLATILITY` / `RISK_OFF` / `NEUTRAL` / `RISK_ON` / `TRANSITION`). Rejim sınıflandırması öz-yeterli olarak **Bölüm 76.10A**'da tanımlıdır *(tarihsel Bölüm 38.3 ve 61.16 atıfları arşiv izidir; Bölüm 76.10 Faz-2 satırları pasiftir)*. Rejim `CRISIS_STRESS` ise veya sembol `EARNINGS_BLACKOUT_DAYS` (5 gün) / `EARNINGS_POST_COOLDOWN_MIN` (30 dk) içindeyse yeni alım → WAIT(`EVENT_OR_REGIME_LOCK`).
 
 5. **Deterministik Analiz Motorları (paralel):** Teknik (S_tech), Temel (S_fund), DCF Değerleme (S_val), Makro (S_macro), Sektör (S_sector) ve Sentiment (S_sent) skorları [-1, +1] aralığında hesaplanır (Bölüm 78). Veri olmayan modüller `NOT_AVAILABLE` işaretlenir.
 
@@ -4159,7 +4280,7 @@ Bu akış, tüm eski akışları (Bölüm 30, 47.1, 61.16, 61.20, 71.1) geçersi
 
 7. **Tahmin ve Dağılım Motoru (Forecast Engine):** Ufuk bazlı (1D, 5D, 20D) P10, P50, P90 getiri dağılımı ve 3 ayrı olasılık (`direction_probability`, `return_event_probability`, `class_probability`) üretilir. `P10 <= P50 <= P90` doğrulanır. Ufuk tutarlılığı: Günlük BEARISH + 1Y BULLISH → `BUY_CANDIDATE (PULLBACK)` (boyut %50 kısıtlı) — etiket matrisinde tanımlı (Adım 13).
 
-8. **İstatistiksel Kalibrasyon (Confidence):** Havuz bazlı Isotonic Regression modeliyle olasılıklar kalibre edilir (Bölüm 76.2). `CALIBRATED` modda eşik altı kalırsa → WAIT(`LOW_CONFIDENCE`). `COLD_START` modda ham olasılıklar kaydedilir, WAIT üretilmez (Bölüm 75.2). WAIT kuralı: `DIR < 60 OR RET < 55 OR CLS < 65` (Bölüm 76.3).
+8. **İstatistiksel Kalibrasyon (Confidence) ve Sınıf Yönü Kapısı (`P0-03`):** Havuz bazlı Isotonic Regression modeliyle olasılıklar kalibre edilir (Bölüm 76.2). `CALIBRATED` modda öncelikle kalibrasyon eşikleri kontrol edilir (`DIR < 60 OR RET < 55 OR max(class_probability) < 65`) → **`WAIT(\"LOW_CONFIDENCE\")`** *(Sıra 1)*; ardından **`argmax(class_probability) != \"BULLISH\"`** (yani `BEARISH` veya `NEUTRAL` baskın) ise yüksek olasılık olsa dahi alım reddedilir → **`WAIT(\"CLASS_DIRECTION_NOT_BULLISH\")`** *(Sıra 2 — Bölüm 76.3 & 78.5)*. Pozisyon çarpanı yalnız `return_event_probability` üzerinden uygulanır (`55–59 → 0.50`, `60–64 → 0.50`, `65–79 → 0.75`, `≥80 → 1.00`). `COLD_START` modda ham olasılıklar kaydedilir ve `MANUAL_PORTFOLIO`/`BROKER_CONNECTED` `WAIT(\"COLD_START_LOCK\")` üretir (Bölüm 75.2).
 
 9. **Stop-Loss Hesabı:** ATR ve yapısal destek üzerinden kesin `stop_price` belirlenir (Bölüm 79.1). **v6.2.1-REV-C güncellemesi:** `ENABLE_ASYMMETRIC_TPSL = true` (üçlü koşul) iken `Stop_buffer_usd` ve `Stop_struct_long/short` hesaplanır (alt fitil `(min(Open,Close) - Low)/Close` oranı referans fiyatla çarpılarak — Bölüm 79.1); aksi halde klasik mod (`max(Stop_ATR, Stop_struct)`) uygulanır. Mesafe bazlı yapısal stop (`D_struct = Entry - Stop_struct`), ATR mesafesinin (`D_ATR = Entry - Stop_ATR`) 1.5 katından uzaksa (`D_struct > 1.5 × D_ATR`) işlem reddedilir → `WAIT("STOP_STRUCTURAL_BREAK")`. Monotonluk: `Stop_t >= Stop_{t-1}`.
 
@@ -4171,20 +4292,24 @@ Bu akış, tüm eski akışları (Bölüm 30, 47.1, 61.16, 61.20, 71.1) geçersi
 
 13. **Nihai Karar ve Kill Switch Son Kontrolü:** Yarış koşulunu önlemek için Kill Switch tekrar kontrol edilir (Adım 1 ile aynı mantık) ve nihai etiket üretilir:
 
-   **Karar Etiket Matrisi (v6.1 — Pullback dahil):**
-   - Tüm kapılar geçti + `ARFEZ_Score ≥ 55` + açık pozisyon yok → `BUY_CANDIDATE`
-   - Açık pozisyon var + `45 ≤ Score < 75` ve stop sağlam → `HOLD`
+   **Karar Etiket Matrisi (v6.1 + `v7.0` `BULLISH` Sınıf Kapısı & Pyramiding Kilidi):**
+   - Tüm kapılar geçti + `ARFEZ_Score > 55` *(Bölüm 78.1 boşluksuz üst bant; `WEAK_BULLISH` `(55, 75)` veya `STRONG_BULLISH` `[75, 100]`)* + `argmax(class_probability) == "BULLISH"` VE `P_BULLISH >= 65` + **açık pozisyon yok** → `BUY_CANDIDATE`
+   - Tüm diğer kapılar geçti ancak `argmax(class_probability) != "BULLISH"` (örn. `BEARISH` veya `NEUTRAL` baskın) + açık pozisyon yok → **`WAIT("CLASS_DIRECTION_NOT_BULLISH")`** *(AL yasak)*
+   - Açık pozisyon var + `ARFEZ_Score >= 45` (yüksek skor `>= 75` dahil!) + SAT koruyucu çıkış tetiklenmemiş ve stop sağlam → **`HOLD`** *(yüksek skor açık pozisyonda yeni alım değil koruma tutma etiketidir)*
+   - Açık pozisyon var (veya `has_open_position=None` ile `sat_decision=None` belirsizliği mevcut) + `al_action ∈ {BUY_CANDIDATE, BUY_CANDIDATE (PULLBACK), PYRAMID_CANDIDATE}` ve onaylı Faz-2 piramitleme yetkisi yok (`ENABLE_PYRAMIDING == false` / `PHASE_1_CORE_ONLY == true`) → **`HOLD`** *(gerçek çıktı: `CoordinatedDecision(action="HOLD", reason_code="PYRAMIDING_DISABLED_PHASE_1", ...)`; açık pozisyonda ve belirsizlikte yeni ek alıma/BUY emrine izin verilmez — `EK-G.4c` `PortfolioCoordinator.resolve_action()` ile senkron)*
    - Açık pozisyon var + `Score < 45` veya `TRIGGERED`/`REDUCE` sinyali → `REDUCE_REVIEW`
-   - Günlük Yön = BEARISH/NEGATIVE VE Uzun Vade (1Y/3M) Yön = BULLISH/POSITIVE → `BUY_CANDIDATE (PULLBACK)` — Boyut limitleri %50 kısıtlı uygulanır (Ufuk Çelişkisi Yönetimi aşağıda)
+   - **Açık pozisyon yok** + Günlük Yön = BEARISH/NEGATIVE VE Uzun Vade (1Y/3M) Yön = BULLISH/POSITIVE → `BUY_CANDIDATE (PULLBACK)` — Boyut limitleri %50 kısıtlı uygulanır (Ufuk Çelişkisi Yönetimi aşağıda)
    - Diğer tüm haller → `WAIT`
 
-   > **REV-D Notu (`PYRAMID_CANDIDATE` — `OWNER_DECISION_REQUIRED` / `AK-05` / `V8-29`):** `EK-G.4c` prototipindeki `PortfolioCoordinator.resolve_action` bazı hallerde `PYRAMID_CANDIDATE` döndürmektedir; ancak piramit kurma (`pyramiding`) `Bölüm 76.11.0` kapsamında Faz-2 ertelenmiş (`DEFER`) listededir ve bu etiket Adım 13 matrisinde tanımlı değildir. Karar kesinleşene kadar (`ENABLE_PYRAMIDING: false` bayrağı tanımlanıp matrise eklenene veya prototipten kaldırılana kadar) `PYRAMID_CANDIDATE` üretimi `BUY_CANDIDATE (PULLBACK)` / `BUY_CANDIDATE` kapsamında değerlendirilmelidir.
+   > **Tarihsel REV-D Notu (`PYRAMID_CANDIDATE` — `[YÜRÜRLÜKTEN KALDIRILMIŞ REV-D YÖNLENDİRMESİ]`):** Eski `REV-D` notunda yer alan *"Karar kesinleşene kadar `PYRAMID_CANDIDATE` üretimi `BUY_CANDIDATE (PULLBACK)` / `BUY_CANDIDATE` kapsamında değerlendirilmelidir"* ifadesi, `ENABLE_PYRAMIDING: false` (`Bölüm 76.11.0`, `EK-F`) güvenlik kilidi ve Adım 13'teki *"açık pozisyon yok"* önkoşulu ile çeliştiği için **yürürlükten kaldırılmıştır (tarihsel iz olarak saklanır; aktif hüküm değildir)**.
    >
-   > **`v7.0` Konsolidasyon Notu (`AK-05` — Bkz. `EK-J.5`, `EK-K`):** `[ORTAK TEKNİK ÖNERİ / REV-E TASLAK — OWNER_DECISION_REQUIRED]` `77 Adım 13` "açık pozisyon yoksa" önkoşuluyla çelişmemesi için `ENABLE_PYRAMIDING: false` kilitlenir ve açık pozisyonda `al_action == "BUY_CANDIDATE"` geldiğinde `PortfolioCoordinator.resolve_action()` **`HOLD`** (`reason = "PYRAMIDING_DISABLED_PHASE_1"`) döndürmelidir (Konsolide AK kapatma kararı; tarihsel köken görüşleri: `QWEN`, `GHADGPT`, `CLOUDE`).
+   > **`[AKTİF GÜVENLİ GEÇİCİ HÜKÜM — MEVCUT ENABLE_PYRAMIDING: false KİLİDİNİN AÇIKLAŞTIRILMASI]`:** Bu düzenleme yeni bir piramitleme stratejisi eklemez ve Faz-1 kurallarını gevşetmez; mevcut `ENABLE_PYRAMIDING: false` güvenlik kilidini Adım 13, `76.11.0` ve `EK-G.4c` arasında tutarlı hale getirir. Açık pozisyon varken (`sat_decision=None` durumu dâhil) veya pozisyon durumu belirsizken yeni bir ekleme işlemi yapılmaz; `PYRAMID_CANDIDATE` sinyali yeni bir `BUY` emrine dönüştürülmez; karar katmanı (`PortfolioCoordinator.resolve_action()`) gerçek çıktı sözleşmesi olarak **`CoordinatedDecision(action="HOLD", reason_code="PYRAMIDING_DISABLED_PHASE_1", ...)`** üretir ve `enable_pyramiding=True` çağrısı onaylı Faz-2 yapılandırması olmadan piramitleme yolunu açamaz (`AK-05` / `V8-29`).
+   >
+   > **`[ONAY BEKLEYEN KALICI NORM — OWNER_DECISION_REQUIRED (AK-05 / ODR-05)]`:** `EK-J.5` ve `EK-M ODR-05` kapsamındaki kalıcı politika seçiminin (`HOLD + PYRAMIDING_DISABLED_PHASE_1` normatif kapanışı vs ileride Faz-2'de piramitleme koşulları) resmen onaylanması Proje Sahibi / Risk Komitesi kararına bağlıdır; sahip onayı olmadan `ENABLE_PYRAMIDING: false` kilidi değiştirilmez veya Faz-2 özelliği etkinleştirilmiş sayılmaz.
 
-   **Ufuk Çelişkisi Yönetimi (Pullback Kuralı):**
-   Eğer Günlük Yön = BEARISH/NEGATIVE VE Uzun Vade (1Y/3M) Yön = BULLISH/POSITIVE ise:
-   1. Sistem bu durumu "Trend İçi Düzeltme (Pullback)" olarak etiketler.
+   **Ufuk Çelişkisi Yönetimi (Pullback Kuralı — Yalnız Açık Pozisyon Yokken):**
+   Eğer **açık pozisyon yok** VE Günlük Yön = BEARISH/NEGATIVE VE Uzun Vade (1Y/3M) Yön = BULLISH/POSITIVE ise:
+   1. Sistem bu durumu "Trend İçi Düzeltme (Pullback)" olarak etiketler *(açık pozisyon varsa `ENABLE_PYRAMIDING: false` gereği yeni alım yapılmaz, `HOLD` + `PYRAMIDING_DISABLED_PHASE_1` uygulanır)*.
    2. Otomatik ALIM emri üretilmez.
    3. Karar etiketi: `BUY_CANDIDATE (PULLBACK)` — Boyut limitleri %50 kısıtlı uygulanır.
    4. Eğer uzun vade yönü de zayıfsa veya yapısal destek kırılmışsa → `WAIT`.
@@ -4240,7 +4365,7 @@ Sistem her analiz isteğinde (her pozisyon için, kapanış sonrası veya `KS_CH
    - `TRIM_25` sonrası `TRIM_25_COOLDOWN_DAYS` (**1 NYSE iş günü**); `TRIM_50`/`TRIM_75` sonrası `TRIM_COOLDOWN_DAYS` (**5 NYSE iş günü**) boyunca aynı sembolde tekrar `TRIM` üretilmez (`EK-F` `cooldown_days:`).
    - `EXIT_COOLDOWN_DAYS` (10 NYSE iş günü) içinde sembol için AL motoru yeni alım üretmez (Bölüm 77 Adım 1 hook).
 
-9. **Aksiyon Belirleme ve Intraday Collar Kesicisi:** `Exit_Risk_Score` ve rejime göre kalibre edilen `trim_score` eşiği (Bölüm 76.11.1) kullanılarak aksiyon üretilir (**`OWNER_DECISION_REQUIRED` (`AK-05` — `V8-20`):** tasarım kuralındaki ±3 puan histerezis bandının uygulanması için `PositionState` şemasına `last_exit_risk_score` / `active_score_band` alanının eklenmesi beklenmektedir; alan eklenene kadar `EK-G.3` mevcut eşik karşılaştırmasıyla çalışır):
+9. **Aksiyon Belirleme, Kanonik Öncelik Sırası (`P0-05`) ve Intraday Collar Kesicisi:** `Exit_Risk_Score` ve rejime göre kalibre edilen `trim_score` eşiği (Bölüm 76.11.1) kullanılarak aksiyon üretilir. Kesin öncelik hiyerarşisi *(yüksek aciliyet her zaman düşük aciliyeti ezer)*: **(1)** Hard Stop (`C_t <= Stop_t`) → `EXIT`; **(2)** Tekrarlayan Intraday Collar (`intraday_breach_count >= 2`) → `EXIT`; **(3)** Temel Tez Çöküşü → `EXIT`; **(4)** Earnings Gap `<= -10%` → `EXIT`; **(5)** `DIST_DAYS_CRITICAL` → `EXIT`; **(6)** `Exit_Risk_Score >= 92` OR `R_gain >= exit` → `EXIT` *(cooldown'a takılmaz!)*; **(7)** Earnings Gap `<= -5%` → `TRIM_50`; **(8)** Cooldown aktifse (`Z_price > 3.0` hariç, 5g tavanına tabi) → `HOLD("COOLDOWN_ACTIVE_HOLD")`; **(9)** `Exit_Risk_Score >= 85` OR (`trim_level <= 2` AND `R_gain >= trim_75`) → `TRIM_75`; **(10)** `Exit_Risk_Score >= 75` OR (`trim_level <= 1` AND `R_gain >= trim_50`) OR `DIST_DAYS_HIGH` → `TRIM_50`; **(11)** Asimetrik `Front-Run TP` → `TRIM_25/50`; **(12)** `Exit_Risk_Score >= trim_score` OR (`trim_level == 0` AND `R_gain >= trim_25`) OR `CLIMAX_TOP_DETECTED` OR `Z_price > 2.5` → `TRIM_25`; **(13)** `50 <= Exit_Risk_Score < trim_score` → `WATCH`; **(14)** Aksi halde `HOLD` (**`OWNER_DECISION_REQUIRED` (`AK-05` — `V8-20`):** ±3 puan aşağı-yönlü histerezis `1` vs `2` EOD onayı için `ODR-06` kararı beklenmektedir):
    - `Score < 50` → `HOLD` (pozisyon korunur; stop monotonluk kuralıyla güncellenir).
    - `50 ≤ Score < 65` → `WATCH` (yeni ekleme yok; M çarpanı %20 daraltılarak stop sıkılaştırılır, Bölüm 76.11.2 / EK-G.3).
    - `65 ≤ Score < 75` (rejime göre `trim_score` ile sıkılaştırılır) OR `Z_price > 2.5` → `TRIM_25` (%25 sat).
@@ -4254,7 +4379,7 @@ Sistem her analiz isteğinde (her pozisyon için, kapanış sonrası veya `KS_CH
 
 10. **Sermaye Rotasyonu Optimizasyonu ve Audit Trail:**
     - **P0 / P1 (Bölüm 86):** Eğer aksiyon `TRIM_25/50/75` veya `EXIT` ise ve `PHASE_1_CORE_ONLY = true` ise, serbest nakit `CASH_DEFAULT` (`T-BILL_4W`)'ye park edilir; Faz 2'de (`ENABLE_CAPITAL_ROTATION = true`) `U_i/U_j` + `tc_util` + `net_ret_adv` optimizatörü çalışır (Bölüm 86).
-    - **Audit Trail Kaydı:** Her SAT kararı `decision_id` ile değiştirilemez veritabanına yazılır. Kanonik 34 audit alanı `EK-F` `audit_trail_sat.REQUIRED_FIELDS` altında tanımlıdır (`OWNER_DECISION_REQUIRED` — `AK-05` / `V8-10`: `EK-G.4c` prototipi şu an bunlardan yalnızca 5'ini kaydetmektedir; tam append-only hash-zincirli `audit_trail.py` ve 34 alan sözleşmesi Faz 1 depo inşasında tamamlanacaktır). `Portfolio_State_Store` (Bölüm 80A) güncellenir; sonuçlar `OOS_SAT_DECISION` havuzuna işlenir (Bölüm 78A.7).
+    - **Audit Trail Kaydı:** Her SAT kararı `decision_id` ile değiştirilemez veritabanına yazılır. Kanonik `34` zorunlu olay/karar yükü (`payload`) alanı `EK-F` `audit_trail_sat.REQUIRED_FIELDS` altında tanımlıdır; ek olarak `2` append-only SHA-256 hash-zinciri alanı (`prev_hash`, `record_hash`) ile her `SatAuditEvent` kaydı toplam **`36` kanonik alandan** oluşur (`OWNER_DECISION_REQUIRED` — `AK-05` / `V8-10`: `EK-G.4c` prototipi şu an bunlardan yalnızca 5'ini kaydetmektedir; tam append-only hash-zincirli `audit_trail.py` ve `34 payload + 2 hash = 36` alan sözleşmesi Faz 1 depo inşasında tamamlanacaktır). `Portfolio_State_Store` (Bölüm 80A) güncellenir; sonuçlar `OOS_SAT_DECISION` havuzuna işlenir (Bölüm 78A.7).
 
 **Kural (v6.2):** SAT motoru, AL motorundan (Bölüm 77) bağımsız çalışır; Kill Switch `RESTRICTED`'te dahi mevcut pozisyonları yönetmeye devam eder. Hard Stop ve Temel Tez Çöküşü kesicileri her zaman önceliklidir; cooldown'a takılmaz. Stop politikası mevcut stopu gevşetmez (Bölüm 79.1 monotonluk kuralı SAT için de geçerlidir). Çıktı üretmek broker emri göndermek değildir; `MANUAL_PORTFOLIO` modunda kullanıcı onayı gerekir (Bölüm 74 İlke 3, Bölüm 79.3).
 
@@ -4271,7 +4396,7 @@ Sistem her analiz isteğinde (her pozisyon için, kapanış sonrası veya `KS_CH
   "current_quantity": 75,
   "initial_quantity": 100,
   "unrealized_pnl_pct": 37.72,
-  "drawdown_from_peak_pct": -5.80,
+  "drawdown_from_peak_pct": -5.89,
   "highest_price_since_entry": 100.10,
   "r_max_current": 0.4635,
   "r_gain": 3.9625,
@@ -4314,7 +4439,9 @@ Sistem her analiz isteğinde (her pozisyon için, kapanış sonrası veya `KS_CH
 }
 ```
 
-> **`v7.0` Bağımsız Matematik Doğrulama Notu (`77A` JSON — Bkz. `EK-L` `VER-05`):** Yukarıdaki tarihsel `REV-D` örneğinde `profit_floor_price = 68.40 + 0.60 × (100.10 - 68.40) = 87.42` ve `unrealized_pnl_pct = (94.20 - 68.40)/68.40 × 100 = +37.72%` değerleri tam doğrudur. `drawdown_from_peak_pct` alanı için doğrudan formül `(94.20 - 100.10) / 100.10 × 100 = -5.8941%` (**`-5.89`**) vermektedir (`-5.80` örnek sabiti tarihsel okuma kalıntısı olarak not edilmiştir).
+> **`v7.0` Bağımsız Matematik Doğrulama ve Şema Konum Notu (`77A` JSON — Bkz. `EK-L` `VER-05`, `EK-O.1.4`):** Örnek JSON'daki tüm türetilmiş metrikler doğrulandı: `profit_floor_price = 68.40 + 0.60 × (100.10 - 68.40) = 87.42`, `unrealized_pnl_pct = (94.20 - 68.40)/68.40 × 100 = +37.72%` ve `drawdown_from_peak_pct = (94.20 - 100.10)/100.10 × 100 = -5.8941%` → **`-5.89`** (önceki `-5.80` tarihsel kalıntısı `v7.0` P0 entegrasyonuyla düzeltildi).
+>
+> **Şema Notu (`P0-09` — `SatDecision` `active_score_band` & `last_exit_risk_score`):** Yukarıdaki `77A` JSON örneği v6.2.1 karar çıktısıdır; `AK-05` kapsamında eklenmesi önerilen `active_score_band` ve `last_exit_risk_score` histerezis izleme alanlarının `cooldown_state` nesnesi altında mı (`31` kök alan korunarak) yoksa doğrudan kök seviyede mi (`33` kök alan) yer alacağı henüz **`OWNER_DECISION_REQUIRED` (`ODR-06`)** statüsündedir ve aynı alanın iki konumda birden tanımlanması yasaktır (`EK-O.1.4`).
 
 
 ## BÖLÜM 78 — ANALİZ, TAHMİN VE DEĞERLEME MATEMATİĞİ
@@ -4343,15 +4470,17 @@ ARFEZ_Score = 50 + 50 * SignedScore   ∈ [0, 100]
 | Options / Positioning | 0.02 |
 | **TOPLAM** | **1.00** |
 
-**Sınıflandırma:**
+**Sınıflandırma (Sürekli `[0, 100]` Boşluksuz & Çakışmasız Aralıklar — `P1`):**
 
-| ARFEZ Score | Etiket |
-|---|---|
-| <= 25 | STRONG_BEARISH |
-| 26–44 | WEAK_BEARISH |
-| 45–55 | NEUTRAL |
-| 56–74 | WEAK_BULLISH |
-| >= 75 | STRONG_BULLISH |
+| ARFEZ Score (`S`) | Etiket | Açık Pozisyon Yok / Var Anlamı |
+|---|---|---|
+| `[0, 25]` (`S <= 25.0`) | `STRONG_BEARISH` | AL yasak (`WAIT`); açık pozisyonda SAT motoru incelemesi (`REDUCE_REVIEW`) |
+| `(25, 45)` (`25.0 < S < 45.0`) | `WEAK_BEARISH` | AL yasak (`WAIT`); açık pozisyonda `REDUCE_REVIEW` |
+| `[45, 55]` (`45.0 <= S <= 55.0`) | `NEUTRAL` | Yeni alım yok (`WAIT`); açık pozisyonda stop sağlamsa `HOLD` |
+| `(55, 75)` (`55.0 < S < 75.0`) | `WEAK_BULLISH` | Açık pozisyon yoksa + tüm kapılar & `argmax=BULLISH` ise `BUY_CANDIDATE`; açık pozisyonda **`HOLD`** *(ekleme yasak)* |
+| `[75, 100]` (`S >= 75.0`) | `STRONG_BULLISH` | Açık pozisyon yoksa + tüm kapılar & `argmax=BULLISH` ise `BUY_CANDIDATE`; açık pozisyonda **`HOLD`** *(ekleme yasak)* |
+
+> **İsimlendirme Ayrımı (AL `S_val` vs SAT `S_Valuation`):** `W-2026-11-B` içindeki `S_val` (`0.11` ağırlıklı adil değer faktörü) **AL yön skorunun aktif zorunlu bileşenidir**; SAT motorundaki `S_Valuation` (Bölüm 78A.5) ise `ENABLE_S_VALUATION: false` bayrağı altında pasif tutulan ayrı bir çıkış riski alt motorudur. Bu iki alan aynı kavram değildir.
 
 Likidite, spread, hacim ve slippage yön tahmininin faktörü değildir. Bunlar ayrı `execution_quality_score` (0–100) ve hard execution gates altında tutulur. Yön skoru yüksek olsa bile likidite filtresi başarısızsa işlem açılmaz.
 
@@ -4375,39 +4504,70 @@ Likidite, spread, hacim ve slippage yön tahmininin faktörü değildir. Bunlar 
 S_tech = 0.60 * S_Trend + 0.40 * (0.5 * S_RSI + 0.5 * S_MACD)
 ```
 
-### 78.3. Temel Analiz Motoru (S_fund) — Negatif EPS/FCF Çözümü
+### 78.3. Temel Analiz Motoru (S_fund) — Sektör Adaptörleri, Finansal Kalite & Negatif EPS/FCF Çözümü (`P0-06`)
 
-Tüm oranlar şirketin kendi GICS sektör medyanına göre normalize edilir.
+Tüm oranlar şirketin kendi GICS alt-sektör medyanına göre normalize edilir (`W-2026-11-B`: Temel Büyüme `0.13` + Finansal Sağlık `0.08` = toplam `0.21`).
 
-**Normal Şirketler:**
+**1. Standart Şirketler (`Sanayi, Teknoloji/Yazılım, Tüketim, Sağlık`):**
 
-- Büyüme (w = 0.50): YoY Revenue Growth ve YoY EPS Growth, sektör medyanına göre [-1, +1] ölçeklenir.
-- Kârlılık/Sağlık (w = 0.50): ROIC - WACC > 0 → +0.5; Net Debt/EBITDA < 2.0 → +0.5.
-  - **EBITDA <= 0 İstisnası (REV-B Yama 1.5 — BULGU-017):** `EBITDA <= 0` ise `Net Debt / EBITDA < 2.0` kuralından `+0.5` sağlık puanı **verilmez** (`Net Debt < 0` ise `+0.25`, aksi hâlde `-0.5`). Bu, zarar eden şirketlerin hatalı biçimde yüksek sağlık puanı almasını engeller.
-- Büyüme ölçekleme (REV-B): `clip((growth - sector_median) / max(sector_MAD, 0.05), -1.0, +1.0)` — medyan `0` iken bölme hatası `max(sector_MAD, 0.05)` ile korunur.
+- **Büyüme (Temel Büyüme `0.13`):** YoY Revenue Growth ve YoY EPS/FCF Growth, sektör medyanına göre `clip((growth - sector_median) / max(sector_MAD, 0.05), -1.0, +1.0)` ile `[-1, +1]` ölçeklenir.
+- **Kârlılık/Sağlık (Finansal Sağlık `0.08`):** `ROIC - WACC > 0 → +0.5`; `Net Debt/EBITDA < 2.0 → +0.5` *(veya Sektör Adaptörüne göre aşağıdaki eşdeğer bilanço/sermaye kriterleri)*.
+  - **EBITDA <= 0 İstisnası (REV-B Yama 1.5 — BULGU-017):** `EBITDA <= 0` ise `Net Debt / EBITDA < 2.0` kuralından `+0.5` sağlık puanı **verilmez** (`Net Debt < 0` ise `+0.25`, aksi hâlde `-0.5`).
 
-**Negatif EPS / Negatif FCF İstisnası (KRİTİK):**
+**2. Zorunlu Sektör Adaptörleri (`GICS` Eşlemeli — `P0-06`):**
 
-- EPS veya FCF negatifse F/K kullanılmaz (N/A), ceza verilmez.
-- Bunun yerine EV/Sales sektör medyanıyla kıyaslanır.
-- VE Brüt Kâr Marjı >= %40 + Gelir Büyümesi >= %20 → "Yüksek Büyüme Fazı", büyüme ağırlığı %75'e çıkar.
-- Aksi halde sağlık puanı -1.0 atanır.
+`FCFF`, `EV/EBITDA`, `Net Debt/EBITDA` ve brüt kâr marjı **her sektörde geçerli değildir**. Finansal ve varlık-yoğun sektörlerde yanlış metrik kullanımı yasaktır (`NOT_APPLICABLE_FOR_SECTOR`):
 
-### 78.4. DCF Değerleme ve Çift Sayım Önlemi (S_val)
+| Sektör Grubu | Yasak / Uygulanmaz Metrik | Zorunlu Temel Sağlık & Büyüme Metrikleri | Zorunlu Değerleme Adaptörü (Bölüm 78.4) |
+|---|---|---|---|
+| **Standart Sanayi / Yazılım** | — | `ROIC - WACC`, `Net Debt/EBITDA`, `OCF/NI`, Yazılım için `Rule of 40 (RevGr + FCF Margin)` | `FCFF` DCF + `EV/EBITDA` (veya Yazılımda `EV/FCF`, `EV/NTM Sales`) |
+| **Bankalar (`GICS Banks`)** | `FCFF`, `EV/EBITDA`, `Net Debt/EBITDA`, Brüt Marj | `ROTCE` / `ROE vs COE`, `CET1` sermaye oranı, kredi kalitesi (`NPL`, `LLR/Loans`, `NCO`), `NIM` | **Excess Return / DDM** + **`P/TBV` vs `ROTCE` regresyon adil değeri** |
+| **Sigorta (`GICS Insurance`)** | `FCFF`, `EV/EBITDA`, `Net Debt/EBITDA`, Brüt Marj | **`Combined Ratio`** (`< %100` sigortalama kârı), rezerv gelişimi/yeterliliği (`RBC`), `ROE`, yatırım portföyü kalitesi | **DDM / Excess Return** + **`P/BV` vs `ROE` adil değeri** |
+| **GYO / REIT (`GICS Real Estate`)** | Ham `EPS`, `F/K`, `FCFF` | **`FFO` / `AFFO` büyümesi**, **`Net Debt / EBITDAre`**, `Fixed Charge Coverage`, `AFFO Payout Ratio`, doluluk oranı | **`AFFO` / `FFO` İskonto Modeli** + **`P/AFFO`** + **`NAV` İskontosu** |
+| **Emtia / Döngüsel / Altyapı** | Zirve tek-yıl çarpanı | Orta-döngü normalize marj (`Mid-Cycle EBITDA/FCF`), `CapEx/Sales`, Altyapıda düzenlenmiş varlık tabanı (`RAB`) & faiz karşılama | Normalize `Mid-Cycle FCFF` DCF / `EV/RAB` |
 
-**Yöntem:** FCFF, şirket bazlı WACC ile iskonto.
+**3. Zorunlu Finansal Kalite & Borç/Likidite Kontrol Şablonu (`P1 — Raporlama Zorunlu; Önerilen Eşikler Kalibrasyon Bekler [NEEDS_CALIBRATION]`):**
+- **Finansal Kalite:** Sloan/Bilanço **Accruals** oranı, **Nakit Dönüşümü** (`OCF / Net Income` ve `FCF / Net Income`), çalışma sermayesi günleri (`DSO`, `DIO`, `DPO` trendi), `Non-GAAP` vs `GAAP` mutabakat farkı, finansal **Restatement** bayrağı ve **SBC sonrası net hisse seyrelmesi** her analiz çıktısında raporlanır.
+- **Borç ve Refinansman Stresi:** Önümüzdeki 24 aylık **borç vade duvarı**, `EBIT / Faiz Gideri` (faiz karşılama), değişken faizli borç payı, döviz uyumsuzluğu ve kredi limiti (`revolver`) tamponu raporlanır *(önerilen eşik sayıları kanıt olmadan aktif ret/kabul kuralına sabitlenmez)*.
 
-**Çift Sayım Kilidi:**
+**4. Negatif EPS / Negatif FCF İstisnası (Güncellenmiş Dayanıklılık Kontrolleri — `P0-06`):**
+- EPS veya FCF negatifse F/K kullanılmaz (`N/A`), salt muhasebe zararı nedeniyle kör ceza verilmez; bunun yerine sektör adaptörü (`EV/Sales` veya GYO için `P/AFFO`) kıyaslanır.
+- `Brüt Kâr Marjı >= %40 AND Gelir Büyümesi >= %20` ("Yüksek Büyüme Fazı") sağlansa dahi aşağıdakiler **zorunlu raporlanır ve kontrol edilir**:
+  1. **Nakit Pisti (`Cash Runway`):** `(Cash & ST Investments) / max(|Annual_FCF_Burn|, 1e-6)` (ay cinsinden raporlanır).
+  2. **Borç ve Refinansman Kontrolü:** `Net Cash` konumu yoksa (yaklaşan vade duvarı > nakit + kullanılabilir kredi veya faiz karşılama bozulmuşsa) yüksek büyüme muafiyeti otomatik `+` puan vermez, risk uyarısı (`HIGH_REFINANCING_RISK`) işlenir.
+  3. **Seyrelme (`Dilution`) Kontrolü:** Yıllık seyreltilmiş hisse adedi artışı (`YoY_Diluted_Share_Growth`) ve SBC oranı raporlanır; aşırı seyrelme nakit pisti puanından düşülür.
+- Yüksek büyüme koşulu sağlanmıyorsa sağlık puanı `-1.0` atanır.
 
-- **SBC (Stock-Based Compensation):** FCFF hesaplanırken geri eklenmez (gerçek maliyet sayılır). Terminal yılda ekstra hisse seyrelmesi (dilution) uygulanmaz.
-- **EV → Equity Köprüsü:** `Equity Value = EV - Total Debt + Cash & Short-Term Investments`. Nakit kalemi yalnızca burada kullanılır (non-operating assets içinde tekrar sayılmaz).
+### 78.4. Değerleme, Tam `EV → Equity` Köprüsü, DCF Yönetişimi ve Sektör Örnekleri (`S_val` — `P0-06`)
 
-**Skor Dönüşümü:**
+**1. Yöntem Seçimi:** Standart şirketlerde şirket bazlı WACC ile `FCFF` DCF; Banka/Sigorta/GYO için Bölüm 78.3 tablosundaki sektör adaptörü adil değer modeli (`FairValue_per_share`) kullanılır.
+
+**2. DCF Yönetişimi & Çift Sayım Kilidi:**
+- **SBC Kilidi:** FCFF hesaplanırken SBC geri eklenmez (gerçek maliyet sayılır); terminal yılda ekstra seyrelme çift sayılmaz.
+- **WACC Bileşenleri:** $\text{WACC} = w_e \cdot (r_f + \beta \cdot ERP) + w_d \cdot k_d \cdot (1 - T)$ *(EK-F `DCF_ERP = 0.05`, `DCF_FORECAST_YEARS = 5`, `DCF_TERMINAL_GROWTH_CAP = 0.025`)*.
+- **Zorunlu Sınır (`g < WACC`):** Terminal büyüme $g \ge \text{WACC}$ veya $g > \text{DCF\_TERMINAL\_GROWTH\_CAP}$ ise hesap **GEÇERSİZ** sayılır (`INVALID_TERMINAL_GROWTH → WAIT(\"DATA_QUALITY\")`).
+- **Terminal Değer Payı (`TV / EV`) & Senaryolar:** `TV / EV` oranı, **Bear / Base / Bull** senaryoları ve **`WACC × g` duyarlılık tablosu** her DCF raporunda zorunlu gösterilir (`TV/EV` için önerilen uyarı eşikleri `NEEDS_CALIBRATION` statüsündedir).
+
+**3. Tam `EV → Equity` Köprüsü (`P0-06`):**
+$$\text{Equity Value} = EV - \text{Total Debt} - \text{Lease Liabilities}_{\text{(borçta yoksa)}} - \text{Preferred Equity} - \text{Non-Controlling Interest (NCI)} - \text{Unfunded Pension} + \text{Cash \& ST Investments}$$
+$$\text{FairValue}_{\text{per\_share}} = \frac{\text{Equity Value}}{\text{Diluted\_Shares\_Outstanding}}$$
+*(Nakit kalemi yalnızca bu köprüde eklenir; non-operating assets içinde çift sayılmaz. `EV <= 0` veya `Equity Value <= 0` durumunda yapay pozitif adil değer üretilmez → `S_val = -1.0` veya `NEGATIVE_EQUITY_VALUE_WARNING`.)*
+
+**Skor Dönüşümü (Tüm Sektörler İçin Ortak):**
 
 ```
-Margin_of_Safety = (FairValue - Price) / Price
+Margin_of_Safety = (FairValue_per_share - Price) / Price
 S_val = clip(Margin_of_Safety / 0.30, -1.0, +1.0)
 ```
+
+**4. Dört Sektör İçin Zorunlu Sayısal Örnek Hesaplar (`P0-06` Kabul Ölçütü):**
+
+| Örnek Şirket (Temsilî GICS) | Seçilen Yöntem | Girdi Verileri (`PIT`) | Ara Adımlar & Tam Hesap | `FairValue` & `S_val` |
+|---|---|---|---|---|
+| **A. Standart Sanayi / Yazılım** (`IND-TECH`) | `FCFF` DCF + Tam `EV→Equity` | `FCFF_{1..5}` PV `= $18.0B`, `WACC = 9.0%`, `g = 2.5%` (`< 9.0%`), `FCFF_5*(1+g) = $5.2B`, `Total Debt = $12.0B`, `Lease = $1.5B`, `Preferred = $0.5B`, `NCI = $1.0B`, `Pension = $0.5B`, `Cash = $9.0B`, `Diluted = 1.00B`, `Price = $72.00` | `TV_5 = 5.2 / (0.09 - 0.025) = $80.0B`, `PV(TV) = 80 / 1.09^5 = $51.99B`, `EV = 18.0 + 51.99 = $69.99B` (`TV/EV = 74.3%`). `Equity = 69.99 - 12.0 - 1.5 - 0.5 - 1.0 - 0.5 + 9.0 = $63.49B`. Duyarlılık (`WACC 8–10% × g 2.0–2.5%`): Bear `$53.1`, Base `$63.49`, Bull `$76.8`. | `FairValue = $63.49`; `MoS = (63.49 - 72)/72 = -11.82%` → **`S_val = clip(-0.1182/0.30, -1, 1) = -0.3940`** |
+| **B. Banka** (`BANK-EX`) | `P/TBV` & `ROTCE / COE` | `TBVPS = $40.00`, `ROTCE = 14.0%`, `COE = 10.0%`, `g = 2.5%`, `CET1 = 12.8%`, `NPL = 0.7%`, `Price = $48.00` | `Fair_P_TBV = (ROTCE - g)/(COE - g) = (0.14 - 0.025)/(0.10 - 0.025) = 1.5333×`. `FCFF` ve `EV/EBITDA` = `NOT_APPLICABLE_FOR_SECTOR`. | `FairValue = 40.00 × 1.5333 = $61.33`; `MoS = +27.78%` → **`S_val = +0.9259`** |
+| **C. Sigorta** (`INS-EX`) | `P/BV` vs `ROE` + `Combined Ratio` | `BVPS = $60.00`, `ROE = 13.0%`, `COE = 9.5%`, `g = 2.5%`, `Combined Ratio = 92.5% (< 100%)`, `Price = $75.00` | `Fair_P_BV = (0.13 - 0.025)/(0.095 - 0.025) = 1.5000×`. Sigortalama kârı pozitif (`92.5%`); `FCFF` = `NOT_APPLICABLE`. | `FairValue = 60.00 × 1.50 = $90.00`; `MoS = +20.00%` → **`S_val = +0.6667`** |
+| **D. GYO / REIT** (`REIT-EX`) | `P/AFFO` + `NAV` | `AFFO/sh = $4.20`, Sektör adil `P/AFFO = 20.0×` (`CapRate/DDM` uyumlu), `NAV = $86.00`, `Net Debt/EBITDAre = 4.8×`, `Price = $74.00` | `FV_AFFO = 4.20 × 20.0 = $84.00`; karma adil değer `0.5*84 + 0.5*86 = $85.00`. `EPS` ve `FCFF` = `NOT_APPLICABLE`. | `FairValue = $85.00`; `MoS = +14.86%` → **`S_val = +0.4955`** |
 
 ### 78.5. Forecast Engine ve Kalibrasyon
 
@@ -4442,7 +4602,71 @@ S_val = clip(Margin_of_Safety / 0.30, -1.0, +1.0)
 
 (50–54 aralığı RET_CONF_WAIT=55 olduğu için WAIT'e düşer.)
 
-**`class_probability` kullanımı (v6.1):** WAIT eşikleri **en yüksek sınıf olasılığına** uygulanır: `max(P_BULLISH, P_BEARISH, P_NEUTRAL) < 65 → WAIT`. Seçilen sınıf (mode) ile en yüksek sınıf olasılığı aynıdır.
+**`class_probability` kullanımı (`v6.1 + P0-03`):** Kalibrasyon yeterliliği `max(P_BULLISH, P_BEARISH, P_NEUTRAL) >= 65` ile ölçülür; ancak **`BUY_CANDIDATE` üretimi için seçilen sınıfın (mode) `BULLISH` olması ve `P_BULLISH >= 65` sağlaması ayrıca ZORUNLUDUR**. `BEARISH` veya `NEUTRAL` yüksek olasılığı (`>= 65`) hiçbir koşulda AL onayı değildir → `WAIT("CLASS_DIRECTION_NOT_BULLISH")` (Bölüm 76.3 doğruluk tablosuna bakınız).
+
+**Kalibrasyon İzleme ve Olasılık Ağırlıklı Net Beklenen Değer (EV) Şablonu (`P1`):**
+- Her kalibrasyon havuzunda `OOS_FORECAST >= 200` sayısının yanı sıra: **ampirik `P10–P90` kapsama oranı** (hedef `%80`), **pinball loss**, **etkin örneklem büyüklüğü ($N_{\text{eff}}$)** ve rejim bazlı minimum örneklem sayısı raporlanır.
+- **`P50` Tek Başına Yeterli Değildir:** Giriş değerlendirmesinde `(P10, P50, P90)` dağılımı, `c_round_trip` işlem maliyeti ve olasılık ağırlıklı net beklenen değer birlikte raporlanır *(önerilen ağırlıklar ampirik kalibrasyon olmadan sabit norm yapılmaz — `DRAFT_PROPOSAL`)*.
+
+### 78.6. Makro Rejim ve Cross-Asset Motoru (`S_macro`, %21 = `0.13 + 0.08` — `P0-01`)
+
+`W-2026-11-B` içindeki **Makro Rejim (`0.13`)** ve **Cross-Asset / Piyasa Genişliği (`0.08`)** faktörleri aşağıdaki deterministik kurallarla `[-1, +1]` aralığında hesaplanır:
+
+1. **Makro Rejim ve Ekonomik Koşullar (`S_macro_regime`, Ağırlık = `0.13`, Zorunlu):**
+   - **PIT Kaynaklar (`available_at <= decision_time`):** CBOE `VIX` (günlük), FRED `DGS10 - DGS2` (`10Y-2Y` getiri eğrisi eğimi, günlük), `BAMLH0A0HYM2` (`HY OAS` kredi spreadi ve 20G değişimi), `INDPRO / PAYEMS / CPI` yayın rejim tablosu.
+   - **Formül:**
+     - `s_vix = clip((20.0 - VIX_t) / 15.0, -1.0, +1.0)` *(düşük/sakin VIX pozitif, yüksek VIX negatif)*
+     - `s_hy = clip(-(HY_OAS_t - HY_OAS_med_252d) / max(HY_OAS_iqr_252d, 0.50), -1.0, +1.0)` *(kredi spread daralması pozitif, genişleme negatif)*
+     - `s_curve = clip(Spread_10Y_2Y_bps / 150.0, -1.0, +1.0)`
+     - `S_macro_regime = clip(0.45 * s_vix + 0.35 * s_hy + 0.20 * s_curve, -1.0, +1.0)` *(eğer Bölüm 76.10A `CRISIS_STRESS` aktifse `S_macro_regime <= -0.75` tavanlanır)*.
+   - **Eksik Veri:** Zorunlu faktör → herhangi bir makro girdi `STALE`/`MISSING` ise `WAIT("DATA_QUALITY")`.
+
+2. **Cross-Asset ve Piyasa Genişliği (`S_cross_asset`, Ağırlık = `0.08`, Zorunlu):**
+   - **PIT Kaynaklar:** `SPY` vs `SMA(50)/SMA(200)`, NYSE/NASDAQ `NH - NL` veya `% > SMA(50)` genişlik oranı (`breadth_pct`), `DXY` 20G z-skoru, `RSP/SPY` eşit ağırlık göreceli gücü (`20G` getiri farkı).
+   - **Formül:**
+     - `s_breadth = clip((breadth_pct - 0.50) / 0.30, -1.0, +1.0)`
+     - `s_eqw = clip((R_20d(RSP) - R_20d(SPY)) / 0.04, -1.0, +1.0)`
+     - `s_dxy = clip(-z_20d(DXY) / 2.5, -1.0, +1.0)` *(ani dolar şoku risk varlıkları için negatif)*
+     - `S_cross_asset = clip(0.50 * s_breadth + 0.25 * s_eqw + 0.25 * s_dxy, -1.0, +1.0)`.
+
+### 78.7. Sektör ve Rekabet Konumu Motoru (`S_sector`, %9 = `0.09` — `P0-01`)
+
+- **Ağırlık = `0.09` (Zorunlu):** GICS Sektör ETF'i (`XLK`, `XLF`, `XLV`, vb.) ile şirket göreceli gücü ve sektör kâr marjı konumu ölçülür (`available_at <= decision_time`).
+- **Formül:**
+  - `s_etf_rs = clip((R_60d(Sector_ETF) - R_60d(SPY)) / 0.08, -1.0, +1.0)` *(60 iş günlük sektör göreceli performansı)*
+  - `s_stock_vs_sec = clip((R_60d(Stock) - R_60d(Sector_ETF)) / 0.12, -1.0, +1.0)`
+  - `s_moat_margin = clip((OpMargin_stock - OpMargin_sector_median) / max(OpMargin_sector_MAD, 0.05), -1.0, +1.0)`
+  - `S_sector = clip(0.40 * s_etf_rs + 0.30 * s_stock_vs_sec + 0.30 * s_moat_margin, -1.0, +1.0)`.
+- **Eksik Veri:** Sektör ETF/medyan verisi yoksa zorunlu faktör gereği → `WAIT("DATA_QUALITY")`.
+
+### 78.8. Duyarlılık, Haber, Analist ve Options Motoru (`S_sent`, %13 = `0.08 + 0.03 + 0.02` — `P0-01`)
+
+Ajanların serbest sayısal puan uydurması **KESİNLİKLE YASAKTIR** (Bölüm 76.12). Ajan yalnızca PIT zaman damgalı ham kanıtı ve **aşağıdaki sınırlı kategorik rubriği** seçer; nihai sayısal skor deterministik kod/formül tarafından atanır:
+
+1. **Haber ve Katalizör Etkisi (`S_news`, Ağırlık = `0.08`, Zorunlu):**
+   - Son `20` iş günü içindeki doğrulanmış birincil haber/8-K olayları için sınırlı kategori etiketi:
+     - `STRONG_POSITIVE_CATALYST` (onaylı kılavuz yükseltmesi, büyük sözleşme/ürün onayı) → `+1.0`
+     - `MODERATE_POSITIVE` → `+0.5`
+     - `NEUTRAL_OR_NO_MATERIAL_EVENT` → `0.0`
+     - `MODERATE_NEGATIVE` → `-0.5`
+     - `SEVERE_NEGATIVE_CATALYST` (SEC soruşturması, kılavuz kesintisi, kritik ürün arızası) → `-1.0`
+   - Birden fazla olay varsa zaman-sönümlü (`w = exp(-ln(2) * age_days / 7.0)`) ağırlıklı ortalama alınır ve `clip(..., -1.0, +1.0)` uygulanır. Kanıt `evidence[]` boşsa veya URL/PIT zamanı yoksa kabul edilmez → `WAIT("DATA_QUALITY")`.
+
+2. **Analist Revizyonları (`S_analyst`, Ağırlık = `0.03`, Opsiyonel):**
+   - Son `30` gün içindeki NTM EPS yukarı/aşağı revizyon oranı `rev_breadth = (up_revs - down_revs) / max(total_revs, 1)` ve ortalama hedef/EPS revizyon % değişimi:
+     `S_analyst = clip(0.60 * rev_breadth + 0.40 * clip(eps_est_chg_30d_pct / 0.05, -1.0, +1.0), -1.0, +1.0)`.
+   - Veri yoksa `NOT_AVAILABLE` işaretlenir; `%3` ağırlığı Bölüm 77 Adım 5 (%80 kuralı) uyarınca kalan aktif faktörlere orantılı dağıtılır.
+
+3. **Options / Positioning (`S_options`, Ağırlık = `0.02`, Opsiyonel):**
+   - PIT opsiyon verisi varsa `25-delta Call/Put Skew` (normalleştirilmiş 252G z-skoru) ve `Put/Call hacim oranının` 20G ortalamasından sapması:
+     `S_options = clip(0.50 * (-z_skew_25d / 2.0) + 0.50 * (-(pc_ratio_20d - pc_med_252d) / max(pc_iqr_252d, 0.20)), -1.0, +1.0)`.
+   - Veri yoksa `NOT_AVAILABLE` işaretlenir; `%2` ağırlığı orantılı dağıtılır.
+
+**`P0-01` Deterministik Hesaplama ve Eksik Veri Örneği (`W-2026-11-B` Tam `%100` Doğrulama):**
+- **Sabit Girdi Anlık Görüntüsü (`asof = available_at <= decision_time`):** `S_tech_trend = +0.50` (`0.15`), `S_tech_mom = +0.60` (`0.10`), `S_macro_regime = +0.40` (`0.13`, `VIX=16.5 → +0.233`, `HY=-0.5σ → +0.50`, `Curve=+90bp → +0.60`), `S_fund_growth = +0.70` (`0.13`), `S_val = +0.30` (`0.11`), `S_sector = +0.55` (`0.09`), `S_cross_asset = +0.25` (`0.08`), `S_fund_health = +0.50` (`0.08`), `S_news = +0.50` (`0.08`, kategori `MODERATE_POSITIVE`), `S_analyst = +0.40` (`0.03`), `S_options = NOT_AVAILABLE` (`0.02` opsiyonel eksik).
+- **Ara Adım 1 (Aktif Ağırlık Toplamı):** `1.00 - 0.02 = 0.98 >= 0.80` (geçer; tüm 9 zorunlu faktör mevcut).
+- **Ara Adım 2 (Ham Toplam):** `0.15(0.50) + 0.10(0.60) + 0.13(0.40) + 0.13(0.70) + 0.11(0.30) + 0.09(0.55) + 0.08(0.25) + 0.08(0.50) + 0.08(0.50) + 0.03(0.40) = 0.0750 + 0.0600 + 0.0520 + 0.0910 + 0.0330 + 0.0495 + 0.0200 + 0.0400 + 0.0400 + 0.0120 = 0.4725`.
+- **Ara Adım 3 (Opsiyonel Yeniden Normalizasyon & Sonuç):** `SignedScore = 0.4725 / 0.98 = +0.482143`; **`ARFEZ_Score = 50 + 50 × 0.482143 = 74.11`** (`WEAK_BULLISH`). İki bağımsız ajan aynı anlık görüntüde birebir `74.11` üretir.
 
 **Kalibrasyon yetersizse:** `INSUFFICIENT_CALIBRATION_DATA` üretilir; pozisyon büyüklüğünü artıran çarpan devre dışıdır; hiçbir şekilde pozitif avantaj varsayılmaz. COLD_START modunda ham olasılıklar kaydedilir (Bölüm 75).
 
@@ -4470,9 +4694,9 @@ Her alt skor `S_i ∈ [0, 100]` aralığına normalize edilir; 0 = "bozulma yok"
 
 **Ağırlık seti kimliği:** `SAT-W-2026-12-A` (v6.2.1 ile tam kapasitede). Backtest ve kalibrasyon havuzları `weight_set_id`'ye göre ayrıştırılır.
 
-**Feature-flag kontrollü kapama (v6.2.1):** `PHASE_1_CORE_ONLY = true` iken `S_Volume/Inst` ve `S_Valuation` feature-flag ile kapatılır (`ENABLE_S_VOLUME_INST: false`, `ENABLE_S_VALUATION: false`); bu alt motorlar `None` döner ve `normalize_weights` (Bölüm 78A.5) tarafından kalan 3 alt motorun ağırlıkları orantılı yeniden dağıtılır. Bu bir stub değildir — alt motorların tam implementasyonu hazırdır (Bölüm 78A.4, 78A.5), yalnızca Faz 1 güvenlik kilidi nedeniyle devre dışıdır. Faz 2 backtest onayıyla `ENABLE_S_VOLUME_INST: true` ve `ENABLE_S_VALUATION: true` olarak açılır.
+**Feature-flag kontrollü kapama (v6.2.1 + P0-05 Kanıt Dürüstlüğü):** `PHASE_1_CORE_ONLY = true` iken `S_Volume/Inst` ve `S_Valuation` feature-flag ile kapatılır (`ENABLE_S_VOLUME_INST: false`, `ENABLE_S_VALUATION: false`); bu alt motorların `subscores` değeri `None` kalır (kesinlikle `0.0` skor verilmez) ve `normalize_weights` (Bölüm 78A.5) yalnızca bu alt motorların **ağırlıklarını** `0.0`'a düşürerek kalan aktif alt motorların ağırlıklarını orantılı yeniden dağıtır. Matematiksel spesifikasyon ve `EK-G` referans prototip kodu şartnamede tanımlıdır (`SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED`); ancak üretim `arfez/` paketi inşa edilmediği ve çalışma zamanı `pytest`/canlı veri koşumu yapılmadığı için uygulama ve test statüsü **`SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`** kalır (`EK-L`, `EK-O.2`). Faz 2 backtest onayıyla `ENABLE_S_VOLUME_INST: true` ve `ENABLE_S_VALUATION: true` olarak açılır.
 
-**Eksik veri davranışı (v6.2.1 — `normalize_weights`):** Herhangi bir alt motor veri yetersizliği nedeniyle `None` dönerse, ağırlığı `0.0`'a düşürülür ve kalan aktif alt motorların ağırlıkları orantılı olarak yeniden normalize edilir (toplam = 1.00). Hata fırlatılmaz; bu özellikle `S_Valuation`'ın temel veriye (PE, EV/EBITDA) bağımlı olduğu durumlar için kritiktir (Bölüm 78A.5 — `VAL_DATA_MISSING_REWEIGHTED`).
+**Eksik veri davranışı (v6.2.1 — `normalize_weights`):** Herhangi bir alt motor veri yetersizliği nedeniyle `None` dönerse (`None` = veri yokluğu/kapalı; `0.0` = ölçüm sonucu "bozulma yok"), `normalize_weights` içinde yalnız o alt motorun **ağırlığı** `0.0`'a düşürülür ve kalan aktif alt motorların ağırlıkları orantılı olarak yeniden normalize edilir (toplam = 1.00). Hata fırlatılmaz; tüm alt motorlar `None` dönerse fail-closed `HOLD` (`SUBSCORES_DATA_MISSING_FAIL_CLOSED`, `SAT_DATA_WARNING`) uygulanır (Bölüm 78A.5 — `VAL_DATA_MISSING_REWEIGHTED`, `VAL_NO_VALID_MULTIPLES_REWEIGHTED`).
 
 ### 78A.2. S_Trend — Trend ve Teknik Bozulma (AKTİF)
 
@@ -4499,6 +4723,11 @@ S_Trend_RS = 100 (β_RS < 0 AND RS_t < SMA(RS, 50)) # RS negatif eğim + 50-SMA 
 
 S_Trend = 0.40 · S_Trend_MA + 0.30 · S_Trend_ADX + 0.30 · S_Trend_RS
 ```
+
+**Eksik Önceki Dönem (`adx14_prev`, `+DI_prev`) Davranışı (`P0-05`):**
+- Güncel `ADX(14)` veya `+DI(14)` değerleri **asla** önceki dönem değeri (`adx14_prev`, `plus_di_prev`) yerine kullanılmaz (`else adx` / `else plus_di` sessiz fallback'i yasaktır).
+- `ADX < 20 AND -DI > +DI` (`S_Trend_ADX = 100`) koşulu önceki dönem verisine bağlı değildir; bu durum oluşmuşsa `S_Trend_ADX = 100` uygulanır (eksik önceki dönem bilgisi ayrıca `TREND_ADX_PREV_MISSING_WEAK_TREND_APPLIED` ile loglanır).
+- Aksi halde, `+DI` aşağı kırılımı (`+DI < +DI_prev`) veya `ADX >= 40` zirve dönüşü (`ADX < ADX_prev`) karşılaştırması için gerekli `adx14_prev` veya `plus_di_prev` eksik/geçersizse (`None`, `NaN/Inf`, `bool` veya `Bölüm 76.9` `GLOBAL > MACRO > FIELD` kalite kapısında `quality_status != "VALID"` ya da `field_quality[key] != "VALID"` / eksik), önceki dönem karşılaştırması **çalıştırılmaz** (`S_Trend_ADX = None`, `TREND_ADX14_PREV_MISSING_COMPARISON_SKIPPED` / `TREND_PLUS_DI_PREV_MISSING_COMPARISON_SKIPPED` + `SAT_DATA_WARNING`), `S_Trend` ağırlıkları yalnız mevcut alt bileşenler (`S_Trend_MA`, `S_Trend_RS`) üzerinden yeniden normalize edilir ve kapsama oranı (`trend_coverage_ratio`) ile eksik faktörler kaydedilir. Tüm bileşenler `None` ise `S_Trend = None` döner.
 
 **Kanonik kaynak:** O'Neil (50-SMA kırılımı), Weinstein (30-haftalık MA = ~150-günlük SMA evre geçişi), Wilder (ADX), Jegadeesh-Titman (RS). Tüm formüller deterministiktir; Bölüm 78.2 S_tech ile ortak girdileri paylaşır ancak farklı normalizasyon ve eşikler kullanır.
 
@@ -4608,12 +4837,13 @@ $$S_{\text{Valuation}} = \text{clip}\left(0.65 \cdot S_{ValZ} + (35.0 \text{ eğ
 
 `reason_codes` içine `VAL_OVERVALUED_DECEL_STOP_TIGHTENED` yazılır.
 
-#### 78A.5.4. Eksik Veri Davranışı
+#### 78A.5.4. Eksik Veri Davranışı (`P0-05` Doğrulaması)
 
-Temel veri (PE, EV/EBITDA, EV/Sales, büyüme, revizyon) yoksa:
-- `compute_valuation_score` `(None, 1.0, False, ["VAL_DATA_MISSING_REWEIGHTED"])` döndürür.
-- `normalize_weights` `S_valuation` ağırlığını `0.0`'a düşürür ve kalan alt motorlara orantılı dağıtır.
-- Hiçbir hata fırlatılmaz; bu özellikle yeni listelenmiş şirketler (IPO < 5 yıl) ve temel verisi gecikmeli ADR'ler için kritiktir.
+Temel veri (`fund_data`) yoksa veya geçerli 5 yıllık çarpan yoksa:
+- `compute_valuation_score` `(None, 1.0, False, ["VAL_DATA_MISSING_REWEIGHTED"])` (veya çarpan yetersizliğinde `["VAL_NO_VALID_MULTIPLES_REWEIGHTED"]`) döndürür.
+- **Dönüş değerindeki `1.0` çarpanının anlamı:** Bu `1.0` değeri **bir değerleme skoru veya varsayılan risk puanı değildir**. İkinci dönüş elemanı `tighten_mult` (`STOP_TIGHTEN_FACTOR`) olup `Val_Z > 2.0 AND GrowthLoss` sağlandığında `0.80` olarak Chandelier stop çarpanını `%20` daraltır; veri yokluğunda (`s_val = None`) `1.0` döndürülmesi `eff_m = base_m × 1.0` ile **değerleme kaynaklı ek stop daraltmasının uygulanmadığını** ifade eden etkisiz (identity) çarpandır.
+- `s_val = None` kaldığı için `normalize_weights` `S_valuation` **ağırlığını** `0.0`'a düşürür ve aktif alt motorlara orantılı dağıtır (değerleme skoru asla `0.0` sayılmaz).
+- `VAL_DATA_MISSING_REWEIGHTED` / `VAL_NO_VALID_MULTIPLES_REWEIGHTED` etiketi `SellEngine.evaluate` içinde `SatDecision.reason_codes` listesine (ve `ENABLE_S_VALUATION = true` iken `SAT_DATA_WARNING` + eksik faktör bayrağıyla) doğrudan aktarılır; hata fırlatılmaz.
 
 **Kanonik kaynak:** Fama-French (Value factor), Peter Lynch (PEG), Richard Sloan (Accrual Anomaly), Chan-Jegadeesh-Lakonishok (Earnings Revision Momentum), O'Neil (CANSLIM "D" — earnings deceleration).
 
@@ -4638,11 +4868,13 @@ Temel veri (PE, EV/EBITDA, EV/Sales, büyüme, revizyon) yoksa:
 | `RISK_OFF` (düşüş) | 90 |
 | `CRISIS_STRESS` | 100 (maksimum baskı) |
 
-**Modifikatörler:**
+**Modifikatörler ve Eksik/Kalitesiz Makro Veri Davranışı (`P0-05`):**
 - VIX > 25 (`HIGH_VOLATILITY_VIX`) → S_Regime += 10 (tavan 100)
-- S&P 500 < 50-SMA → S_Regime += 5
-- NH-NL negatif (yeni dip > yeni zirve) → S_Regime += 5
-- DXY hızlı yükseliş (`> +2σ` 20-gün) → S_Regime += 10 (büyüme hisseleri için Risk-Off tetikleyici)
+- S&P 500 < 50-SMA (`sp500_below_sma50 == True`) → S_Regime += 5
+- NH-NL negatif (`nh_nl_negative == True`, yeni dip > yeni zirve) → S_Regime += 5
+- DXY hızlı yükseliş (`dxy_spike_2sigma == True`, `> +2σ` 20-gün) → S_Regime += 10 (büyüme hisseleri için Risk-Off tetikleyici)
+- **Sessiz `False` Yasağı ve `GLOBAL > MACRO > FIELD` Kalite Kapısı (`Bölüm 76.9` uyumu):** Tüm sayısal ve Boolean makro modifikatörler ortak `_resolve_quality_status` kapısından geçer. Global `quality_status != "VALID"` (veya eksik), `macro_quality_status != "VALID"`, `field_quality` / `field_quality[key]` eksik ya da `!= "VALID"`, değer eksik (`None`/anahtar yok), tip geçersiz (`bool`/sonlu sayı dışı) veya `vix <= 0` durumunda faktör **asla `False` (risksiz) veya `VALID` kabul edilmez**; gerçek durum etiketi (`MISSING`, `UNKNOWN`, `STALE`, `DELAYED`, `CONFLICT`, `INVALID`) korunur.
+- **Kısmi Hesaplama ve Bloklama:** Global `quality_status != "VALID"` ise, zorunlu `macro_quality_status` eksik/`!= "VALID"` ise (`REGIME_MACRO_DATA_{status}_BLOCKED`), `market_regime` geçersiz/eksik ise veya alan kalitesi `CONFLICT` / `INVALID` (veya `vix <= 0`) ise `S_Regime = None` döner (`REGIME_*_BLOCKED`, `SAT_DATA_WARNING`). Global, makro ve `market_regime` geçerli (`VALID`) iken tekil modifikatörlerden bir kısmı `MISSING`/`UNKNOWN`/`STALE`/`DELAYED` ise (çatışma/bozukluk yoksa) Bölüm 78A.6 taban rejim eşlemesi + doğrulanmış modifikatörler üzerinden kısmi `S_Regime` hesaplanır; ancak kullanılan modifikatör oranı (`k/4`), eksik faktör adları, faktör durum haritası, `REGIME_PARTIAL_MODIFIERS_COVERAGE_{k}OF4` ve `SAT_DATA_WARNING` kodları karar ve audit çıktısına açıkça yazılır.
 
 ### 78A.7. Exit_Risk_Score Sentezi ve Sınıflandırma (v6.2.1)
 
@@ -4808,26 +5040,45 @@ Stop_active_short_t = min(Stop_active_short_{t-1}, Stop_active_short_t)
 
 **Not (v6.1):** Long-only sistemde (Faz-1) yalnızca long formülü aktiftir. Short formülü Faz-2'de (long-short desteği açıldığında) kullanılacaktır. Bölüm 31.2'deki eski stop formülü SUPERSEDED'dir; bu bölüm tek kanonik kaynaktır. Yapısal stop mesafesinin ATR stopuna göre 1.5 kat sınırı hem long hem short pozisyonlarda geçerlidir.
 
+**Stop Yaşam Döngüsü Aşamalarının Açık Ayrımı (`P0-08` — Karıştırılmaması Gereken 3 Aşama):**
+
+| Aşama | Ne Zaman Çalışır? | Kanonik Kural / Operatör | Neden `min()` vs `max()` Farklıdır? |
+|---|---|---|---|
+| **Faz A — Giriş / İlk Stop Seçimi (`79.1`)** | Yeni AL açılışında (`t = 0`) | **Klasik mod:** `max(Stop_ATR, Stop_struct)` *(yakın koruma)*<br>**Asimetrik mod (`ENABLE_ASYMMETRIC_TPSL=true`):** `min(Stop_ATR, Stop_struct)` (`D_struct <= 1.5 * D_ATR` şartıyla) | Asimetrik modda aşırı yakın fitil avını önlemek için yapısal destek (`Stop_struct`) yeterince yakınsa seçilir (`P0-08`: bu bir giriş seçimidir, trailing gevşetmesi değildir!). |
+| **Faz B — Açık Pozisyon Aktif Stop & Monoton Ratchet (`79A.1–79A.2`)** | Her açık pozisyon barında (`t >= 1`) | `Stop_active_t = max(Stop_active_{t-1}, CE_t, PF_t[, Stop_struct_t])` | Long pozisyonda stop **ASLA aşağı çekilmez** (`Stop_t >= Stop_{t-1}`). Tüm kaynaklar `max()` ile yukarı kilitlenir. |
+| **Faz C — Kademeli Profit Floor Katmanları (`79A.2`)** | `R_gain` eşikleri aşıldıkça | `R_gain < 1.0 → 0`; `1.0 <= R_gain < 2.0 → P_entry × 1.02`; `R_gain >= 2.0 → P_entry + α·(H_t - P_entry)` | Stop mesafesini gevşetmeden açık kârı kilitler (`Stop_active_t` `max()` zincirine beslenir). |
+
 
 ### 79.2. Tekleştirilmiş Gap Stres ve Pozisyon Boyutu (v6.2.1-REV-A ile TP_offset, Target_effective, Effective_RR_Net ve çift cezalandırma yasağı entegre)
 
 `stress_risk_budget` döngüsel değil — portföyün sabit oranıdır (`STRESS_RISK_BUDGET_PCT = 0.015`, %1.5).
 
-**Stres Çıkış Fiyatı:**
-Exit_stress = min(Stop_active, Entry * (1 - |Gap_99|))
-`Gap_99`: Son `VAR_WINDOW_DAYS` (252) iş günündeki en kötü %1'lik overnight gap.
+**Stres Çıkış Fiyatı ve Gap-Through Gerçekleşme Modeli (`P0-08`):**
+- **Overnight Gap Tanımı (`Gap_99`):** Son `VAR_WINDOW_DAYS = 252` PIT iş gününde ölçülen `r_gap,t = (Open_t - Close_{t-1}) / Close_{t-1}` gece-üstü açılış boşluk dağılımının en kötü 1. yüzdelik değerinin mutlak büyüklüğüdür (referans fiyatı `Close_{t-1}`'dir; giriş anında `Close_{t-1} ≈ Entry` ile ölçeklenir).
+- **Planlanan Stres Çıkış Fiyatı:** `Exit_stress = min(Stop_active, Entry * (1 - |Gap_99|))` (giriş anı `Q_gap` boyutlandırması için).
+- **Stop Altında Açılışta (`Gap-Through`, `Open_t < Stop_active_t`) Gerçekleşme Fiyatı (`P0-08`):** Stop emri `Stop_active_t` fiyatından garantili dolum **DEĞİLDİR**. Piyasa stopun altında açılırsa modellenen gerçekleşme fiyatı:
+  $$P_{\text{exec,stop}} = \min(\text{Open}_t,\ \text{Stop}_{\text{active},t}) - \text{slippage}_{\text{sell}}$$
+  burada olay/likidite stres günlerinde `slippage_sell = SLIPPAGE_BP × ref_price × min(applicable_multipliers_max, SLIPPAGE_MAX_MULT)` (`SLIPPAGE_MAX_MULT = 3.0`) uygulanır.
+- **Sayısal Long Pozisyon Örnekleri (`Entry = $100.00`, `Stop_init = $94.00`, `|Gap_99| = 0.08`, `Equity = $100,000`, `risk_pct = 0.01`, `STRESS = 0.015`, `Conf_Mult = 1.0`, kanonik `Spread = %0.04 → Spread/2 = $0.020`, `Slippage = 5 bp → $0.050`, `Commission = $0.005`, tek yön `c_norm = $0.075` → gidiş-dönüş `c_round_trip = $0.150`):**
+  - *Örnek 1 (Normal Stop Tetiklemesi):* `Stop_active = $94.00`, ertesi gün `Open = $96.00`, `Close = $93.50 <= $94.00` → kapanış esası `EXIT`, beklenen dolum `~$93.50 - c_norm` (`93.50 - (0.0187 + 0.04675 + 0.0050) = $93.4296`).
+  - *Örnek 2 (Gap-Through & Likidite Stres Günü, `mult = 3.0`):* Açık pozisyon `Stop_active = $95.00` iken beklenmedik şokla `Open_t = $88.00 < $95.00` açılır → `P_exec_stop` `$95.00` değil `88.00 - (0.0005 × 88.00 × 3.0) = $87.868` (ek olarak yarı-spread `0.0002 × 88.00 = $0.0176` + komisyon `$0.005` düşülürse net `$87.8454`) üzerinden modellenir.
+  - *Örnek 3 (Giriş `Q_gap` Kısıtlaması — kanonik `$0.150` gidiş-dönüş maliyetiyle):* `Exit_stress = min(94.00, 100*(1-0.08)) = $92.00`. `Q_planned = floor(1000 / (6.00 + 0.15)) = 162` pay; `Q_gap = floor(1500 / (8.00 + 0.15)) = 184` pay → `min(162, 184) = 162`. Eğer `|Gap_99| = 0.12` olsaydı `Exit_stress = $88.00` olur ve `Q_gap = floor(1500 / (12.00 + 0.15)) = 123 < 162` ile pozisyon boyutu daralır.
 
-**Maliyet Tanımları (v6.1 — tüm terimler USD/pay cinsinden):**
-Tüm maliyet terimleri USD/pay (Amerikan Doları / hisse adedi) cinsindendir.
-Spread: bid-ask spread'i (USD/pay). Spread/2 = yarı spread (giriş veya çıkış başına).
-0.0005: sabit slippage varsayımı (USD/pay) — Bölüm 9.7'deki "5 bp" karşılığıdır.
-komisyon: USD/pay cinsinden komisyon (broker bazlı).
-c_norm = Spread/2 + 0.0005 + komisyon # USD/pay — tek yön maliyet (giriş VEYA çıkış)
-Round-trip maliyet (giriş + çıkış):
-Giriş: spread ödenir (alışta ask fiyatı) + slippage + komisyon
-Çıkış: spread ödenir (satışta bid fiyatı) + slippage + komisyon
-Her iki işlem için de spread + komisyon ödenir; slippage her iki işlemde de uygulanır.
-c_round_trip = 2 * c_norm # USD/pay — giriş + çıkış maliyeti
+**Maliyet Tanımları (`v6.1 + v7.0 P0-02` Birim Standardizasyonu — Tüm Çıkış Terimleri `USD/pay`):**
+- `SLIPPAGE_BP = 0.0005`: **Oransal slippage oranı** (5 baz puan = `0.0005`, boyutsuz katsayı; sabit USD/pay DEĞİLDİR).
+- `slippage_usd_per_share = SLIPPAGE_BP * reference_price` *(USD/pay — Bölüm 79.1 & EK-F ile birebir aynı tanım; önceki `0.0005 USD/pay` yazımı düzeltilmiştir)*.
+- `Spread_usd = Spread_avg_pct * reference_price` (L1 NBBO yoksa `mean((High - Low) / Close * 0.10) * reference_price` USD/pay). `Spread_usd / 2` = tek yön yarı spread (USD/pay).
+- `commission_usd`: broker komisyonu (USD/pay, ör. `$0.005/pay`).
+- `c_norm_usd = (Spread_usd / 2.0) + (SLIPPAGE_BP * reference_price) + commission_usd` *(USD/pay — tek yön maliyet: giriş VEYA çıkış)*.
+- `c_round_trip_usd = 2.0 * c_norm_usd` *(USD/pay — giriş + çıkış maliyeti; `Q_planned` ve `Q_gap` paydasında **yalnız bir kez** eklenir, `Q_final`'de tekrar düşülmez)*.
+
+**`P0-02` Doğrusal Ölçekleme ve Tek Kesinti Sayısal Doğrulama Tablosu (`Spread = %0.04`, `komisyon = $0.005/pay`, `Equity = $100,000`, `risk_pct = 0.01`, `Conf_Mult = 1.0`, `%6` Stop Mesafesi, `|Gap_99| = %8`):**
+
+| Fiyat (`P_ref`) | `Spread/2` (`USD`) | `Slippage (5 bp)` (`0.0005*P`) | Komisyon | `c_norm_usd` | `c_round_trip_usd` | Stop (`%6`) | `Q_planned` | `Q_gap` (`%8`) | `Q_final = min` |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **$10.00** | `$0.0020` | **`$0.0050`** | `$0.0050` | `$0.0120` | `$0.0240` | `$9.40` (`Δ=0.60`) | `1602` | `1820` | `1602` |
+| **$100.00** | `$0.0200` | **`$0.0500`** | `$0.0050` | `$0.0750` | `$0.1500` | `$94.00` (`Δ=6.00`) | `162` | `184` | `162` |
+| **$200.00** | `$0.0400` | **`$0.1000`** | `$0.0050` | `$0.1450` | `$0.2900` | `$188.00` (`Δ=12.00`) | `81` | `92` | `81` |
 
 **Pozisyon Boyutu (v6.1 — round-trip maliyet her iki formülde aynı):**
 Q_planned: Tek işlem planlanan risk bazlı boyut
@@ -4879,7 +5130,7 @@ Target_effective = Target_raw - TP_offset
 
 **Effective_RR_Net (Tek Kanonik Tanım — REV-B BULGU-004 / REV-C tekilleştirilmiş):**
 
-Kanonik formül ve değişken tanımları yukarıdaki **Bölüm 79.1/79.2** (`L4615–4624` bloğu) ile tekilleştirilmiştir:
+Kanonik formül ve değişken tanımları yukarıdaki **Bölüm 79.1/79.2** (`Bölüm 79.1/79.2` kanonik bloğu, bu belgede `L4713–4742`) ile tekilleştirilmiştir:
 ```
 TP_offset_usd    = max(c_spread * Spread_avg_usd, c_atr * ATR(14) * (1.0 - Trend_Strength_Norm))
 Target_effective = Target_raw - TP_offset_usd
@@ -5126,7 +5377,7 @@ Q_remaining = Q_current - Q_sell
 
 **Notlar:**
 - `TRIM_25` mevcut pozisyonun %25'ini satar; `initial_quantity`'den değil `current_quantity`'den hesaplanır. Önceki `TRIM_25` sonrası `Q_current = 75` ise bir sonraki `TRIM_25` `floor(75 × 0.25) = 18` lot satar.
-- `Q_remaining < 1` (kesirli hisse) ise yuvarlama yapılır: `Q_remaining = ceil(Q_remaining)` (long için; hisse adedi tam sayı). Kesirli kalan pozisyon `EXIT`'e yükseltilir (clearing rule).
+- `Q_remaining < 1` ise hisse kesirli tutulamaz; **kalan pozisyon zorunlu olarak `EXIT`'e yükseltilir** (`Q_sell = Q_current`, `Q_remaining = 0` — *clearing rule*; önceki `ceil(Q_remaining)` yuvarlama ifadesi yürürlükten kaldırılmıştır).
 - `Q_sell = 0` ise aksiyon `HOLD`'a düşürülür (`SAT_TRIM_INFEASIBLE`).
 - Hard Stop ve Temel Tez Çöküşü `EXIT` üretir; `Q_sell = Q_current`.
 
@@ -5438,9 +5689,9 @@ Her açık pozisyon için aşağıdaki alanlar tutulur. Veri yapısı SQLite/MSS
 | `asymmetric_tpsl_active` † | BOOL | Evet | **REV-A:** Bu kararda asimetrik mod aktif mi (Bölüm 76.11.0 üçlü koşul) |
 | `intraday_breach_timestamps` † | JSON array | Evet | **REV-C (`EK-G.2` senkronu):** Son 5 iş günündeki collar ihlali zaman/gün damgaları (`[]`) |
 
-**Şema Migration (v6.2.1-REV-C):** Mevcut pozisyonlar için `front_run_tp_executed = false`, `liquidity_confidence_level = "UNKNOWN"`, `stop_buffer_applied = 0.0`, `tp_front_run_offset = 0.0`, `effective_rr_net = NULL`, `recommended_order_type = "MKT"`, `intraday_breach_count = 0`, `asymmetric_tpsl_active = false`, `intraday_breach_timestamps = []` olarak başlatılır. *(**`OWNER_DECISION_REQUIRED` (`AK-05` — `V8-23`):** `80A.1` domain şeması 33 alan tanımlarken `EK-G.2` SQLite prototipi 24 kolon tutmaktadır; ayrıca `77A` JSON örneği 29 alan (`EK-G.3` `SatDecision` 23 alan) ve `EK-F` `audit_trail_sat` 34 alan (`EK-G.4c` 5 temel alan) içermektedir. Ortak `schemas/` veri sözleşmesi birleştirmesi ve `last_exit_risk_score` (`±3` histerezis) eklemesi Faz-1 gerçek depo inşasında proje sahibi/mimari onayıyla tamamlanacaktır.)*
+**Şema Migration (v6.2.1-REV-C):** Mevcut pozisyonlar için `front_run_tp_executed = false`, `liquidity_confidence_level = "UNKNOWN"`, `stop_buffer_applied = 0.0`, `tp_front_run_offset = 0.0`, `effective_rr_net = NULL`, `recommended_order_type = "MKT"`, `intraday_breach_count = 0`, `asymmetric_tpsl_active = false`, `intraday_breach_timestamps = []` olarak başlatılır. *(**`OWNER_DECISION_REQUIRED` (`AK-05` — `V8-23`):** `80A.1` domain şeması 33 alan tanımlarken `EK-G.2` SQLite prototipi 24 kolon tutmaktadır; ayrıca `77A` JSON örneği 30 kök alan (`EK-G.3` `SatDecision` 23 alan) ve `EK-F` `audit_trail_sat.REQUIRED_FIELDS` 34 payload alanı (`+ 2` hash-zinciri alanı `prev_hash`, `record_hash` = toplam `36` kayıt alanı; `EK-G.4c` yalnız 5 temel alan) içermektedir. Ortak `schemas/` veri sözleşmesi birleştirmesi Faz-1 gerçek depo inşasında proje sahibi/mimari onayıyla tamamlanacaktır.)*
 
-> **`v7.0` Konsolidasyon Notu (`AK-05` Şema & Histerezis — Bkz. `EK-J.5`, `EK-M`):** `[ORTAK TEKNİK ÖNERİ / REV-E TASLAK — OWNER_DECISION_REQUIRED]` 3 katmanlı hedef şema sözleşmesi **`PositionState` (`36` alan: `80A.1` `33` alan + `last_exit_risk_score` + `active_score_band` + `last_trim_trigger_score`)**, **`SatDecision` (`31` alan)** ve **`SatAuditEvent` (`34` zorunlu alan, SHA-256 hash-zincirli)** olarak kapatılmıştır. `±3` histerezis yalnız aşağı-yönlü bant geçişinde (`Score < T_low(B_prev) - 3.0`) uygulanır (`1` vs `2` ardışık resmi NYSE EOD kapanışı `OWNER_DECISION_REQUIRED`).
+> **`v7.0` Konsolidasyon Notu (`AK-05` Şema & Histerezis — Bkz. `EK-J.5`, `EK-M`, `EK-O.1.4`):** `[ORTAK TEKNİK ÖNERİ / REV-E TASLAK — OWNER_DECISION_REQUIRED; STATÜ: SPECIFIED (TASARIM TANIMI) / IMPLEMENTATION_UNVERIFIED]` 3 katmanlı hedef taslak şema sözleşmesi **`PositionState` (`36` alan: `80A.1` `33` alan + `last_exit_risk_score` + `active_score_band` + `last_trim_trigger_score`)**, **`SatDecision` (`23` çekirdek + `8` ek = `31` alan; `active_score_band` ve `last_exit_risk_score` alanlarının `cooldown_state` altında mı [`31` kök] yoksa kök seviyede mi [`33` kök] yer alacağı `OWNER_DECISION_REQUIRED`)** ve **`SatAuditEvent` (`34` zorunlu payload alanı `EK-F` + `2` SHA-256 hash-zinciri alanı `prev_hash`, `record_hash` = toplam `36` alan)** olarak tanımlanmıştır *(Proje Sahibi onayı olmadan kesinleşmiş/onaylanmış sayılmaz)*. `±3` histerezis yalnız aşağı-yönlü bant geçişinde (`Score < T_low(B_prev) - 3.0`) uygulanır (`1` vs `2` ardışık resmi NYSE EOD kapanışı `OWNER_DECISION_REQUIRED`).
 
 **Audit Trail Entegrasyonu:** Tüm yeni alanlar `audit_trail_sat:` bloğuna (Bölüm 76.11 audit) eklenmiştir (EK-F).
 
@@ -5648,6 +5899,27 @@ Benchmark Tanımı (Eşit Ağırlıklı Evren, v6.1 — Bölüm 76.7 ile senkron
 - Sharpe Ratio yıllıklandırılır; t-stat > 2.0 ve %95 CI alt > 0.5.
 - Sortino tercih edilir (aşağı yönlü volatilite odaklı), > 1.2 zorunlu.
 - Deflated Sharpe Ratio çoklu deneme/strateji seçimi etkisini değerlendirir.
+
+#### 81.5.1. İstatistiksel Kabul Kriterleri Türetimi, Etkin Örneklem ($N_{\text{eff}}$) ve `12m OOS` Uyumluluk Analizi (`P0-10`)
+
+Bölüm 76.1'deki aktif eşikler (`SHARPE_MIN > 1.0`, `SORTINO_MIN > 1.2`, `SHARPE_T_STAT_MIN > 2.0`, `SHARPE_CI_LOWER_MIN > 0.5`, `BACKTEST_MAX_DD <= 0.20`, `PERMUTATION_P_MAX < 0.05`) sahip onayı olmadan **değiştirilmeden korunur**. Ancak aynı örneklem varsayımları altında birlikte türetimleri aşağıdadır:
+
+1. **Matematiksel Birliktelik Türetimi (Yıllıklandırılmış Sharpe $\widehat{SR}$, Süre $T$ Yıl):**
+   - Lo (2002) standart hatası altında i.i.d. getiriler için $\text{SE}(\widehat{SR}) \approx \sqrt{\frac{1 + 0.5 \cdot \widehat{SR}^2}{T}}$, $t_{\text{stat}} \approx \frac{\widehat{SR}}{\text{SE}(\widehat{SR})}$ ve `%95` alt güven sınırı $\text{CI}_{95,\text{low}} = \widehat{SR} - 1.96 \cdot \text{SE}(\widehat{SR})$'dir.
+   - **$T = 1.0$ yıl (`12 ay OOS`) için kesin sayısal sonuçlar:**
+     - $\widehat{SR} = 1.00 \implies \text{SE} = 1.2247 \implies t_{\text{stat}} = 0.8165 < 2.0$ ve $\text{CI}_{95,\text{low}} = -1.4005 < 0.5$ (**sağlanamaz!**).
+     - $\widehat{SR} = 1.20 \implies \text{SE} = 1.3115 \implies t_{\text{stat}} = 0.9150 < 2.0$ ve $\text{CI}_{95,\text{low}} = -1.3705 < 0.5$ (**sağlanamaz!**).
+     - $\widehat{SR} = 1.50 \implies \text{SE} = 1.4577 \implies t_{\text{stat}} = 1.0290 < 2.0$ ve $\text{CI}_{95,\text{low}} = -1.3572 < 0.5$ (**sağlanamaz!**).
+     - $t_{\text{stat}} > 2.0$ için Lo standart hatasında $T = 1.0$ yılda $\frac{SR}{\sqrt{(1+0.5\,SR^2)/1}} > 2.0 \implies SR^2(1 - 2) > 4$ çelişkisi oluşur (çünkü $\lim_{SR \to \infty} t_{\text{Lo}} = \sqrt{2T} = 1.4142 < 2.0$ olduğundan **1 yıllık Lo formülünde sonlu hiçbir $SR$ ile $t > 2.0$ sağlanamaz!**). Küçük-örneklem sabit-SE yaklaşımında ($t \approx SR \sqrt{T}$) dahi $t > 2.0$ için $SR > 2.0$ ve $\text{CI}_{95,\text{low}} > 0.5$ için $SR - 1.96 > 0.5 \implies \widehat{SR} > 2.46$ gerekir.
+     - Tersine, $\widehat{SR} = 1.05$ performansının Lo SE ile $t > 2.0$ sağlaması için **$T \ge 5.6$ yıl** (`N_eff >= 1400` bağımsız gün), $\text{CI}_{95,\text{low}} > 0.5$ sağlaması için **$T \ge 20$ yıl** gerekir.
+2. **Etkin Örneklem Büyüklüğü ($N_{\text{eff}}$), Örtüşen Ufuklar & Kümelenme:**
+   - Çok günlük (`5D`, `20D`) örtüşen tahmin/işlem getirilerinde otokorelasyon ($\rho_k > 0$) ve aynı tarihteki kesitsel portföy kümelenmesi (aynı gün 8 hisse pozisyonu = 8 bağımsız gözlem DEĞİLDİR) standart hatayı büyütür:
+     $$N_{\text{eff}} = \frac{N}{1 + 2\sum_{k=1}^{K}\left(1 - \frac{k}{K+1}\right)\hat{\rho}_k}$$
+   - Tüm backtest raporlarında Sharpe `t-stat` ve `%95 CI` hesapları **tarih-kümeli (date-clustered) portföy günlük net getiri serisi** ve **Newey-West HAC** standart hatası ile raporlanır.
+3. **Backtest İçi Kill Switch, Maliyet ve Monte Carlo Yanlış Kabul Tasarımı:**
+   - Backtest (Bölüm 81.3) içinde her işlemde `c_round_trip_usd` (`SLIPPAGE_BP=0.0005 * ref + Spread/2 + komisyon`) düşülür; Kill Switch (`DAILY_LOSS_L1/L2/L3`, `MAX_DRAWDOWN_L1/L2/L3`, `WEEKLY_LOSS_STRUCTURAL`) simülasyon içinde aktif olarak koşulur ve tetiklendiği günler/dönemler `OOS_TRADE` istatistiğine dahil edilir.
+   - **Sıfır-Alfa Monte Carlo Tasarımı:** $B = 10,000$ rastgele/sıfır-alfa blok-bootstrap serisi ($L_{\text{block}} = 20$ gün) ve $M$ adet strateji denemesi altında `DSR` (Deflated Sharpe Ratio) ile `PBO < 0.50` ölçülerek yanlış kabul oranı (False Positive Rate `<= 0.05`) doğrulanır (`RUNTIME_UNVERIFIED` — Faz-2 backtest koşumunda uygulanacaktır).
+4. **`OWNER_DECISION_REQUIRED` (`ODR-11`):** `12 ay OOS` ile `SHARPE_MIN > 1.0`, `t-stat > 2.0` ve `CI_lower > 0.5` kapılarının birlikte nasıl yorumlanacağı *(Seçenek A: Minimum OOS süresini çok yıllı genişletmek; Seçenek B: `12m OOS` için yalnız `Sharpe > 1.0, Sortino > 1.2, p < 0.05, DD <= %20, DSR >= 0, PBO < 0.50` kapılarını tutup `t/CI` eşiğini çok-yıllı doğrulamaya ayırmak; Seçenek C: Mevcut birleşik kilidi ekstra sıkı filtre olarak koruyup `SR >= 2.5` aramak)* Proje Sahibi / Risk Komitesi kararına sunulmuştur (`EK-M ODR-11`).
 
 ### 81.6. OOS Forecast ve OOS Trade Ayrımı
 
@@ -6074,10 +6346,10 @@ Her V5-R ve V6-R maddesi kod, veri ve test kanıtı geldikçe ayrı ayrı SPECIF
 `LIVE_EXECUTION_ALLOWED = false` statik güvenlik kilididir. `PaperTradingGate.can_unlock_live()` (EK-G.4b) **konfigürasyon kilidini kendi başına değiştirmez ve emir açmaz**; yalnızca aşağıdaki **tüm** koşullar sağlandığında salt-okunur canlı geçiş uygunluk bildirimi (`LIVE_EXECUTION_UNLOCK_READY`) döndürür (kilidin açılması için ayrıca Bölüm 76.11.0 3 koşullu RBAC/PKI onay ve resmi config güncellemesi zorunludur):
 
 1. **Kill Switch `NORMAL` durumda** — `kill_switch_state == "NORMAL"`. Aksi halde `KILL_SWITCH_<state>` döner.
-2. **Backtest kapısı geçilmiş** — `backtest_passed = True` (`BACKTEST_MIN_PROFIT_FACTOR ≥ 1.25`, `BACKTEST_MIN_PCR ≥ 0.60`, `BACKTEST_MAX_DD ≤ 0.20`).
+2. **Backtest kapısı geçilmiş** — `backtest_passed = True` (`BACKTEST_MIN_PROFIT_FACTOR ≥ 1.25`, `BACKTEST_MIN_PCR ≥ 0.60` [`PORTFOLIO_PCR`; `AK-02` `REV-E` önerilen takma adı `BACKTEST_MIN_PPR`, `SAT_PCR`'den ayrıdır], `BACKTEST_MAX_DD ≤ 0.20`).
 3. **Benzersiz SAT/TRIM sinyal sayısı** — `PAPER_MIN_SAT_SIGNALS (50) ≤ len(unique_signal_ids) ≤ PAPER_MAX_SAT_SIGNALS (100)` VE `len(unique_signal_ids) ≥ PAPER_TARGET_SAT_SIGNALS (75)`. *(`OWNER_DECISION_REQUIRED` — `AK-02` / `V8-18`: 100 sinyali aşan pencerelerde rolling 100 pencere mi yoksa sert durdurma mı uygulanacağı Risk Komitesi tarafından kesinleştirilmelidir.)*
 4. **Ortalama sinyal kalitesi** — `avg_quality ≥ PAPER_MIN_AVG_QUALITY (0.70)`. *(`OWNER_DECISION_REQUIRED` — `AK-02` / `V8-18`: `EK-G.4c` prototipindeki geçici `1 − Exit_Risk_Score/200` metriği `Exit_Risk_Score ≥ 65` olan geçerli TRIM/EXIT sinyallerini `< 0.70` ile cezalandırmaktadır; Faz-3 öncesi gerçek gerçekleşme/PPR tabanlı kalite metriği ve SQLite/PostgreSQL kalıcı sinyal deposu tanımlanmalıdır.)*
-5. **Audit bütünlüğü** — `audit_ok = True` (34 zorunlu alanlı append-only `audit_trail` ve PIT tamlığı).
+5. **Audit bütünlüğü** — `audit_ok = True` (`EK-F` `34` zorunlu payload alanı + `2` hash-zinciri alanı `prev_hash`, `record_hash` = toplam `36` alanlı append-only `audit_trail` ve PIT tamlığı).
 6. **Risk komitesi onayı** — `committee_approved = True` (kriptografik imzalı/PKI onaylı; LLM veya otomatik akışla açılamaz — Bölüm 76.12).
 
 Tüm koşullar sağlandığında `can_unlock_live()` `(True, "LIVE_EXECUTION_UNLOCK_READY")` döndürür; Faz-3'te canlı kilidin statik konfigürasyonla mı yoksa ayrı bir `AuthorizationService` katmanıyla mı kontrol edileceği proje sahibi mimari onayına bırakılmıştır. Aksi tüm hallerde `LIVE_EXECUTION_ALLOWED = false` kalır.
@@ -6296,13 +6568,13 @@ Bu bölüm, `KISIM I–V` (Bölüm 0–73)'te tanımlı olan ancak `KISIM VI`'ya
 | `DELAYED_15M` | 15 dakika gecikmeli | 15 dakikada bir | Aktif |
 | `EOD` | Kapanış bazlı günlük veri | Kapanışta | Devre dışı (statik stop) |
 
-### 87.2. Çoklu Ajan ve EIF Circuit Breaker Sözleşmesi (eski Bölüm 50–52 / 61.17)
+### 87.2. Ajan Yönetişimi, Bağımsız Doğrulama ve EIF Circuit Breaker Sözleşmesi (`P0-07` Birleştirmesi)
 
-- **Ajanlar:** `KIMI`, `GEMINI`, `DEEPSEEK`, `CLAUDE` — yalnızca araştırma/kanıt çıkarımı yapar; sayısal hesaplama yapamaz, risk kapılarını aşamaz.
+- **Aktif Çalışma Modeli & Sağlayıcı Bağımsızlığı Ayrımı (`P0-07`):** Mevcut şartname/analiz döneminde **`Google/Gemini`** tek sağlayıcı içinde rol-izoleli 3 katmanlı süreç (`1. Üretici`, `2. Kör Doğrulayıcı / Red-Team`, `3. Nihai Hakem`) ile çalışır; bu tek sağlayıcılı rol ayrımı **bağımsız çoklu-sağlayıcı doğrulaması sayılmaz** (`KIMI`, `GEMINI`, `DEEPSEEK`, `CLAUDE` çoklu-sağlayıcı mimarisi Faz-1/2 hattıdır ve gerçek çoklu-model doğrulaması/bütçe kesim sırası değişikliği `ODR-12` kapsamındadır). Her iki modda da **ajanlar serbest sayısal skor uyduramaz, risk kapılarını aşamaz ve kendi çıktısını kendisi onaylayamaz** (Bölüm 76.12).
 - **EIF Döngü Derinliği:** `max_loop_depth = 3` — ajan zinciri en fazla 3 seviye derin olabilir.
 - **Circuit Breaker Durum Makinesi:**
   - `CLOSED` (normal) → `OPEN` (5 hata / 15 dk içinde) → `HALF_OPEN` (3 ardışık başarılı probe ile `CLOSED`'a dönülür; 3 arka arkaya açılmada `REVIEW_REQUIRED`).
-- **Ajan Bütçe Paylaşımı:** `KIMI: 0.40`, `GEMINI: 0.30`, `DEEPSEEK: 0.20`, `CLAUDE: 0.10`; bütçe kesilme sırası: `CLAUDE → DEEPSEEK → GEMINI → KIMI`.
+- **Ajan Bütçe Paylaşımı (`REV-D` vs `ODR-12`):** `KIMI: 0.40`, `GEMINI: 0.30`, `DEEPSEEK: 0.20`, `CLAUDE: 0.10`. Tarihsel `CLAUDE → DEEPSEEK → GEMINI → KIMI` kesim sırası eleştirel denetimi ilk sırada kestiği için **`OWNER_DECISION_REQUIRED` (`ODR-12`)** kapsamındadır; eleştirel red-team ve nicel doğrulama bütçesi `RISK_ANALYSIS_BUDGET` koruması altında en son kesilecek görev olmalıdır.
 
 ### 87.3. Yapılandırılmış Audit Gerekçe ve Disiplin Şeması (eski Bölüm 9.6 / 37 / 45)
 
@@ -6339,7 +6611,7 @@ API ve Excel çıktıları aynı `analysis_id` ve veri snapshot'ı üzerinden a�
 
 # EK-E — v6.2 DEĞİŞİKLİK KAYDI, KABUL KRİTERLERİ VE TESLİMAT TANIMI
 
-> **`v7.0` Yetki Hiyerarşisi Statü Notu (`EK-E`):** `EK-E` normatif eşik veya karar kuralı üreten birincil kaynak **değildir** (bu yetki yalnızca `KISIM VI [Bölüm 74–87]` + `EK-F` + onaylı `EK-J / EK-M`'dedir). Ancak `EK-E` salt eski/geçersiz tarihsel iz de değildir: `E.2.5.3`, `E.3.1`, `E.3.2` ve `E.5` alt bölümleri `REV-D` ile güncellenmiş **güncel modül uygulama statüsü ve kabul kapısı özeti** taşır (`SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED` / `SPECIFIED_NOT_IMPLEMENTED`); `E.1`–`E.2.6` ve `E.4` ise `v5.0–REV-B` tarihsel değişiklik kayıtlarıdır. `v7.0` değişiklik, AK ve doğrulama kayıtları `EK-I..EK-N` ile genişletilmiştir; çelişki halinde `KISIM VI`, `EK-F` ve güncel `v7.0` ekleri üstündür.
+> **`v7.0` Yetki Hiyerarşisi Statü Notu (`EK-E`):** `EK-E` normatif eşik veya karar kuralı üreten birincil kaynak **değildir** (bu yetki yalnızca `KISIM VI [Bölüm 74–87]` + `EK-F` + onaylı `EK-J / EK-M`'dedir). Ancak `EK-E` salt eski/geçersiz tarihsel iz de değildir: `E.2.5.3`, `E.3.1`, `E.3.2` ve `E.5` alt bölümleri `REV-D` ile güncellenmiş **güncel modül uygulama statüsü ve kabul kapısı özeti** taşır (`SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED` / `SPECIFIED_NOT_IMPLEMENTED`); `E.1`–`E.2.6` ve `E.4` ise `v5.0–REV-B` tarihsel değişiklik kayıtlarıdır. `v7.0` değişiklik, AK ve doğrulama kayıtları `EK-I..EK-O` ile genişletilmiştir; çelişki halinde `KISIM VI`, `EK-F` ve güncel `v7.0` ekleri üstündür.
 
 v6.2 not: Bu ek v5.0/v6.0/v6.1 değişiklik kaydını ve v6.2 hedefli SAT Motoru entegrasyon kaydını içerir. v6.2 için yeni değişiklik kayıtları E.2.5 ve E.6'dadır.
 Belge statüsü: Bu ek, v5.0 (KISIM VI) değişikliklerinin özetini, v6.0 düzeltme paketini, v6.1 hedefli düzeltmelerini ve v6.2 SAT Motoru entegrasyonunu içerir. KISIM VI'nın tamamlayıcısıdır.
@@ -6357,7 +6629,7 @@ Belge statüsü: Bu ek, v5.0 (KISIM VI) değişikliklerinin özetini, v6.0 düze
 | `PROMPT_VERSION` | `Belirlenmedi` | LLM prompt sürümü |
 | `CONFIG_VERSION` | `thresholds.yaml v6.2.1-REV-D` | Kanonik eşikler (Bölüm 76, EK-F) |
 
-Bir kimliğin artması diğerlerinin otomatik arttığı anlamına gelmez. Her kimlik bağımsız izlenir. `DOCUMENT_VERSION = 6.2.1-REV-D` (dosya adı `ARFEZ_AI_MASTER_SPEC_v6.2.1_REV-D.md`, kapak, Bölüm 0.3 ve KISIM VI ile senkron).
+Bir kimliğin artması diğerlerinin otomatik arttığı anlamına gelmez. Her kimlik bağımsız izlenir. `DOCUMENT_VERSION = 6.2.1-REV-D` bu bölümdeki tarihsel `REV-D` snapshot kaydıdır (`v7.0` itibarıyla yürürlükteki aktif kimlik `DOCUMENT_VERSION = 7.0`, resmî sürüm tarihi `2026-12-08`, güncel depo dosyası `ARFEZ_AI_v7.0_11122026.md` revizyon tarihi `2026-12-11` — bkz. Kapak ve `Bölüm 0.3`).
 
 
 ## E.2. v5.0 Değişiklik Özeti
@@ -6723,11 +6995,11 @@ feature_flags:
   ENABLE_CAPITAL_ROTATION: false
   ENABLE_ASYMMETRIC_TPSL: false       # Tek kanonik yer (Bölüm 76.11.0)
   LIVE_EXECUTION_ALLOWED: false
-  ENABLE_PYRAMIDING: false              # [REV-D / v7.0 KANONİK GÜVENLİ VARSAYILAN — AK-05]
+  ENABLE_PYRAMIDING: false              # [REV-D / v7.0 KANONİK GÜVENLİ VARSAYILAN — false iken açık pozisyonda HOLD / PYRAMIDING_DISABLED_PHASE_1 (Bölüm 77 Adım 13, AK-05)]
 
 rollout_gates:
   BACKTEST_MIN_PROFIT_FACTOR: 1.25
-  BACKTEST_MIN_PCR: 0.60
+  BACKTEST_MIN_PCR: 0.60             # Portfolio Profit Capture Ratio (PORTFOLIO_PCR; AK-02 REV-E önerilen takma ad: BACKTEST_MIN_PPR; OWNER_APPROVAL_REQUIRED)
   BACKTEST_MAX_DD: 0.20
   PAPER_MIN_SAT_SIGNALS: 50
   PAPER_TARGET_SAT_SIGNALS: 75
@@ -6878,7 +7150,8 @@ sat:
     TRIM_25_PCT: 0.25
     TRIM_50_PCT: 0.50
     TRIM_75_PCT: 0.75
-    ROUND_UP_REMAINING: true
+    ROUND_UP_REMAINING: false               # [REV-E/P0-05 Düzeltmesi] Q_remaining < 1 ise ceil() yerine zorunlu EXIT (clearing rule)
+    CLEARING_RULE_BELOW_1_EXIT: true
 
   portfolio_state_store:
     POSITION_ID_FORMAT: "pos-YYYYMMDD-SYMBOL-NNN"
@@ -7045,7 +7318,7 @@ sat:
       SAT_DECISION_CANONICAL_FIELDS: 31
       AUDIT_TRAIL_SAT_CANONICAL_FIELDS: 34
       HYSTERESIS_DIRECTION: "DOWNWARD_ONLY"
-      HYSTERESIS_CONFIRM_EOD_BARS: null       # [Seçenek A: 1 REV_D_LEGACY vs Seçenek B: 2 EOD]
+      HYSTERESIS_CONFIRM_EOD_BARS: null       # [Seçenek A: 1 REV_D_LEGACY vs Seçenek B: 2 EOD; AK-05/EK-O takma adı: HYSTERESIS_DEESCALATE_CONFIRM_CYCLES]
       FORBID_UNCONFIGURED_MAGIC_NUMBERS: true
 
     universe_ak06:
@@ -7061,6 +7334,16 @@ sat:
       SPLIT_GLITCH_TOLERANCE_PCT: null        # [REV-E Taslak Önerisi: 0.05]
       SPECIAL_DIVIDEND_PREFILTER_PCT: null    # [REV-E Taslak Önerisi: 0.05]
       QUARANTINE_ESCALATION_DAYS: null        # [REV-E Taslak Önerisi: 2]
+
+    statistical_acceptance_odr11:
+      OOS_12M_SHARPE_COMPATIBILITY_POLICY: null  # [ODR-11: Çok-yıllı OOS uzatma vs 12m t/CI ayrımı vs sıkı SR>=2.5 kilidi]
+      REQUIRE_NEWEY_WEST_HAC_CI: true
+      REQUIRE_DATE_CLUSTERED_N_EFF: true
+
+    agent_governance_odr12:
+      OPERATING_MODEL: "SINGLE_PROVIDER_ROLE_ISOLATED_PRODUCER_BLIND_VERIFIER_ARBITER"
+      MULTI_AGENT_BUDGET_CUT_ORDER: null      # [ODR-12: Red-team/nicel doğrulama en son kesilecek şekilde güncelleme onayı bekler]
+      REQUIRE_BLIND_RED_TEAM_VERIFICATION: true
 ```
 
 ---
@@ -7400,7 +7683,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 import hashlib
 from math import floor, isfinite
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 from arfez.core.pit_guard import filter_pit_records
@@ -7432,7 +7715,7 @@ class SatDecision:
     effective_rr_net: Optional[float] = None
     liquidity_confidence_level: str = "UNKNOWN"
     decision_hash: str = ""
-    confidence_score: float = 0.0
+    confidence_score: Optional[float] = None
 
 
 def compute_chandelier_long(highs: Sequence[float], atr14: float, m_mult: float, lookback: int = 22) -> float:
@@ -7547,12 +7830,14 @@ def validate_structural_stop_long(
 def compute_tp_offset(
     spread_avg_pct: Optional[float],
     atr14: float,
-    adx14: float,
+    adx14: Optional[float],
     c_spread: float,
     c_atr: float,
     entry_price: float = 100.0,
-) -> float:
-    trend_norm = float(np.clip((adx14 - 20.0) / 30.0, 0.0, 1.0))
+) -> Optional[float]:
+    if adx14 is None or not isfinite(float(adx14)):
+        return None
+    trend_norm = float(np.clip((float(adx14) - 20.0) / 30.0, 0.0, 1.0))
     spread_usd = max(0.0, (spread_avg_pct or 0.0) * entry_price)
     atr_part = max(0.0, c_atr * atr14 * (1.0 - trend_norm))
     return float(max(c_spread * spread_usd, atr_part))
@@ -7639,85 +7924,268 @@ def check_intraday_collar(
     return breached, count, kept, (count >= max_breaches)
 
 
-def compute_trend_score(md: Dict) -> float:
-    """Bölüm 78A.2 tam kapsayıcı deterministik S_Trend hesabı (BULGU-007)."""
+_KNOWN_QUALITY_STATES = {"VALID", "DELAYED", "STALE", "MISSING", "CONFLICT", "INVALID", "UNKNOWN"}
+
+
+def _normalize_quality_label(raw: Any) -> str:
+    """Kalite etiketini kanonik duruma çevirir; None -> MISSING, tanımsız/tip dışı -> INVALID."""
+    if raw is None:
+        return "MISSING"
+    if not isinstance(raw, str):
+        return "INVALID"
+    s = raw.strip()
+    return s if s in _KNOWN_QUALITY_STATES else "INVALID"
+
+
+def _resolve_quality_status(md: Dict, key: str, is_macro: bool = False) -> Tuple[bool, str]:
+    """Ortak kalite hiyerarşisi kapısı (`GLOBAL > MACRO > FIELD`).
+
+    - Global `quality_status` eksik (`MISSING`) veya `"VALID"` değilse (`INVALID`, `STALE`, `DELAYED`,
+      `CONFLICT`, `UNKNOWN`), alan bazında `field_quality[key] == "VALID"` olsa dahi reddedilir.
+    - `is_macro=True` iken `macro_quality_status` ZORUNLUDUR: eksik/None ise `MISSING`, `"VALID"` değilse
+      kendi durumuyla reddedilir (global + alan kalitesi `VALID` olsa dahi kabul edilmez).
+    - `field_quality` sözlüğü veya `field_quality[key]` eksikse otomatik `VALID` sayılmaz (`MISSING`).
+    """
+    if "quality_status" not in md or md.get("quality_status") is None:
+        return False, "MISSING"
+    global_q = _normalize_quality_label(md.get("quality_status"))
+    if global_q != "VALID":
+        return False, global_q
+
+    if is_macro:
+        if "macro_quality_status" not in md or md.get("macro_quality_status") is None:
+            return False, "MISSING"
+        macro_q = _normalize_quality_label(md.get("macro_quality_status"))
+        if macro_q != "VALID":
+            return False, macro_q
+
+    if "field_quality" not in md or md.get("field_quality") is None:
+        return False, "MISSING"
+    fq_map = md.get("field_quality")
+    if not isinstance(fq_map, dict):
+        return False, "INVALID"
+    if key not in fq_map or fq_map.get(key) is None:
+        return False, "MISSING"
+    field_q = _normalize_quality_label(fq_map.get(key))
+    if field_q != "VALID":
+        return False, field_q
+
+    return True, "VALID"
+
+
+def _verified_finite_float(md: Dict, key: str, is_macro: bool = False) -> Tuple[Optional[float], str]:
+    """Sayısal alanı ortak kalite kapısı + sonluluk kontrolüyle okur; eksik/bozuksa sessiz fallback üretmez."""
+    q_ok, q_st = _resolve_quality_status(md, key, is_macro=is_macro)
+    if not q_ok:
+        return None, q_st
+    raw = md.get(key)
+    if raw is None:
+        return None, "MISSING"
+    if isinstance(raw, bool):
+        return None, "INVALID"
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return None, "INVALID"
+    if not isfinite(val):
+        return None, "INVALID"
+    return val, "VALID"
+
+
+def _verified_bool_flag(md: Dict, key: str, is_macro: bool = False) -> Tuple[Optional[bool], str]:
+    """Boolean piyasa faktörünü ortak kalite kapısıyla doğrular; eksik/geçersiz/kalitesiz veriyi asla False saymaz."""
+    q_ok, q_st = _resolve_quality_status(md, key, is_macro=is_macro)
+    if not q_ok:
+        return None, q_st
+    if key not in md or md[key] is None:
+        return None, "MISSING"
+    raw = md[key]
+    if not isinstance(raw, bool):
+        return None, "INVALID"
+    return raw, ("VALID_TRUE" if raw else "VALID_FALSE")
+
+
+def compute_trend_score(md: Dict) -> Tuple[Optional[float], List[str], Dict]:
+    """Bölüm 78A.2 fail-closed deterministik S_Trend hesabı (P0-05: güncel değer asla prev yerine konmaz)."""
+    reasons: List[str] = []
     if md.get("s_trend") is not None:
-        return float(md["s_trend"])
-    c = float(md["close"])
-    ema20 = float(md.get("ema20", c))
-    sma50 = float(md.get("sma50", c))
-    sma200 = float(md.get("sma200", c))
-    if c < sma50 < sma200:
-        s_ma = 100.0
-    elif c < sma50:
-        s_ma = 75.0
-    elif ema20 < sma50 or c < ema20:
-        s_ma = 50.0
-    else:
-        s_ma = 0.0
+        s_pre, s_pre_st = _verified_finite_float(md, "s_trend")
+        if s_pre is None:
+            return None, [f"TREND_PRECOMPUTED_{s_pre_st}", "SAT_DATA_WARNING"], {
+                "trend_coverage_ratio": 0.0,
+                "missing_trend_factors": ["s_trend"],
+            }
+        return s_pre, reasons, {"trend_coverage_ratio": 1.0, "missing_trend_factors": []}
 
-    adx = float(md.get("adx14", 25.0))
-    adx_prev = float(md.get("adx14_prev", adx))
-    plus_di = float(md.get("plus_di", 25.0))
-    plus_di_prev = float(md.get("plus_di_prev", plus_di))
-    minus_di = float(md.get("minus_di", 20.0))
-    if adx < 20.0 and minus_di > plus_di:
+    c_val, c_st = _verified_finite_float(md, "close")
+    ema20_val, ema20_st = _verified_finite_float(md, "ema20")
+    sma50_val, sma50_st = _verified_finite_float(md, "sma50")
+    sma200_val, sma200_st = _verified_finite_float(md, "sma200")
+    missing_factors: List[str] = []
+    if any(st != "VALID" for st in (c_st, ema20_st, sma50_st, sma200_st)):
+        s_ma: Optional[float] = None
+        missing_factors.append("S_Trend_MA")
+    else:
+        c, ema20, sma50, sma200 = float(c_val), float(ema20_val), float(sma50_val), float(sma200_val)
+        if c < sma50 < sma200:
+            s_ma = 100.0
+        elif c < sma50:
+            s_ma = 75.0
+        elif ema20 < sma50 or c < ema20:
+            s_ma = 50.0
+        else:
+            s_ma = 0.0
+
+    adx, _adx_st = _verified_finite_float(md, "adx14")
+    plus_di, _pdi_st = _verified_finite_float(md, "plus_di")
+    minus_di, _mdi_st = _verified_finite_float(md, "minus_di")
+    adx_prev, adx_prev_st = _verified_finite_float(md, "adx14_prev")
+    plus_di_prev, pdi_prev_st = _verified_finite_float(md, "plus_di_prev")
+
+    s_adx: Optional[float] = None
+    if adx is None or plus_di is None or minus_di is None:
+        s_adx = None
+        missing_factors.append("S_Trend_ADX")
+        reasons.extend(["TREND_ADX_CORE_MISSING_REWEIGHTED", "SAT_DATA_WARNING"])
+    elif adx < 20.0 and minus_di > plus_di:
+        # Önceki dönem verisine bağlı olmayan doğrudan zayıf trend + negatif yön koşulu
         s_adx = 100.0
-    elif minus_di > plus_di and plus_di < plus_di_prev:
-        s_adx = 75.0
-    elif adx >= 40.0 and adx < adx_prev:
-        s_adx = 50.0
+        if adx_prev is None or plus_di_prev is None:
+            reasons.append("TREND_ADX_PREV_MISSING_WEAK_TREND_APPLIED")
+    elif adx_prev is None or plus_di_prev is None:
+        # P0-05: Önceki dönem değerleri yokken güncel değer ikame edilmez; karşılaştırma çalıştırılmaz
+        s_adx = None
+        if adx_prev is None:
+            missing_factors.append(f"adx14_prev:{adx_prev_st}")
+            reasons.append("TREND_ADX14_PREV_MISSING_COMPARISON_SKIPPED")
+        if plus_di_prev is None:
+            missing_factors.append(f"plus_di_prev:{pdi_prev_st}")
+            reasons.append("TREND_PLUS_DI_PREV_MISSING_COMPARISON_SKIPPED")
+        reasons.append("SAT_DATA_WARNING")
     else:
-        s_adx = 0.0
+        if minus_di > plus_di and plus_di < plus_di_prev:
+            s_adx = 75.0
+        elif adx >= 40.0 and adx < adx_prev:
+            s_adx = 50.0
+        else:
+            s_adx = 0.0
 
-    beta_rs = float(md.get("beta_rs", 0.01))
-    rs_curr = float(md.get("rs_curr", 1.0))
-    rs_sma50 = float(md.get("rs_sma50", 1.0))
-    if beta_rs < -0.0005 and rs_curr < rs_sma50:
-        s_rs = 100.0
-    elif abs(beta_rs) <= 0.0005:
-        s_rs = 50.0
+    beta_rs, _brs_st = _verified_finite_float(md, "beta_rs")
+    rs_curr, _rsc_st = _verified_finite_float(md, "rs_curr")
+    rs_sma50, _rss_st = _verified_finite_float(md, "rs_sma50")
+    if beta_rs is None or rs_curr is None or rs_sma50 is None:
+        s_rs: Optional[float] = None
+        missing_factors.append("S_Trend_RS")
     else:
-        s_rs = 0.0
+        if beta_rs < -0.0005 and rs_curr < rs_sma50:
+            s_rs = 100.0
+        elif abs(beta_rs) <= 0.0005:
+            s_rs = 50.0
+        else:
+            s_rs = 0.0
 
-    return round(0.40 * s_ma + 0.30 * s_adx + 0.30 * s_rs, 2)
+    parts = [(0.40, s_ma), (0.30, s_adx), (0.30, s_rs)]
+    avail_w = sum(w for w, v in parts if v is not None)
+    meta = {
+        "trend_coverage_ratio": round(avail_w, 4),
+        "missing_trend_factors": missing_factors,
+    }
+    if avail_w <= 0:
+        reasons.append("TREND_ALL_SUBCOMPONENTS_MISSING")
+        return None, reasons, meta
+    if avail_w < 1.0:
+        reasons.append(f"TREND_PARTIAL_COVERAGE_{round(avail_w * 100)}PCT")
+    score = round(sum(w * v for w, v in parts if v is not None) / avail_w, 2)
+    return score, reasons, meta
 
 
-def compute_momentum_score(md: Dict) -> float:
-    """Bölüm 78A.3 deterministik S_Momentum hesabı (BULGU-007 & 011)."""
+def compute_momentum_score(md: Dict) -> Optional[float]:
+    """Bölüm 78A.3 fail-closed deterministik S_Momentum hesabı (P0-05: ortak kalite kapılı)."""
     if md.get("s_momentum") is not None:
-        return float(md["s_momentum"])
-    rsi_div = bool(md.get("rsi_neg_div_14", False))
-    macd_div = bool(md.get("macd_neg_div_14", False))
-    obv_div = bool(md.get("obv_neg_div_14", False))
-    if rsi_div and macd_div and obv_div:
-        s_div = 100.0
-    elif rsi_div and macd_div:
-        s_div = 75.0
-    elif rsi_div:
-        s_div = 50.0
-    else:
-        s_div = 0.0
+        s_pre, _ = _verified_finite_float(md, "s_momentum")
+        return s_pre
 
-    atr14 = max(float(md.get("atr14", 1.0)), 1e-9)
-    d_atr = (float(md["close"]) - float(md.get("ema50", md["close"]))) / atr14
-    r_15d = float(md.get("r_15d", 0.0))
-    rng_atr = (float(md.get("high", md["close"])) - float(md.get("low", md["close"]))) / atr14
-    if d_atr > 4.5 and r_15d > 0.25 and rng_atr > 2.0:
-        s_par = 100.0
-    elif d_atr > 4.0 and r_15d > 0.25:
-        s_par = 75.0
-    elif d_atr > 3.0:
-        s_par = 50.0
-    else:
-        s_par = 0.0
+    rsi_div, _ = _verified_bool_flag(md, "rsi_neg_div_14")
+    macd_div, _ = _verified_bool_flag(md, "macd_neg_div_14")
+    obv_div, _ = _verified_bool_flag(md, "obv_neg_div_14")
+    s_div: Optional[float] = None
+    if rsi_div is not None and macd_div is not None and obv_div is not None:
+        if rsi_div and macd_div and obv_div:
+            s_div = 100.0
+        elif rsi_div and macd_div:
+            s_div = 75.0
+        elif rsi_div:
+            s_div = 50.0
+        else:
+            s_div = 0.0
 
-    return round(0.50 * s_div + 0.50 * s_par, 2)
+    s_par: Optional[float] = None
+    c_val, _ = _verified_finite_float(md, "close")
+    h_val, _ = _verified_finite_float(md, "high")
+    l_val, _ = _verified_finite_float(md, "low")
+    ema50_val, _ = _verified_finite_float(md, "ema50")
+    atr_val, _ = _verified_finite_float(md, "atr14")
+    r15_val, _ = _verified_finite_float(md, "r_15d")
+    if (
+        c_val is not None and h_val is not None and l_val is not None
+        and ema50_val is not None and atr_val is not None and r15_val is not None
+        and atr_val > 0
+    ):
+        d_atr = (c_val - ema50_val) / atr_val
+        rng_atr = (h_val - l_val) / atr_val
+        if d_atr > 4.5 and r15_val > 0.25 and rng_atr > 2.0:
+            s_par = 100.0
+        elif d_atr > 4.0 and r15_val > 0.25:
+            s_par = 75.0
+        elif d_atr > 3.0:
+            s_par = 50.0
+        else:
+            s_par = 0.0
+
+    parts = [(0.50, s_div), (0.50, s_par)]
+    avail_w = sum(w for w, v in parts if v is not None)
+    if avail_w <= 0:
+        return None
+    return round(sum(w * v for w, v in parts if v is not None) / avail_w, 2)
 
 
-def compute_regime_score(md: Dict) -> float:
+def compute_regime_score(md: Dict) -> Tuple[Optional[float], List[str], Dict]:
+    """Bölüm 78A.6 fail-closed S_Regime hesabı (P0-05: GLOBAL > MACRO > FIELD ortak kalite kapısı)."""
+    reasons: List[str] = []
     if md.get("s_regime") is not None:
-        return float(np.clip(float(md["s_regime"]), 0.0, 100.0))
+        s_pre, s_pre_st = _verified_finite_float(md, "s_regime", is_macro=True)
+        if s_pre is None:
+            return None, [f"REGIME_PRECOMPUTED_{s_pre_st}_BLOCKED", "SAT_DATA_WARNING"], {
+                "regime_coverage_ratio": 0.0,
+                "missing_regime_factors": ["s_regime"],
+                "regime_factor_statuses": {"s_regime": s_pre_st},
+            }
+        return float(np.clip(s_pre, 0.0, 100.0)), reasons, {
+            "regime_coverage_ratio": 1.0,
+            "missing_regime_factors": [],
+            "regime_factor_statuses": {"precomputed": "VALID"},
+        }
+
+    global_q = _normalize_quality_label(md.get("quality_status")) if "quality_status" in md else "MISSING"
+    if global_q != "VALID":
+        return None, [f"REGIME_GLOBAL_DATA_{global_q}_BLOCKED", "SAT_DATA_WARNING"], {
+            "regime_coverage_ratio": 0.0,
+            "missing_regime_factors": ["regime", "vix", "sp500_below_sma50", "nh_nl_negative", "dxy_spike_2sigma"],
+            "regime_factor_statuses": {"quality_status": global_q},
+        }
+
+    macro_q = (
+        _normalize_quality_label(md.get("macro_quality_status"))
+        if "macro_quality_status" in md and md.get("macro_quality_status") is not None
+        else "MISSING"
+    )
+    if macro_q != "VALID":
+        return None, [f"REGIME_MACRO_DATA_{macro_q}_BLOCKED", "SAT_DATA_WARNING"], {
+            "regime_coverage_ratio": 0.0,
+            "missing_regime_factors": ["regime", "vix", "sp500_below_sma50", "nh_nl_negative", "dxy_spike_2sigma"],
+            "regime_factor_statuses": {"macro_quality_status": macro_q},
+        }
+
     base_map = {
         "RISK_ON": 10.0,
         "NEUTRAL": 30.0,
@@ -7726,16 +8194,73 @@ def compute_regime_score(md: Dict) -> float:
         "RISK_OFF": 90.0,
         "CRISIS_STRESS": 100.0,
     }
-    score = base_map.get(md["regime"], 30.0)
-    if float(md.get("vix", 18.0)) > 25.0:
-        score += 10.0
-    if md.get("sp500_below_sma50", False):
-        score += 5.0
-    if md.get("nh_nl_negative", False):
-        score += 5.0
-    if md.get("dxy_spike_2sigma", False):
-        score += 10.0
-    return float(np.clip(score, 0.0, 100.0))
+    regime_q_ok, regime_q_st = _resolve_quality_status(md, "regime", is_macro=True)
+    regime_raw = md.get("regime")
+    if not regime_q_ok or regime_raw not in base_map:
+        st_out = regime_q_st if not regime_q_ok else ("MISSING" if regime_raw is None else "INVALID")
+        return None, ["REGIME_MISSING_OR_INVALID", f"REGIME_STATUS_{st_out}", "SAT_DATA_WARNING"], {
+            "regime_coverage_ratio": 0.0,
+            "missing_regime_factors": ["regime"],
+            "regime_factor_statuses": {"regime": st_out},
+        }
+
+    score = base_map[regime_raw]
+    factor_statuses: Dict[str, str] = {}
+    missing_factors: List[str] = []
+    valid_mods = 0
+
+    vix_val, vix_st = _verified_finite_float(md, "vix", is_macro=True)
+    if vix_val is not None and vix_val <= 0:
+        vix_val = None
+        vix_st = "INVALID"
+    if vix_st in {"CONFLICT", "INVALID"}:
+        return None, [f"REGIME_VIX_{vix_st}_BLOCKED", "SAT_DATA_WARNING"], {
+            "regime_coverage_ratio": 0.0,
+            "missing_regime_factors": ["vix"],
+            "regime_factor_statuses": {"vix": vix_st},
+        }
+    if vix_val is not None:
+        valid_mods += 1
+        factor_statuses["vix"] = "VALID"
+        if vix_val > 25.0:
+            score += 10.0
+    else:
+        factor_statuses["vix"] = vix_st
+        missing_factors.append("vix")
+        reasons.append(f"REGIME_FACTOR_{vix_st}_VIX")
+
+    bool_modifiers = [
+        ("sp500_below_sma50", 5.0),
+        ("nh_nl_negative", 5.0),
+        ("dxy_spike_2sigma", 10.0),
+    ]
+    for key, bonus in bool_modifiers:
+        val, st = _verified_bool_flag(md, key, is_macro=True)
+        if st in {"CONFLICT", "INVALID"}:
+            return None, [f"REGIME_{key.upper()}_{st}_BLOCKED", "SAT_DATA_WARNING"], {
+                "regime_coverage_ratio": round(valid_mods / 4.0, 4),
+                "missing_regime_factors": missing_factors + [key],
+                "regime_factor_statuses": {**factor_statuses, key: st},
+            }
+        factor_statuses[key] = st
+        if val is not None:
+            valid_mods += 1
+            if val is True:
+                score += bonus
+        else:
+            missing_factors.append(key)
+            reasons.append(f"REGIME_FACTOR_{st}_{key.upper()}")
+
+    coverage = round(valid_mods / 4.0, 4)
+    if missing_factors:
+        reasons.append(f"REGIME_PARTIAL_MODIFIERS_COVERAGE_{valid_mods}OF4")
+        reasons.append("SAT_DATA_WARNING")
+    meta = {
+        "regime_coverage_ratio": coverage,
+        "missing_regime_factors": missing_factors,
+        "regime_factor_statuses": factor_statuses,
+    }
+    return float(np.clip(score, 0.0, 100.0)), reasons, meta
 
 
 def compute_volume_inst_score(
@@ -7743,15 +8268,26 @@ def compute_volume_inst_score(
     highs: Sequence[float],
     lows: Sequence[float],
     volumes: Sequence[float],
-    ema50: float,
-    atr14: float,
+    ema50: Optional[float],
+    atr14: Optional[float],
     v_cfg: Dict,
     crowding_score: Optional[float] = None,
-) -> Tuple[float, List[str]]:
+) -> Tuple[Optional[float], List[str]]:
+    """Bölüm 78A.4 fail-closed S_Volume/Inst (P0-05: yetersiz veride 0.0 değil None -> reweight)."""
     reasons: List[str] = []
     w_days = int(v_cfg["DIST_WINDOW_DAYS"])
-    if len(closes) < w_days + 1 or len(volumes) < w_days + 1:
-        return 0.0, ["VOL_INSUFFICIENT_HISTORY"]
+    if (
+        len(closes) < max(w_days + 1, 20)
+        or len(highs) < 1
+        or len(lows) < 1
+        or len(volumes) < max(w_days + 1, 20)
+        or ema50 is None
+        or atr14 is None
+        or float(atr14) <= 0
+        or not isfinite(float(ema50))
+        or not isfinite(float(atr14))
+    ):
+        return None, ["VOL_INSUFFICIENT_HISTORY_REWEIGHTED"]
 
     c = np.asarray(closes[-(w_days + 1):], dtype=float)
     v = np.asarray(volumes[-(w_days + 1):], dtype=float)
@@ -7764,11 +8300,8 @@ def compute_volume_inst_score(
     elif dist_days >= int(v_cfg["DIST_TRIM50_COUNT"]):
         reasons.append(f"DIST_DAYS_HIGH_{dist_days}")
 
-    if atr14 <= 0:
-        return round(s_dist, 2), reasons
-
     c_last, h_last, l_last, v_last = float(closes[-1]), float(highs[-1]), float(lows[-1]), float(volumes[-1])
-    vol_sma20 = float(np.mean(volumes[-20:])) if len(volumes) >= 20 else v_last
+    vol_sma20 = float(np.mean(volumes[-20:]))
 
     ext_atr = (c_last - ema50) / atr14
     rng_atr = (h_last - l_last) / atr14
@@ -7886,11 +8419,12 @@ class SellEngine:
         cal_mode = self.cfg.get("calibration_mode", "CALIBRATED")
         risk_pct = 0.005 if cal_mode == "COLD_START" else 0.01
 
-        # 0. Data Sanity Guard + PIT Kontrolü (Bölüm 80A.4 & 77A Adım 3 — V8-14)
-        close_raw = md.get("close")
-        high_raw = md.get("high")
-        atr_raw = md.get("atr14")
-        quality_status = md.get("quality_status", "VALID")
+        # 0. Data Sanity Guard + PIT + Hiyerarşik Kalite Kontrolü (Bölüm 76.9, 80A.4 & 77A Adım 3 — V8-14)
+        global_q = _normalize_quality_label(md.get("quality_status")) if "quality_status" in md else "MISSING"
+        close_t, close_st = _verified_finite_float(md, "close")
+        high_t, high_st = _verified_finite_float(md, "high")
+        atr14, atr_st = _verified_finite_float(md, "atr14")
+        regime_raw = md.get("regime")
         avail_raw = md.get("available_at")
         pit_future = False
         if avail_raw is not None:
@@ -7899,17 +8433,26 @@ class SellEngine:
                 pit_future = avail_dt > now
             except (TypeError, ValueError):
                 pit_future = True
+        unknown_regime = regime_raw not in self.sat["regime_params"]
         if (
-            quality_status != "VALID"
+            global_q != "VALID"
+            or close_t is None
+            or high_t is None
+            or atr14 is None
             or pit_future
-            or close_raw is None
-            or high_raw is None
-            or atr_raw is None
-            or any(isinstance(x, bool) for x in (close_raw, high_raw, atr_raw))
-            or not all(isfinite(float(x)) for x in (close_raw, high_raw, atr_raw))
-            or float(close_raw) <= 0
-            or float(atr_raw) <= 0
+            or unknown_regime
+            or close_t <= 0
+            or atr14 <= 0
         ):
+            guard_reasons = ["DATA_SANITY_GUARD_ACTIVATED", "SAT_DATA_WARNING"]
+            if global_q != "VALID":
+                guard_reasons.append(f"GLOBAL_QUALITY_{global_q}")
+            else:
+                for fld, st in (("CLOSE", close_st), ("HIGH", high_st), ("ATR14", atr_st)):
+                    if st != "VALID":
+                        guard_reasons.append(f"FIELD_{fld}_{st}")
+            if unknown_regime:
+                guard_reasons.append("UNKNOWN_REGIME_DATA_MISSING")
             return SatDecision(
                 symbol=pos.symbol,
                 position_id=pos.position_id,
@@ -7923,17 +8466,13 @@ class SellEngine:
                 profit_floor=pos.profit_floor,
                 chandelier_stop=pos.current_stop,
                 effective_m=0.0,
-                reason_codes=["DATA_SANITY_GUARD_ACTIVATED", "SAT_DATA_WARNING"],
+                reason_codes=guard_reasons,
                 recommended_order_type="MKT",
                 asymmetric_tpsl_active=False,
                 risk_pct_applied=risk_pct,
                 single_trade_risk_pct_preserved=True,
                 liquidity_confidence_level="UNKNOWN",
             )
-
-        close_t = float(close_raw)
-        high_t = float(high_raw)
-        atr14 = float(atr_raw)
         regime = md["regime"]
         base_hash = hashlib.sha256(f"{pos.position_id}|{close_t}|{atr14}|{regime}".encode()).hexdigest()[:16]
 
@@ -8022,14 +8561,44 @@ class SellEngine:
             )
             reasons.extend(val_r)
 
+        s_trend, trend_r, _trend_meta = compute_trend_score(md)
+        s_regime, regime_r, _regime_meta = compute_regime_score(md)
+        reasons.extend(trend_r)
+        reasons.extend(regime_r)
+        if not core_only and self.flags.get("ENABLE_S_VALUATION", False) and s_val is None:
+            if "SAT_DATA_WARNING" not in reasons:
+                reasons.append("SAT_DATA_WARNING")
+
         subscores: Dict[str, Optional[float]] = {
-            "S_trend": compute_trend_score(md),
+            "S_trend": s_trend,
             "S_momentum": compute_momentum_score(md),
             "S_volume_inst": s_vol,
             "S_valuation": s_val,
-            "S_regime": compute_regime_score(md),
+            "S_regime": s_regime,
         }
         weights = normalize_weights(self.sat["scoring_weights"], subscores)
+        if sum(weights.values()) <= 0:
+            return SatDecision(
+                symbol=pos.symbol,
+                position_id=pos.position_id,
+                action="HOLD",
+                sell_fraction=0.0,
+                sell_quantity=0,
+                exit_risk_score=0.0,
+                subscores=subscores,
+                active_weights=weights,
+                new_stop=pos.current_stop,
+                profit_floor=pos.profit_floor,
+                chandelier_stop=pos.current_stop,
+                effective_m=0.0,
+                reason_codes=["SUBSCORES_DATA_MISSING_FAIL_CLOSED", "SAT_DATA_WARNING"],
+                recommended_order_type="MKT",
+                asymmetric_tpsl_active=False,
+                risk_pct_applied=risk_pct,
+                single_trade_risk_pct_preserved=True,
+                liquidity_confidence_level=pos.liquidity_confidence_level,
+                decision_hash=base_hash,
+            )
 
         raw_exit_risk = sum(
             weights[k] * float(subscores[k]) for k in weights if subscores[k] is not None
@@ -8086,21 +8655,22 @@ class SellEngine:
             )
             if md.get("higher_low") is not None:
                 stop_struct_val = compute_stop_struct_long(float(md["higher_low"]), stop_buffer_applied)
-                # Giriş stopunun kırılmasını önleyen monoton ratchet: yalnızca geçerli stop_struct yükselirse etki eder
-                # OWNER_DECISION_REQUIRED (AK-05 / V8-29): 0.999 sabiti EK-F içinde kanonik parametre değildir
-                stop_struct_val = min(stop_struct_val, close_t * 0.999)
+                # Giriş stopunun kırılmasını önleyen monoton ratchet: kapanış altı güvenlik epsilonu (EXACT_EPS_PRICE_TIE)
+                stop_struct_val = min(stop_struct_val, round(close_t - 1e-4, 4))
 
-            tp_offset_applied = round(
-                compute_tp_offset(
-                    spread_avg_pct=spread_pct,
-                    atr14=atr14,
-                    adx14=float(md.get("adx14", 25.0)),
-                    c_spread=float(asym_cfg["c_spread"]),
-                    c_atr=float(asym_cfg["c_atr"]),
-                    entry_price=pos.entry_price,
-                ),
-                4,
+            tp_off_raw = compute_tp_offset(
+                spread_avg_pct=spread_pct,
+                atr14=atr14,
+                adx14=float(md["adx14"]) if md.get("adx14") is not None else None,
+                c_spread=float(asym_cfg["c_spread"]),
+                c_atr=float(asym_cfg["c_atr"]),
+                entry_price=pos.entry_price,
             )
+            if tp_off_raw is None:
+                tp_offset_applied = 0.0
+                reasons.append("ADX14_MISSING_SKIP_FRONT_RUN_TP")
+            else:
+                tp_offset_applied = round(tp_off_raw, 4)
 
             if data_mode != "EOD" and data_mode != "EOD_NO_INTRADAY" and intraday_ok:
                 col_cfg = self.sat["intraday_collar"]
@@ -8143,67 +8713,74 @@ class SellEngine:
             action, fraction, order_type = "EXIT", 1.0, "MKT"
         elif any(r.startswith("DIST_DAYS_CRITICAL") for r in reasons):
             action, fraction, order_type = "EXIT", 1.0, "MKT"
-        elif not md.get("is_core_position", False) and float(md.get("earnings_gap_pct", 0.0)) <= -0.05:
+        elif not md.get("is_core_position", False) and md.get("earnings_gap_pct") is not None and float(md["earnings_gap_pct"]) <= -0.05:
             action, fraction, order_type = "TRIM_50", 0.50, "LIMIT"
             reasons.append("EARNINGS_GAP_ALARM_5")
         else:
-            # Front-Run TP Kontrolü (Bölüm 79B.1 — Exit_Risk_Score bağımsız)
+            # Front-Run TP & Forward R/R Telemetri (Bölüm 79B.1 — Sahte 1.15 / 0.015 / 50M varsayılanları kaldırıldı)
             fr_action, fr_frac, fr_reason = (None, 0.0, None)
             if asym_active:
-                # OWNER_DECISION_REQUIRED (AK-05 / V8-29): 1.15 varsayılan hedef çarpanı EK-F içine taşınmalıdır
-                target_eff = float(md.get("target_effective", compute_target_effective(float(md.get("target_price", pos.entry_price * 1.15)), tp_offset_applied)))
-                eff_rr_net = round(compute_effective_rr_net(target_eff, pos.entry_price, tp_offset_applied, new_stop), 4)
-                pos.effective_rr_net = eff_rr_net
-                liq_cfg = self.sat["liquidity_execution"]
-                fr_action, fr_frac, fr_reason = check_front_run_tp(
-                    pos=pos,
-                    high_t=high_t,
-                    target_effective=target_eff,
-                    spread_avg_pct=float(md.get("spread_avg") or 0.0),
-                    # OWNER_DECISION_REQUIRED (AK-05 / V8-29): 0.015 ve 50_000_000 varsayılanları EK-F içine taşınmalıdır
-                    median_spread_20d_pct=float(md.get("median_spread_20d") or 0.015),
-                    adv_20=float(md.get("adv_20") or 50_000_000.0),
-                    spread_mult=float(liq_cfg["LOW_LIQUIDITY_SPREAD_MULT"]),
-                    min_adv=float(liq_cfg["LOW_LIQUIDITY_ADV_USD"]),
-                )
+                raw_t = md.get("target_price")
+                target_eff = md.get("target_effective")
+                if "ADX14_MISSING_SKIP_FRONT_RUN_TP" in reasons:
+                    pass
+                elif target_eff is None and raw_t is None:
+                    reasons.append("TARGET_PRICE_MISSING_SKIP_FRONT_RUN_TP")
+                else:
+                    t_eff_val = float(target_eff) if target_eff is not None else compute_target_effective(float(raw_t), tp_offset_applied)
+                    eff_rr_net = round(compute_effective_rr_net(t_eff_val, pos.entry_price, tp_offset_applied, new_stop), 4)
+                    pos.effective_rr_net = eff_rr_net
+                    if md.get("median_spread_20d") is None or md.get("adv_20") is None:
+                        reasons.append("LIQUIDITY_DATA_MISSING_CONSERVATIVE_FRONT_RUN_SKIP")
+                    else:
+                        liq_cfg = self.sat["liquidity_execution"]
+                        fr_action, fr_frac, fr_reason = check_front_run_tp(
+                            pos=pos,
+                            high_t=high_t,
+                            target_effective=t_eff_val,
+                            spread_avg_pct=float(md.get("spread_avg") or 0.0),
+                            median_spread_20d_pct=float(md["median_spread_20d"]),
+                            adv_20=float(md["adv_20"]),
+                            spread_mult=float(liq_cfg["LOW_LIQUIDITY_SPREAD_MULT"]),
+                            min_adv=float(liq_cfg["LOW_LIQUIDITY_ADV_USD"]),
+                        )
 
+            # Öncelik Hiyerarşisi (P0-05 Düzeltmesi): EXIT (>92 / R_gain>=exit) cooldown ve TRIM sinyallerini ezer
             fr_triggered = False
-            if fr_action is not None and not in_cooldown:
+            if exit_risk >= 92.0 or r_gain >= float(reg_cfg["exit"]):
+                action, fraction, order_type = "EXIT", 1.0, "MKT"
+                reasons.append("EXIT_THRESHOLD_REACHED")
+            elif in_cooldown:
+                action, fraction = "HOLD", 0.0
+                reasons.append("COOLDOWN_ACTIVE_HOLD")
+            elif exit_risk >= 85.0 or (pos.trim_level <= 2 and r_gain >= float(reg_cfg["trim_75"])):
+                action, fraction, order_type = "TRIM_75", 0.75, "LIMIT"
+                reasons.append("TRIM_75_TRIGGERED")
+            elif exit_risk >= 75.0 or (pos.trim_level <= 1 and r_gain >= float(reg_cfg["trim_50"])) or any(r.startswith("DIST_DAYS_HIGH") for r in reasons):
+                action, fraction, order_type = "TRIM_50", 0.50, "LIMIT"
+                if exit_risk >= 75.0 or (pos.trim_level <= 1 and r_gain >= float(reg_cfg["trim_50"])):
+                    reasons.append("TRIM_50_TRIGGERED")
+            elif fr_action is not None:
                 action, fraction, order_type = fr_action, fr_frac, "LIMIT"
                 if fr_reason:
                     reasons.append(fr_reason)
                 fr_triggered = True
-            elif in_cooldown and exit_risk < 92.0:
-                action, fraction = "HOLD", 0.0
-                reasons.append("COOLDOWN_ACTIVE_HOLD")
-            else:
-                if any(r.startswith("DIST_DAYS_HIGH") for r in reasons):
-                    action, fraction, order_type = "TRIM_50", 0.50, "LIMIT"
-                elif "CLIMAX_TOP_DETECTED" in reasons or float(md.get("z_price", 0.0)) > 2.5:
-                    action, fraction, order_type = "TRIM_25", 0.25, "LIMIT"
-                    if float(md.get("z_price", 0.0)) > 2.5:
-                        reasons.append("PARABOLIC_Z_PRICE_TRIM_25")
-                elif exit_risk >= 92.0 or r_gain >= float(reg_cfg["exit"]):
-                    action, fraction, order_type = "EXIT", 1.0, "MKT"
-                    reasons.append("EXIT_THRESHOLD_REACHED")
-                elif exit_risk >= 85.0 or (pos.trim_level <= 2 and r_gain >= float(reg_cfg["trim_75"])):
-                    action, fraction, order_type = "TRIM_75", 0.75, "LIMIT"
-                    reasons.append("TRIM_75_TRIGGERED")
-                elif exit_risk >= 75.0 or (pos.trim_level <= 1 and r_gain >= float(reg_cfg["trim_50"])):
-                    action, fraction, order_type = "TRIM_50", 0.50, "LIMIT"
-                    reasons.append("TRIM_50_TRIGGERED")
-                elif exit_risk >= float(reg_cfg["trim_score"]) or (pos.trim_level == 0 and r_gain >= float(reg_cfg["trim_25"])):
-                    action, fraction, order_type = "TRIM_25", 0.25, "LIMIT"
-                    reasons.append("TRIM_25_TRIGGERED")
-                elif exit_risk >= 50.0:
-                    action, fraction = "WATCH", 0.0
-                    reasons.append("WATCH_ZONE")
-                    eff_m = round(eff_m * 0.80, 4)
-                    chand_stop = max(chand_stop, compute_chandelier_long(md["highs"], atr14, eff_m, lookback=22))
-                    new_stop = round(max(new_stop, chand_stop), 4)
-                    pos.current_stop = new_stop
-                    if pos.status == "HOLD":
-                        pos.status = "WATCH"
+            elif "CLIMAX_TOP_DETECTED" in reasons or float(md.get("z_price", 0.0)) > 2.5:
+                action, fraction, order_type = "TRIM_25", 0.25, "LIMIT"
+                if float(md.get("z_price", 0.0)) > 2.5:
+                    reasons.append("PARABOLIC_Z_PRICE_TRIM_25")
+            elif exit_risk >= float(reg_cfg["trim_score"]) or (pos.trim_level == 0 and r_gain >= float(reg_cfg["trim_25"])):
+                action, fraction, order_type = "TRIM_25", 0.25, "LIMIT"
+                reasons.append("TRIM_25_TRIGGERED")
+            elif exit_risk >= 50.0:
+                action, fraction = "WATCH", 0.0
+                reasons.append("WATCH_ZONE")
+                eff_m = round(eff_m * 0.80, 4)
+                chand_stop = max(chand_stop, compute_chandelier_long(md["highs"], atr14, eff_m, lookback=22))
+                new_stop = round(max(new_stop, chand_stop), 4)
+                pos.current_stop = new_stop
+                if pos.status == "HOLD":
+                    pos.status = "WATCH"
 
         # 5. Lot Hesabı ve Clearing Rule
         q_curr = pos.current_quantity
@@ -8233,8 +8810,8 @@ class SellEngine:
         else:
             d_hash = base_hash
 
-        # OWNER_DECISION_REQUIRED (AK-05 / V8-29): 100.0 - (exit_risk * 0.5) formülü EK-F/Bölüm 78A içinde kanonikleştirilmelidir
-        confidence_score = round(float(np.clip(100.0 - (exit_risk * 0.5), 0.0, 100.0)), 2)
+        # REJECTED (P0-05 / AK-05): 100.0 - (exit_risk * 0.5) ters/kalibrasyonsuz formülü kaldırıldı
+        confidence_score = None
 
         return SatDecision(
             symbol=pos.symbol,
@@ -8295,8 +8872,8 @@ class RotationEngine:
         self,
         freed_cash: float,
         regime: str,
-        current_metrics: Dict[str, float],
-        sell_cost_pct: float,
+        current_metrics: Dict[str, Optional[float]],
+        sell_cost_pct: Optional[float],
         candidates: List[RotationCandidate],
     ) -> Dict:
         cash_default = str(self.rot["CASH_DEFAULT"])
@@ -8306,15 +8883,18 @@ class RotationEngine:
             or not self.flags.get("ENABLE_CAPITAL_ROTATION", False)
             or regime in {"RISK_OFF", "CRISIS_STRESS"}
             or not candidates
+            or current_metrics.get("target_price") is None
         ):
             return {"target": cash_default, "allocated_cash": freed_cash, "reason": "PARKED_TBILL"}
+        if current_metrics.get("quality_mult") is None or sell_cost_pct is None or float(sell_cost_pct) < 0:
+            return {"target": cash_default, "allocated_cash": freed_cash, "reason": "ROTATION_COST_OR_QUALITY_DATA_MISSING"}
 
-        c_price = current_metrics["close"]
-        p_cont = max(0.0, min(1.0, 1.0 - current_metrics["exit_risk_score"] / 100.0))
-        r_rem = max(0.0, (current_metrics["target_price"] - c_price) / max(c_price, 1e-6))
-        l_stop_i = max(0.001, (c_price - current_metrics["current_stop"]) / max(c_price, 1e-6))
-        sig_i = max(current_metrics["atr14"] / max(c_price, 1e-6), 1e-4)
-        q_i = float(current_metrics.get("quality_mult", 1.0))
+        c_price = float(current_metrics["close"])
+        p_cont = max(0.0, min(1.0, 1.0 - float(current_metrics["exit_risk_score"]) / 100.0))
+        r_rem = max(0.0, (float(current_metrics["target_price"]) - c_price) / max(c_price, 1e-6))
+        l_stop_i = max(0.001, (c_price - float(current_metrics["current_stop"])) / max(c_price, 1e-6))
+        sig_i = max(float(current_metrics["atr14"]) / max(c_price, 1e-6), 1e-4)
+        q_i = float(current_metrics["quality_mult"])
         u_i = (((p_cont * r_rem) - ((1.0 - p_cont) * l_stop_i)) / sig_i) * q_i
 
         best_c: Optional[RotationCandidate] = None
@@ -8417,6 +8997,7 @@ class PaperTradingGate:
 ## `EK-G.4c` — `arfez/core/pipeline.py`
 
 ```python
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional
 
@@ -8426,28 +9007,203 @@ from arfez.core.rotation_engine import RotationCandidate, RotationEngine
 from arfez.core.sell_engine import SatDecision, SellEngine
 
 
+@dataclass
+class CoordinatedDecision:
+    """AL/SAT koordinasyon kararını ve gerekçe kodlarını birlikte taşıyan çıktı sözleşmesi."""
+
+    action: str
+    reason_code: Optional[str] = None
+    reason_codes: List[str] = field(default_factory=list)
+    has_open_position: Optional[bool] = None
+
+
 class PortfolioCoordinator:
-    """AL ve SAT sinyalleri aynı sembol/barda çakıştığında SAT > AL önceliğini uygular (BULGU-013)."""
+    """AL ve SAT sinyalleri aynı sembol/barda çakıştığında SAT > AL önceliğini ve Faz-1 kilidini uygular (BULGU-013, AK-05)."""
+
+    BUY_CANDIDATE_ACTIONS = frozenset(
+        {"BUY_CANDIDATE", "BUY_CANDIDATE (PULLBACK)", "PYRAMID_CANDIDATE"}
+    )
+    SAT_ACTIVE_ACTIONS = frozenset({"WATCH", "TRIM_25", "TRIM_50", "TRIM_75", "EXIT"})
 
     @staticmethod
+    def _is_pyramiding_authorized(
+        enable_pyramiding: bool,
+        cfg: Optional[Dict] = None,
+        phase2_owner_approved: bool = False,
+    ) -> bool:
+        """Yalnızca onaylanmış Faz-2 yapılandırması + Proje Sahibi/Risk Komitesi kilidiyle True döner."""
+        if not enable_pyramiding or not phase2_owner_approved or not isinstance(cfg, dict):
+            return False
+        flags = cfg.get("feature_flags", {})
+        if bool(flags.get("PHASE_1_CORE_ONLY", True)):
+            return False
+        if not bool(flags.get("ENABLE_PYRAMIDING", False)):
+            return False
+        gov = cfg.get("governance", {})
+        if not bool(gov.get("PYRAMIDING_PHASE_2_OWNER_APPROVED", False)):
+            return False
+        return True
+
+    @classmethod
     def resolve_action(
+        cls,
         al_action: Optional[str],
         sat_decision: Optional[SatDecision],
         in_cooldown: bool,
         current_weight: float = 0.0,
         max_weight: float = 0.07,
-    ) -> str:
-        if in_cooldown and (sat_decision is None or sat_decision.action == "HOLD"):
-            return "WAIT"
-        if sat_decision is not None:
-            if sat_decision.action in {"WATCH", "TRIM_25", "TRIM_50", "TRIM_75", "EXIT"}:
-                return sat_decision.action
-            if sat_decision.action == "HOLD":
-                if al_action == "BUY_CANDIDATE" and current_weight < max_weight:
-                    # OWNER_DECISION_REQUIRED (AK-05 / V8-29): Bölüm 77 Adım 13'te tanımsız; karar verilene kadar BUY_CANDIDATE kapsamında ele alınmalıdır
-                    return "PYRAMID_CANDIDATE"
-                return "HOLD"
-        return al_action or "WAIT"
+        enable_pyramiding: bool = False,
+        has_open_position: Optional[bool] = None,
+        cfg: Optional[Dict] = None,
+        phase2_owner_approved: bool = False,
+    ) -> CoordinatedDecision:
+        is_buy_signal = al_action in cls.BUY_CANDIDATE_ACTIONS
+        pyramiding_authorized = cls._is_pyramiding_authorized(
+            enable_pyramiding=enable_pyramiding,
+            cfg=cfg,
+            phase2_owner_approved=phase2_owner_approved,
+        )
+
+        # Çelişkili girdi koruması: has_open_position=False verilse bile sat_decision varsa güvenli taraf seçilir
+        if has_open_position is False and sat_decision is not None:
+            if sat_decision.action in cls.SAT_ACTIVE_ACTIONS:
+                reasons = list(sat_decision.reason_codes) or [f"SAT_{sat_decision.action}"]
+                return CoordinatedDecision(
+                    action=sat_decision.action,
+                    reason_code=reasons[0],
+                    reason_codes=reasons,
+                    has_open_position=True,
+                )
+            reasons = ["POSITION_STATE_CONFLICT_HOLD"]
+            if is_buy_signal and not pyramiding_authorized:
+                reasons.insert(0, "PYRAMIDING_DISABLED_PHASE_1")
+            return CoordinatedDecision(
+                action="HOLD",
+                reason_code=reasons[0],
+                reason_codes=reasons,
+                has_open_position=None,
+            )
+
+        # Açık pozisyon mevcutsa (has_open_position=True veya sat_decision != None)
+        effective_open = (has_open_position is True) or (sat_decision is not None)
+        if effective_open:
+            if sat_decision is not None and sat_decision.action in cls.SAT_ACTIVE_ACTIONS:
+                reasons = list(sat_decision.reason_codes) or [f"SAT_{sat_decision.action}"]
+                return CoordinatedDecision(
+                    action=sat_decision.action,
+                    reason_code=reasons[0],
+                    reason_codes=reasons,
+                    has_open_position=True,
+                )
+
+            if is_buy_signal:
+                if not pyramiding_authorized:
+                    # PYRAMIDING_DISABLED_PHASE_1: Açık pozisyonda sat_decision=None olsa dahi yeni BUY/ekleme yapılmaz (Bölüm 77 Adım 13, AK-05)
+                    reasons = ["PYRAMIDING_DISABLED_PHASE_1"]
+                    if sat_decision is None:
+                        reasons.append("OPEN_POSITION_SAT_DECISION_MISSING")
+                    if enable_pyramiding:
+                        reasons.append("PYRAMIDING_UNAPPROVED_CONFIG_BLOCKED")
+                    return CoordinatedDecision(
+                        action="HOLD",
+                        reason_code="PYRAMIDING_DISABLED_PHASE_1",
+                        reason_codes=reasons,
+                        has_open_position=True,
+                    )
+                if sat_decision is None:
+                    return CoordinatedDecision(
+                        action="HOLD",
+                        reason_code="OPEN_POSITION_SAT_DECISION_MISSING",
+                        reason_codes=["OPEN_POSITION_SAT_DECISION_MISSING"],
+                        has_open_position=True,
+                    )
+                if in_cooldown:
+                    return CoordinatedDecision(
+                        action="HOLD",
+                        reason_code="SYMBOL_COOLDOWN_ACTIVE",
+                        reason_codes=["SYMBOL_COOLDOWN_ACTIVE"],
+                        has_open_position=True,
+                    )
+                if current_weight < max_weight:
+                    # OWNER_DECISION_REQUIRED (AK-05 / ODR-05): Yalnızca tam Faz-2 onaylı yapılandırmada geçerli olur
+                    return CoordinatedDecision(
+                        action="PYRAMID_CANDIDATE",
+                        reason_code="PHASE_2_APPROVED_PYRAMID_ALLOWED",
+                        reason_codes=["PHASE_2_APPROVED_PYRAMID_ALLOWED"],
+                        has_open_position=True,
+                    )
+                return CoordinatedDecision(
+                    action="HOLD",
+                    reason_code="MAX_POSITION_WEIGHT_REACHED",
+                    reason_codes=["MAX_POSITION_WEIGHT_REACHED"],
+                    has_open_position=True,
+                )
+
+            if sat_decision is None:
+                return CoordinatedDecision(
+                    action="HOLD",
+                    reason_code="OPEN_POSITION_SAT_DECISION_MISSING",
+                    reason_codes=["OPEN_POSITION_SAT_DECISION_MISSING"],
+                    has_open_position=True,
+                )
+            sat_reasons = list(sat_decision.reason_codes) or ["OPEN_POSITION_HOLD"]
+            return CoordinatedDecision(
+                action="HOLD",
+                reason_code=sat_reasons[0],
+                reason_codes=sat_reasons,
+                has_open_position=True,
+            )
+
+        # Belirsizlikte güvenli davranış: has_open_position=None ve sat_decision=None iken kör BUY üretilmez
+        if has_open_position is None:
+            if in_cooldown:
+                return CoordinatedDecision(
+                    action="WAIT",
+                    reason_code="SYMBOL_COOLDOWN_WAIT",
+                    reason_codes=["SYMBOL_COOLDOWN_WAIT", "OPEN_POSITION_UNKNOWN_FAIL_SAFE"],
+                    has_open_position=None,
+                )
+            if is_buy_signal:
+                reasons = ["OPEN_POSITION_UNKNOWN_FAIL_SAFE"]
+                if not pyramiding_authorized:
+                    reasons.insert(0, "PYRAMIDING_DISABLED_PHASE_1")
+                    if enable_pyramiding:
+                        reasons.append("PYRAMIDING_UNAPPROVED_CONFIG_BLOCKED")
+                return CoordinatedDecision(
+                    action="HOLD",
+                    reason_code=reasons[0],
+                    reason_codes=reasons,
+                    has_open_position=None,
+                )
+            return CoordinatedDecision(
+                action="WAIT",
+                reason_code="OPEN_POSITION_UNKNOWN_FAIL_SAFE",
+                reason_codes=["OPEN_POSITION_UNKNOWN_FAIL_SAFE"],
+                has_open_position=None,
+            )
+
+        # Açık pozisyon kesin olarak yok (has_open_position is False ve sat_decision is None)
+        if in_cooldown:
+            return CoordinatedDecision(
+                action="WAIT",
+                reason_code="SYMBOL_COOLDOWN_WAIT",
+                reason_codes=["SYMBOL_COOLDOWN_WAIT"],
+                has_open_position=False,
+            )
+        if al_action:
+            code = "NO_OPEN_POSITION" if al_action == "NO_OPEN_POSITION" else "NO_OPEN_POSITION_AL_PASSTHROUGH"
+            return CoordinatedDecision(
+                action=al_action,
+                reason_code=code,
+                reason_codes=[code],
+                has_open_position=False,
+            )
+        return CoordinatedDecision(
+            action="WAIT",
+            reason_code="NO_ACTIVE_SIGNAL_WAIT",
+            reason_codes=["NO_ACTIVE_SIGNAL_WAIT"],
+            has_open_position=False,
+        )
 
 
 def run_sat_step(
@@ -8462,11 +9218,30 @@ def run_sat_step(
     candidates: Optional[List[RotationCandidate]] = None,
     al_action: Optional[str] = None,
 ) -> Dict:
+    flags = sell_engine.cfg.get("feature_flags", {})
+    gov = sell_engine.cfg.get("governance", {})
+    enable_pyramiding = bool(flags.get("ENABLE_PYRAMIDING", False))
+    phase2_approved = bool(gov.get("PYRAMIDING_PHASE_2_OWNER_APPROVED", False))
+
     pos = store.get_open_by_symbol(symbol)
     if not pos:
         in_cd = store.is_symbol_in_cooldown(symbol, now)
-        coord_action = "WAIT" if in_cd else (al_action or "NO_OPEN_POSITION")
-        return {"status": "NO_OPEN_POSITION", "coordinated_action": coord_action}
+        coord = PortfolioCoordinator.resolve_action(
+            al_action=al_action or "NO_OPEN_POSITION",
+            sat_decision=None,
+            in_cooldown=in_cd,
+            has_open_position=False,
+            enable_pyramiding=enable_pyramiding,
+            cfg=sell_engine.cfg,
+            phase2_owner_approved=phase2_approved,
+        )
+        return {
+            "status": "NO_OPEN_POSITION",
+            "coordinated_action": coord.action,
+            "coordinated_reason_code": coord.reason_code,
+            "coordinated_reason_codes": coord.reason_codes,
+            "coordinated_decision": coord,
+        }
 
     decision: SatDecision = sell_engine.evaluate(pos, md, kill_switch_state, now)
     store.upsert(pos)
@@ -8494,14 +9269,15 @@ def run_sat_step(
             regime=md["regime"],
             current_metrics={
                 "close": float(md["close"]),
-                # OWNER_DECISION_REQUIRED (AK-05 / V8-29): 1.15 varsayılan hedef çarpanı EK-F içine taşınmalıdır
-                "target_price": float(md.get("target_price", md["close"] * 1.15)),
+                # Sahte 1.15 varsayılanı kaldırıldı (P0-05): target_price yoksa None -> T-BILL_4W
+                "target_price": float(md["target_price"]) if md.get("target_price") is not None else None,
                 "current_stop": pos.current_stop,
                 "atr14": float(md["atr14"]),
                 "exit_risk_score": decision.exit_risk_score,
-                "quality_mult": float(md.get("quality_mult", 1.0)),
+                # Sahte 1.0 / 0.001 üretim varsayılanı kaldırıldı (P0-05): eksikse fail-closed T-BILL_4W
+                "quality_mult": float(md["quality_mult"]) if md.get("quality_mult") is not None else None,
             },
-            sell_cost_pct=float(md.get("sell_cost_pct", 0.001)),
+            sell_cost_pct=float(md["sell_cost_pct"]) if md.get("sell_cost_pct") is not None else None,
             candidates=candidates or [],
         )
 
@@ -8509,9 +9285,26 @@ def run_sat_step(
         al_action=al_action,
         sat_decision=decision,
         in_cooldown=store.is_symbol_in_cooldown(symbol, now),
+        has_open_position=True,
+        enable_pyramiding=enable_pyramiding,
+        cfg=sell_engine.cfg,
+        phase2_owner_approved=phase2_approved,
     )
-    return {"decision": decision, "allocation": allocation, "coordinated_action": coord}
+    return {
+        "decision": decision,
+        "allocation": allocation,
+        "coordinated_action": coord.action,
+        "coordinated_reason_code": coord.reason_code,
+        "coordinated_reason_codes": coord.reason_codes,
+        "coordinated_decision": coord,
+    }
 ```
+
+> **`EK-G.4c` Çıktı Sözleşmesi, Güvenlik Korumaları ve Çağıran Uyumu (`ENABLE_PYRAMIDING: false`):**
+> 1. **Yapılandırılmış Çıktı (`CoordinatedDecision`):** `PortfolioCoordinator.resolve_action()` artık çıplak `str` yerine `CoordinatedDecision(action, reason_code, reason_codes, has_open_position)` döndürür; engellenen piramit/alım sinyallerinde gerçek çıktı nesnesi `action == "HOLD"` ve `reason_code == "PYRAMIDING_DISABLED_PHASE_1"` taşır (`reason_codes` içinde tüm tetiklenen gerekçeler yer alır).
+> 2. **`sat_decision=None` ve Belirsizlikte Güvenli Davranış (`Fail-Safe`):** Açık pozisyon mevcutken (`has_open_position=True`) `sat_decision=None` gelse dahi `BUY_CANDIDATE`, `BUY_CANDIDATE (PULLBACK)` veya `PYRAMID_CANDIDATE` asla `BUY` yönüne geçemez; `has_open_position=None` ve `sat_decision=None` belirsizliğinde de kör `BUY` yerine güvenli `"HOLD"` döndürülür. Yalnızca `has_open_position=False` (açık pozisyon yokluğu kesin) ve `in_cooldown=False` iken `al_action` geçirilir.
+> 3. **Onaysız `enable_pyramiding=True` Engeli:** Çağıran doğrudan `enable_pyramiding=True` geçse dahi `_is_pyramiding_authorized()` ayrıca `cfg` içinde `PHASE_1_CORE_ONLY == false`, `ENABLE_PYRAMIDING == true` ve `governance.PYRAMIDING_PHASE_2_OWNER_APPROVED == true` + `phase2_owner_approved=True` (`ODR-05`) doğrulamazsa `PYRAMID_CANDIDATE` yolunu açmaz; `"HOLD"` + `"PYRAMIDING_DISABLED_PHASE_1"` (`"PYRAMIDING_UNAPPROVED_CONFIG_BLOCKED"`) döndürür.
+> 4. **Mevcut Çağıranların Uyumu:** `run_sat_step()` mevcut sözlük anahtarı `coordinated_action` (`coord.action` string'i) ile geriye dönük uyumludur (`EK-G.5` assertion'ları kırılmaz) ve buna ek olarak `coordinated_reason_code`, `coordinated_reason_codes` ve `coordinated_decision` alanlarını döner; `PortfolioCoordinator.resolve_action()`'ı doğrudan çağıran yeni/güncellenen tüm istemciler dönüş değerini `.action` ve `.reason_code` / `.reason_codes` üzerinden okumalı ve `has_open_position` bilgisini açıkça iletmelidir.
 
 ---
 
@@ -8597,12 +9390,16 @@ BASE_CFG = {
 }
 
 
+# SENTETİK TEST FİKSTÜRÜ (`EK-G.5` Birim Test Verisi — ÜRETİM KODU VARSAYILANI DEĞİLDİR):
+# Gerçek üretimde `EK-G.3`/`EK-G.4a` eksik veride `None`/fail-closed (`DATA_SANITY_GUARD_ACTIVATED`) üretir.
+# SENTETİK TEST FİKSTÜRÜ (`EK-G.5` Birim Test Verisi — ÜRETİM KODU VARSAYILANI DEĞİLDİR; gerçek üretimde `EK-G.3`/`EK-G.4a` eksik `quality_status` veya eksik `field_quality` durumunda fail-closed/`None` üretir):
 def _make_market_data(symbol="TEST", close=100.0, high=101.0, **kwargs):
     c = float(close) + float(kwargs.get("seed", 0)) * 0.01
-    return {
+    md = {
         "symbol": symbol,
         "regime": kwargs.get("regime", "RISK_ON"),
         "quality_status": kwargs.get("quality_status", "VALID"),
+        "macro_quality_status": kwargs.get("macro_quality_status", "VALID"),
         "close": c,
         "high": float(high),
         "highs": [float(high)] * 22,
@@ -8631,7 +9428,25 @@ def _make_market_data(symbol="TEST", close=100.0, high=101.0, **kwargs):
         "high_vol_ma_break": kwargs.get("high_vol_ma_break", False),
         "earnings_gap_pct": kwargs.get("earnings_gap_pct", 0.0),
         "z_price": kwargs.get("z_price", 0.0),
+        "ema20": kwargs.get("ema20", c * 0.99),
+        "sma50": kwargs.get("sma50", c * 0.98),
+        "sma200": kwargs.get("sma200", c * 0.95),
+        "low": kwargs.get("low", c - 1.0),
+        "r_15d": kwargs.get("r_15d", 0.05),
+        "quality_mult": kwargs.get("quality_mult", 1.0),
+        "sell_cost_pct": kwargs.get("sell_cost_pct", 0.001),
+        "adx14": kwargs.get("adx14", 25.0),
+        "vix": kwargs.get("vix", 18.0),
     }
+    if "field_quality" in kwargs:
+        md["field_quality"] = kwargs["field_quality"]
+    else:
+        md["field_quality"] = {
+            k: "VALID"
+            for k, v in md.items()
+            if v is not None and k not in {"symbol", "quality_status", "macro_quality_status", "data_mode"}
+        }
+    return md
 
 
 def _v621_reference_exit_risk(md, cfg):
@@ -8978,6 +9793,7 @@ def test_portfolio_coordinator_sat_priority_and_business_day_cooldown():
         al_action="BUY_CANDIDATE",
     )
     assert res["coordinated_action"] in {"TRIM_25", "TRIM_50", "TRIM_75", "EXIT"}
+    assert res["coordinated_decision"].action == res["coordinated_action"] and bool(res["coordinated_reason_code"])
     if pos.cooldown_until:
         assert pos.cooldown_until.weekday() < 5
 
@@ -8991,6 +9807,150 @@ def test_regression_v621_decision_id_stable():
         md = _make_market_data(seed=i)
         d = engine.evaluate(pos, md, "NORMAL", datetime(2026, 12, 2))
         assert d.decision_hash == _v621_reference_decision_hash(pos, md)
+
+
+# --- P0-05 KALİTE HİYERARŞİSİ (GLOBAL > MACRO > FIELD) PROTOTİP TESTLERİ (RUNTIME_UNVERIFIED) ---
+
+def test_quality_global_valid_and_field_valid_accepted():
+    from arfez.core.sell_engine import _verified_finite_float, _verified_bool_flag
+    md = {
+        "quality_status": "VALID",
+        "macro_quality_status": "VALID",
+        "close": 100.0,
+        "sp500_below_sma50": False,
+        "field_quality": {"close": "VALID", "sp500_below_sma50": "VALID"},
+    }
+    assert _verified_finite_float(md, "close") == (100.0, "VALID")
+    assert _verified_bool_flag(md, "sp500_below_sma50", is_macro=True) == (False, "VALID_FALSE")
+
+
+def test_quality_global_invalid_overrides_field_valid():
+    from arfez.core.sell_engine import _verified_finite_float, compute_regime_score
+    md = {
+        "quality_status": "INVALID",
+        "regime": "NEUTRAL",
+        "close": 100.0,
+        "vix": 18.0,
+        "field_quality": {"close": "VALID", "regime": "VALID", "vix": "VALID"},
+    }
+    assert _verified_finite_float(md, "close") == (None, "INVALID")
+    score, reasons, _ = compute_regime_score(md)
+    assert score is None and "REGIME_GLOBAL_DATA_INVALID_BLOCKED" in reasons
+
+
+def test_quality_global_stale_overrides_field_valid():
+    from arfez.core.sell_engine import _verified_finite_float, compute_regime_score
+    md = {
+        "quality_status": "STALE",
+        "regime": "NEUTRAL",
+        "close": 100.0,
+        "field_quality": {"close": "VALID", "regime": "VALID"},
+    }
+    assert _verified_finite_float(md, "close") == (None, "STALE")
+    score, reasons, _ = compute_regime_score(md)
+    assert score is None and "REGIME_GLOBAL_DATA_STALE_BLOCKED" in reasons
+
+
+def test_quality_global_missing_not_auto_valid():
+    from arfez.core.sell_engine import _verified_finite_float
+    md = {"close": 100.0, "field_quality": {"close": "VALID"}}
+    assert _verified_finite_float(md, "close") == (None, "MISSING")
+    md_unknown = {"quality_status": "UNKNOWN", "close": 100.0, "field_quality": {"close": "VALID"}}
+    assert _verified_finite_float(md_unknown, "close") == (None, "UNKNOWN")
+
+
+def test_quality_field_missing_not_auto_valid():
+    from arfez.core.sell_engine import _verified_finite_float
+    md_no_map = {"quality_status": "VALID", "close": 100.0}
+    assert _verified_finite_float(md_no_map, "close") == (None, "MISSING")
+    md_no_key = {"quality_status": "VALID", "close": 100.0, "field_quality": {"high": "VALID"}}
+    assert _verified_finite_float(md_no_key, "close") == (None, "MISSING")
+
+
+def test_quality_field_invalid_rejected():
+    from arfez.core.sell_engine import _verified_finite_float
+    md = {"quality_status": "VALID", "close": 100.0, "field_quality": {"close": "INVALID"}}
+    assert _verified_finite_float(md, "close") == (None, "INVALID")
+
+
+def test_quality_numeric_nan_rejected():
+    from arfez.core.sell_engine import _verified_finite_float
+    md = {"quality_status": "VALID", "close": float("nan"), "field_quality": {"close": "VALID"}}
+    assert _verified_finite_float(md, "close") == (None, "INVALID")
+
+
+def test_quality_numeric_infinity_rejected():
+    from arfez.core.sell_engine import _verified_finite_float
+    md_pos = {"quality_status": "VALID", "close": float("inf"), "field_quality": {"close": "VALID"}}
+    md_neg = {"quality_status": "VALID", "close": float("-inf"), "field_quality": {"close": "VALID"}}
+    assert _verified_finite_float(md_pos, "close") == (None, "INVALID")
+    assert _verified_finite_float(md_neg, "close") == (None, "INVALID")
+
+
+def test_quality_boolean_missing_not_assumed_false():
+    from arfez.core.sell_engine import _verified_bool_flag, compute_regime_score
+    md = {
+        "quality_status": "VALID",
+        "macro_quality_status": "VALID",
+        "regime": "NEUTRAL",
+        "vix": 18.0,
+        "nh_nl_negative": False,
+        "dxy_spike_2sigma": False,
+        "field_quality": {
+            "regime": "VALID",
+            "vix": "VALID",
+            "sp500_below_sma50": "VALID",
+            "nh_nl_negative": "VALID",
+            "dxy_spike_2sigma": "VALID",
+        },
+    }
+    assert _verified_bool_flag(md, "sp500_below_sma50", is_macro=True) == (None, "MISSING")
+    score, reasons, meta = compute_regime_score(md)
+    assert score == 30.0
+    assert meta["regime_coverage_ratio"] == 0.75
+    assert "sp500_below_sma50" in meta["missing_regime_factors"]
+    assert "SAT_DATA_WARNING" in reasons
+
+
+def test_quality_global_and_field_conflict_priority():
+    from arfez.core.sell_engine import _resolve_quality_status
+    md_global_wins = {
+        "quality_status": "CONFLICT",
+        "macro_quality_status": "VALID",
+        "field_quality": {"vix": "VALID"},
+    }
+    assert _resolve_quality_status(md_global_wins, "vix", is_macro=True) == (False, "CONFLICT")
+    md_macro_wins = {
+        "quality_status": "VALID",
+        "macro_quality_status": "STALE",
+        "field_quality": {"vix": "VALID"},
+    }
+    assert _resolve_quality_status(md_macro_wins, "vix", is_macro=True) == (False, "STALE")
+
+
+def test_quality_macro_quality_missing_rejected():
+    from arfez.core.sell_engine import _verified_finite_float, _verified_bool_flag, compute_regime_score
+    md = {
+        "quality_status": "VALID",
+        "regime": "NEUTRAL",
+        "vix": 18.0,
+        "sp500_below_sma50": False,
+        "nh_nl_negative": False,
+        "dxy_spike_2sigma": False,
+        "field_quality": {
+            "regime": "VALID",
+            "vix": "VALID",
+            "sp500_below_sma50": "VALID",
+            "nh_nl_negative": "VALID",
+            "dxy_spike_2sigma": "VALID",
+        },
+    }
+    assert _verified_finite_float(md, "vix", is_macro=True) == (None, "MISSING")
+    assert _verified_bool_flag(md, "sp500_below_sma50", is_macro=True) == (None, "MISSING")
+    score, reasons, meta = compute_regime_score(md)
+    assert score is None
+    assert "REGIME_MACRO_DATA_MISSING_BLOCKED" in reasons
+    assert meta["regime_factor_statuses"]["macro_quality_status"] == "MISSING"
 ```
 
 
@@ -9061,7 +10021,7 @@ Aşağıdaki kanonik tablo `ARFEZ_AI_REV-D_DEGISIKLIK_LISTESI.md` ve `ARFEZ_AI_R
 | **REV-D-14** | Z.AI `RC-16` + Google `AK-02` | `85.1`, `EK-G.4c` | **KISMEN KABUL (`OWNER_DECISION_REQUIRED` — `AK-02`)** — `1 - Exit_Risk_Score/200` ve `max_signals=100` risk uyarısı eklendi; Risk Komitesi kararı bekleniyor |
 | **REV-D-15** | Z.AI `RC-22` (`crowding_contribution_multiplier: 10.0`) | `78A.8`, `EK-F`, `EK-G.3` | **RED** *(Onaysız YAML sabitlemesi reddedildi → `OWNER_DECISION_REQUIRED / AK-03`)* — `V8-15` (`20.31 != 19.52`) açık işaretlendi |
 | **REV-D-16** | Z.AI `RC-23` + `REV-D-EX05` | `EK-F` `asymmetric_tpsl:`, `EK-G.3` | **KABUL** — `liquidity_confidence_eod_no_intraday: "UNKNOWN"` ve `"L2L3"` `EK-F`'e eklendi ve `EK-G.3`'e bağlandı |
-| **REV-D-17** | Z.AI `RC-25` | `77 Adım 13`, `EK-G.4c` | **KISMEN KABUL (`OWNER_DECISION_REQUIRED` — `AK-05`)** — `PYRAMID_CANDIDATE` Faz-2 erteleme ve `BUY_CANDIDATE` ele alma notu eklendi |
+| **REV-D-17** | Z.AI `RC-25` | `77 Adım 13`, `EK-G.4c` | **KISMEN KABUL (`OWNER_DECISION_REQUIRED` — `AK-05`)** — Eski `REV-D` `BUY_CANDIDATE` ele alma notu `v7.0`'da yürürlükten kaldırılarak `ENABLE_PYRAMIDING: false` → `HOLD` (`PYRAMIDING_DISABLED_PHASE_1`) ile hizalandı |
 | **REV-D-18** | `REV-D-EX02, EX03, EX04` | Kapak, `85.1`, `EK-E.1/2.5.3/3.1`, `KISIM VI` | **KABUL** — `ROTATION_CASH_DEFAULT → CASH_DEFAULT`, `EK-E.1` Markdown tablo, `E.2.5.3` sahte "TAMAMLANDI" düzeltmesi, 16 `text` artığı temizliği |
 | **REV-D-19** | `REV-D-EX06a` (`AK-01..AK-07`) | `76.7.1`, `76.11.0/4`, `77`, `77A`, `78A.8`, `80A.1/4`, `85.1`, `EK-F/G` | **KARAR GEREKLİ** — Spec içi kesinleştirilemeyen 7 konu `OWNER_DECISION_REQUIRED` olarak işaretlendi |
 | **REV-D-20** | `REV-D-EX06b` (`AK-08..AK-10`) | Uygulama fazı (depo dışı kapılar) | **KARAR GEREKLİ** — Gerçek Python deposu (`0 .py`), `v7` yamaları, CI `pytest`/PG/`81A` ablation, SEC/broker ve `A0–A7` senkronizasyonu |
@@ -9073,6 +10033,24 @@ Aşağıdaki kanonik tablo `ARFEZ_AI_REV-D_DEGISIKLIK_LISTESI.md` ve `ARFEZ_AI_R
 **Sonraki adım:** `ARFEZ_AI_REV-D_ACIK_KONULAR.md` (`AK-01`..`AK-10`) kararlarının proje sahibi ve Risk Komitesi tarafından sonuçlandırılması; ardından Bölüm 82 ve `ARFEZ_v8_0_DENETIM_ENVANTERI.md` §15 yol haritası uyarınca gerçek Python deposunun (`arfez/`, `tests/`, `config/thresholds.yaml`, `schemas/`) kurulması, v7 atomik altyapı yamalarının işlenmesi ve bağımsız CI `pytest` + PostgreSQL + 4'lü walk-forward ablation (`81A`) testlerinin koşulması gerekir.
 
 ---
+
+## EK-H.4 — `v7.0` Teknik Denetim Entegrasyonu (`P0-01..P0-10` & `40` Senaryoluk Sınav — `2026-12-11`)
+
+| Kapsam / Madde | Güncellenen / Eklenen Bölümler | Özet Teknik İşlem |
+|---|---|---|
+| `P0-01` (`%43` Faktörler) | `78.1`, `78.6`, `78.7`, `78.8` | `Makro (0.13)`, `Cross-Asset (0.08)`, `Sektör (0.09)`, `Haber (0.08)`, `Analist (0.03)`, `Options (0.02)` deterministik formül/rubrikleri, PIT kaynakları, eksik veri kuralları ve `74.11` sayısal örneği eklendi (`W-2026-11-B` korunarak). |
+| `P0-02` (`Slippage 0.0005`) | `79.2`, `EK-O.2 #32`, `EK-L VER-09` | `79.2` "USD/pay" birim hatası ile `$0.1300/163` eski maliyet örneği düzeltilerek kanonik `$0.150` (`Q_planned=162`) ve `SLIPPAGE_BP = 0.0005` (`$10/$100/$200`) tüm şartnamede tekleştirildi. |
+| `P0-03` (`BULLISH` Kapısı) | `76.3`, `77 Adım 8 & 13`, `78.5` | `argmax(class_probability) == "BULLISH" AND P_BULLISH >= 65` kapısı, `Sıra 1/2/3` (`LOW_CONFIDENCE` vs `CLASS_DIRECTION_NOT_BULLISH` vs `ARFEZ_Score > 55`) ve `BEARISH`/`NEUTRAL` ret doğruluk tablosu netleştirildi. |
+| `P0-04` (`SSOT Ayrımı`) | `76.0`, `EK-F`, `EK-M` | 8 durumlu Kural Yaşam Döngüsü ve parametre çapraz referans tablosu eklendi; `null == LOCKED` korundu. |
+| `P0-05` (`Prototip & Öncelik`) | `77A Adım 9`, `79A.4`, `EK-F`, `EK-G.3/4a/4c/5` | `EK-G.3` / `EK-G.4a` / `EK-G.4c` sessiz varsayılanları (`0.0`, `30.0`, `1.0`, `0.001`, `20.0`, `1.15`, `0.015`, `50M`, `0.999`, `100-0.5*ERS`) fail-closed (`None`/red) yapıldı, sentetik `_make_market_data` fikstürü üretim kodundan ayrıldı, `EXIT`/`TRIM_75` öncelik ve `79A.4` `ceil` çelişkisi düzeltildi. |
+| `P0-06` (`Sektör & EV→Equity`) | `78.3`, `78.4` | Banka/Sigorta/GYO/Emtia-Altyapı adaptörleri, tam `EV→Equity` köprüsü, `g < WACC`, Bear/Base/Bull duyarlılık, negatif EPS dayanıklılık kontrolleri ve `4` sektör sayısal örneği eklendi. |
+| `P0-07` (`Ajan Yönetişimi`) | `76.6`, `76.12`, `87.2`, `EK-M ODR-12` | `Üretici → Kör Doğrulayıcı → Hakem` rol ayrımının tek sağlayıcıda çoklu-model bağımsızlığı sayılmadığı netleştirildi; çoklu sağlayıcı gereksinimi & bütçe kesim sırası `ODR-12` olarak işaretlendi. |
+| `P0-08` (`Stop & Gap-Through`) | `79.1`, `79.2`, `EK-L VER-11` | `Faz A/B/C` stop yaşam döngüsü ayrımı, `Gap_99` (`Close_{t-1}` bazı) ve `min(Open, Stop_active) - slippage_sell` gap-through modeli + 3 örnek eklendi. |
+| `P0-09` (`Kanonik Şema`) | `77A`, `EK-O.1.4`, `EK-L VER-05` | `PositionState (36) / SatDecision (31 veya 33 — ODR-06) / SatAuditEvent (34 payload + 2 hash = 36)` sözleşmesi `EK-G` ile karşılaştırıldı, `IMPLEMENTATION_UNVERIFIED` / `PROTOTYPE_INCOMPLETE_NON_PASS` kilidi konuldu, `77A` JSON `-5.89` düzeltildi. |
+| `P0-10` (`OOS & Formül Temizliği`) | `76.3`, `78.4`, `79.2`, `81.5.1`, `EK-M ODR-11`, `EK-L VER-12` | `12m OOS` vs `t > 2.0` / `CI > 0.5` türetimi, `N_eff`/HAC, `ODR-11` eklendi ve tüm dosyadaki ASCII kontrol karakteri/LaTeX kaçış bozulmaları (`\argmax`, `\approx`, `\frac`, `\beta`, `\rho`, `\text`) temizlendi. |
+| `P1 & 40 Senaryo Sınavı` | `76.9`, `76.10A`, `78.1`, `EK-O.2` | Kaynak mutabakatı, kurumsal aksiyon listesi, öz-yeterli rejim sözleşmesi, boşluksuz skor bantları ve `40/40` `RUNTIME_UNVERIFIED` sınavı (`#1–#40`) işlendi. |
+
+## EK-H Sonu
 
 **ARFEZ AI v6.2.1-REV-D — Bu doküman yatırım tavsiyesi içermez. Deneysel araştırma sistemidir.**
 
@@ -9105,9 +10083,9 @@ Bu ek, `ARFEZ AI v6.2.1-REV-D` konsolidasyonunda işlenen **20 tekilleştirilmi�
 | **REV-D-14** | Z.AI `RC-16` + Google `AK-02` | `85.1`, `EK-G.4c` | `PARTIALLY_APPROVED` (`OWNER_DECISION_REQUIRED` — `AK-02`) | `1 - Exit_Risk_Score/200` ve `max_signals=100` risk uyarısı eklendi; kalıcı çift-kapılı `SIGNAL_QUALITY_GATE + EXECUTION_FIDELITY_GATE` çözümü `EK-J.2`'de tanımlandı. |
 | **REV-D-15** | Z.AI `RC-22` (`crowding×10.0`) | `78A.8`, `EK-F`, `EK-G.3` | `REJECTED` *(Onaysız YAML sabitlemesi reddedildi → `AK-03`)* | `V8-15` (`20.31 != 19.52`) sapmasının kökü olan `crowding_score * 10.0` katsayısının onaysız `EK-F` sabitlemesi reddedildi; asimetrik mod kapalıyken `crowding_score=None` güvenli varsayılanı ve 3'lü kapı önerisi `EK-J.3`'te belgelendi. |
 | **REV-D-16** | Z.AI `RC-23` + `REV-D-EX05` | `EK-F` `asymmetric_tpsl:`, `EK-G.3` | `APPROVED` | `liquidity_confidence_eod_no_intraday: "UNKNOWN"` ve `liquidity_confidence_with_l2l3: "L2L3"` `EK-F`'e eklendi ve `EK-G.3` doğrudan YAML'a bağlandı. |
-| **REV-D-17** | Z.AI `RC-25` | `77 Adım 13`, `EK-G.4c` | `PARTIALLY_APPROVED` (`OWNER_DECISION_REQUIRED` — `AK-05`) | `PYRAMID_CANDIDATE` Faz-2 erteleme notu eklendi. 7-Ajan ortak kapanışında `77 Adım 13` önkoşul çelişkisi nedeniyle `HOLD` + `ENABLE_PYRAMIDING: false` teknik önerisi geliştirildi (`EK-J.5`). |
+| **REV-D-17** | Z.AI `RC-25` | `77 Adım 13`, `EK-G.4c` | `PARTIALLY_APPROVED` (`OWNER_DECISION_REQUIRED` — `AK-05`) | `PYRAMID_CANDIDATE` Faz-2 erteleme notu eklendi (`REV-D` dönemi geçici `BUY_CANDIDATE` yönlendirmesi `v7.0`'da yürürlükten kaldırıldı). Konsolide `AK-05` kapanışında `77 Adım 13` önkoşul çelişkisi nedeniyle `HOLD` + `PYRAMIDING_DISABLED_PHASE_1` + `ENABLE_PYRAMIDING: false` ile hizalandı (`EK-J.5`, `EK-G.4c`). |
 | **REV-D-18** | `REV-D-EX02, EX03, EX04` | Kapak, `85.1`, `EK-E.1/2.5.3/3.1`, `KISIM VI` | `APPROVED` | `ROTATION_CASH_DEFAULT → CASH_DEFAULT`, `EK-E.1` tablo onarımı, `E.2.5.3` sahte "TAMAMLANDI" temizliği ve 16 adet `text` kopyala-yapıştır artığı temizliği tamamlandı. |
-| **REV-D-19** | `REV-D-EX06a` (`AK-01..AK-07`) | `76.7.1`, `76.11.0/4`, `77`, `77A`, `78A.8`, `80A.1/4`, `85.1`, `EK-F/G` | `OWNER_DECISION_REQUIRED` | Saf dokümantasyon kapsamı içinde tek başına kararlaştırılamayan 7 teknik konu (`AK-01..AK-07`) işaretlendi; 7-Ajan & `REV-E` çözümleri `EK-J`'de tam detaylandırıldı. |
+| **REV-D-19** | `REV-D-EX06a` (`AK-01..AK-07`) | `76.7.1`, `76.11.0/4`, `77`, `77A`, `78A.8`, `80A.1/4`, `85.1`, `EK-F/G` | `OWNER_DECISION_REQUIRED` | Saf dokümantasyon kapsamı içinde tek başına kararlaştırılamayan 7 teknik konu (`AK-01..AK-07`) işaretlendi; konsolide `AK` ve `REV-E` çözümleri `EK-J`'de tam detaylandırıldı. |
 | **REV-D-20** | `REV-D-EX06b` (`AK-08..AK-10`) | Uygulama fazı | `DEFERRED` / `OWNER_DECISION_REQUIRED` | Gerçek Python deposu (`0 .py`), `v7` atomik güvenlik yamaları (`AK-08`), CI `pytest`/PG/`81A` ablation (`AK-09`) ve `A0–A7` / `*_PROMPT.md` senkronizasyonu (`AK-10`) `EK-J.8–10` & `EK-M`'e taşındı. |
 
 ---
@@ -9206,7 +10184,7 @@ Bu ek, `ARFEZ AI v6.2.1-REV-D` konsolidasyonunda işlenen **20 tekilleştirilmi�
 | `V8-20` | `±3` histerezis bandının `EK-G.3`'te uygulanmaması | `77A Adım 9`, `AK-05`, `EK-J.5` | `TECHNICAL_PROPOSAL` (`OWNER_DECISION_REQUIRED`) |
 | `V8-21` | `EOD` modunda `liquidity_confidence_level = "INFERRED"` hatası | `REV-D-16`, `EK-F`, `EK-G.3` | `APPROVED` (`"UNKNOWN"`) |
 | `V8-22` | `BASE_CFG` yalnızca 2 rejim tanımlaması (`KeyError` riski) | `REV-D-13`, `EK-G.5` | `APPROVED` (6 rejim tam) |
-| `V8-23` | `PositionState` / `SatDecision` / `SatAuditEvent` şema uyumsuzluğu | `80A.1`, `AK-05`, `EK-J.5` | `TECHNICAL_PROPOSAL` (`36 / 31 / 34` kanonik) |
+| `V8-23` | `PositionState` / `SatDecision` / `SatAuditEvent` şema uyumsuzluğu | `80A.1`, `AK-05`, `EK-J.5` | `TECHNICAL_PROPOSAL` (`36 / 31 veya 33 [ODR-06] / 34+2=36` kanonik) |
 | `V8-24` | Eksik teslimatlar (`A1 JSON`, `A4` ham script, `A3` ana rapor, `A2` makro) | `AK-06`, `AK-10`, `EK-M` | `EXTERNAL_DATA_REQUIRED` / `DEFERRED` |
 | `V8-25` | Watchlist sayım (`41/42/45/46`), `$5` altı (`ACHR`/`TE`) ve NWR ayrımı | `76.7.1`, `AK-06`, `EK-J.6` | `PARTIALLY_APPROVED` (`OWNER_DECISION_REQUIRED`) |
 | `V8-26` | `GOOGL`/`SKHY`/`TE`/`NATL`/`DDOG` birincil SEC EDGAR doğrulaması | `76.7.1`, `AK-06`, `EK-J.6` | `EXTERNAL_DATA_REQUIRED` |
@@ -9260,7 +10238,7 @@ Bu ek, `GOOGLEAI_ARFEZ_AI_REV-D_ACIK_KONULAR.md` içinde tanımlanan **10 açık
 
 ## `AK-02` — `PaperTradingGate` Kalite Metriği, Kalıcı Depo ve `max_signals=100` Sınırı (`V8-18`)
 
-- **Mevcut Sorun (`REV-D`):** `EK-G.4c` L8334 `quality = 1 - Exit_Risk_Score / 200.0` formülü ters orantılıdır (`ERS >= 65 => quality <= 0.675 < 0.70`), geçerli `TRIM/EXIT` sinyallerinin **tamamını** başarısız kılar. Ayrıca `EK-G.4b` bellek-içi `set` kullanmakta (`restart` ile veri kaybı) ve `max_signals=100` aşıldığında (`n > 100`) kapı kalıcı olarak kilitlenmektedir (`101.` sinyalde `PAPER_SIGNAL_COUNT_INSUFFICIENT`).
+- **Mevcut Sorun (`REV-D`):** `EK-G.4c` (`REV-D L8334`, bu belgede `L8688`) `quality = 1 - Exit_Risk_Score / 200.0` formülü ters orantılıdır (`ERS >= 65 => quality <= 0.675 < 0.70`), geçerli `TRIM/EXIT` sinyallerinin **tamamını** başarısız kılar. Ayrıca `EK-G.4b` bellek-içi `set` kullanmakta (`restart` ile veri kaybı) ve `max_signals=100` aşıldığında (`n > 100`) kapı kalıcı olarak kilitlenmektedir (`101.` sinyalde `PAPER_SIGNAL_COUNT_INSUFFICIENT`).
 - **Etkilenen Bölümler/Ekler:** `85.1`, `EK-E.2.5.3`, `EK-F` (`rollout_gates:`), `EK-G.4b`, `EK-G.4c`, `EK-G.5`, `AK-09`.
 - **Tarihsel Kaynak Görüşleri & Konsolide AK Özeti (Köken Bilgi):** Konsolide AK raporu ve tarihsel köken kaynaklarının tamamı `1 - ERS/200` formülünü ve in-memory `set` yapısını **REDDETMİŞTİR**. Tarihsel ağırlık/ufuk öneri dağılımları:
   - `GOOGLE`: `0.40*Q_outcome + 0.30*Q_whipsaw + 0.20*Q_pit + 0.10*Q_rule`, ufuk `H=10`.
@@ -9304,7 +10282,7 @@ Bu ek, `GOOGLEAI_ARFEZ_AI_REV-D_ACIK_KONULAR.md` içinde tanımlanan **10 açık
 
 ## `AK-03` — `crowding_score * 10.0` Katsayısı ve `V8-15` Test Sapması (`20.31 != 19.52`)
 
-- **Mevcut Sorun (`REV-D` / `V8-15`):** `EK-G.3` L7639'daki `score = min(100.0, score + clip(crowding_score, 0, 1) * 10.0)` satırı, `ENABLE_ASYMMETRIC_TPSL = false` iken `test_asymmetric_tpsl_disabled_preserves_v621_outputs` testinde `20.31 != 19.52` sapması üretmektedir. `Z.AI` `RC-22` önerisiyle bu katsayının onaysız YAML'a yazılması `REV-D-15` ile reddedilmiştir.
+- **Mevcut Sorun (`REV-D` / `V8-15`):** `EK-G.3` (`REV-D L7639`, bu belgede `L7798`)'deki `score = min(100.0, score + clip(crowding_score, 0, 1) * 10.0)` satırı, `ENABLE_ASYMMETRIC_TPSL = false` iken `test_asymmetric_tpsl_disabled_preserves_v621_outputs` testinde `20.31 != 19.52` sapması üretmektedir. `Z.AI` `RC-22` önerisiyle bu katsayının onaysız YAML'a yazılması `REV-D-15` ile reddedilmiştir.
 - **Kesin Matematiksel Kök Neden Kanıtı (`BAĞIMSIZ MATEMATİKSEL DOĞRULAMA: PASS`):**
   - `BASE_CFG` / Faz-2 senaryosunda `ENABLE_S_VOLUME_INST=true`, `ENABLE_S_VALUATION=false` iken aktif alt motor ağırlık toplamı:
     $$W_{\text{active}} = 0.28\,(S_{\text{trend}}) + 0.24\,(S_{\text{momentum}}) + 0.22\,(S_{\text{volume\_inst}}) + 0.10\,(S_{\text{regime}}) = \mathbf{0.84}$$
@@ -9326,7 +10304,7 @@ Bu ek, `GOOGLEAI_ARFEZ_AI_REV-D_ACIK_KONULAR.md` içinde tanımlanan **10 açık
 
 ## `AK-04` — `TRIM_25` Cooldown (`1 vs 5` İş Günü), Repeat-TRIM Koruması ve `fill_ledger` (`V8-28`)
 
-- **Mevcut Sorun (`REV-D`):** `REV-D-07` şartname içinde `TRIM_25` cooldown süresini `1` NYSE iş günü olarak eşitledi. Ancak `EK-G.3` (`sell_engine.py`) L8041 yalnız `trim_level == 0` için `R_gain` kontrolü yaparken, skor/parabolik `TRIM_25` dalı tekrar tekrar `TRIM_25` üretebilmekte (`L8017` vs `L8021-8034` öncelik tersliği) ve kısa sürede sessiz tam likidasyona (whipsaw) yol açabilmektedir.
+- **Mevcut Sorun (`REV-D`):** `REV-D-07` şartname içinde `TRIM_25` cooldown süresini `1` NYSE iş günü olarak eşitledi. Ancak `EK-G.3` (`sell_engine.py`, `REV-D L8041` / bu belgede `L8200`) yalnız `trim_level == 0` için `R_gain` kontrolü yaparken, skor/parabolik `TRIM_25` dalı tekrar tekrar `TRIM_25` üretebilmekte (`REV-D L8017` [`L8176`] vs `REV-D L8021–8034` [`L8185–8190`] öncelik tersliği) ve kısa sürede sessiz tam likidasyona (whipsaw) yol açabilmektedir.
 - **Tarihsel Kaynak Görüşleri & Konsolide AK Özeti (Köken Bilgi):** Konsolide AK raporu ve tarihsel kaynaklar `EK-F`'teki **`1` NYSE iş günü** süresini koruyarak **kümülatif 5 günlük tavan + monoton `trim_level` + gerçekleşme bazlı (`fill_ledger`) sayım** eklenmesinde birleşmiştir (çeşitli 5g tavan önerileri `Ortak REV-E` muhasebe sözleşmesinde tekilleştirilmiştir).
 - **Ortak Karar & `REV-E` Kapatma Taslağı:**
   - **`[REV-D KANONİK GÜVENLİ VARSAYILAN]`:** `TRIM_25: 1` NYSE iş günü, `TRIM_50: 5`, `TRIM_75: 5`, `EXIT: 10` NYSE iş günü; `Score >= 92`, Hard Stop, Temel Tez Çöküşü, Earnings Gap ve `intraday_breach_count >= 2` cooldown'a takılmaz (`80A.3`).
@@ -9351,27 +10329,27 @@ Bu ek, `GOOGLEAI_ARFEZ_AI_REV-D_ACIK_KONULAR.md` içinde tanımlanan **10 açık
 
 ---
 
-## `AK-05` — Kanonik Şemalar (`PositionState 36 / SatDecision 31 / SatAuditEvent 34`), `±3` Histerezis, `PYRAMID_CANDIDATE`, Magic Number'lar ve `Effective_RR_Net` (`V8-10`, `V8-20`, `V8-23`, `V8-29`)
+## `AK-05` — Kanonik Şemalar (`PositionState 36 / SatDecision 31 (veya 33) / SatAuditEvent 34+2=36`), `±3` Histerezis, `PYRAMID_CANDIDATE`, Magic Number'lar ve `Effective_RR_Net` (`V8-10`, `V8-20`, `V8-23`, `V8-29`)
 
-- **Mevcut Sorun (`REV-D`):** (1) `80A.1` (33 alan), `EK-G.2` (24 kolon), `77A` JSON (29 alan), `EK-G.3` (`23`), `EK-F` (`34`) ve `EK-G.4c` (`5` alan) arasında şema uyuşmazlığı var. (2) `77A Adım 9` `±3` histerezisi `EK-G.3`'te uygulanmıyor ve yönü/EOD teyidi net değil. (3) `PYRAMID_CANDIDATE` `77 Adım 13`'te tanımsız (`EK-G.4c` geçici `BUY_CANDIDATE` erteleme notu taşıyor). (4) `EK-G.3`/`G.4c`'de `1.15`, `0.015`, `50_000_000`, `0.999`, `100 - exit_risk * 0.5` magic number'ları gömülü. (5) `Effective_RR_Net` hem giriş kapısı hem açık pozisyon telemetrisinde aynı kavramla geçiyor.
+- **Mevcut Sorun (`REV-D`):** (1) `80A.1` (33 alan), `EK-G.2` (24 kolon), `77A` JSON (30 kök alan), `EK-G.3` (`23`), `EK-F` (`34` payload alanı + `2` hash alanı) ve `EK-G.4c` (`5` alan) arasında şema uyuşmazlığı var. (2) `77A Adım 9` `±3` histerezisi `EK-G.3`'te uygulanmıyor ve yönü/EOD teyidi net değil. (3) Önceki `REV-D` metninde `PYRAMID_CANDIDATE` için `77 Adım 13`'te çelişkili `BUY_CANDIDATE` erteleme notu ve `EK-G.4c`'de `"PYRAMID_CANDIDATE"` dönüşü kalmıştı (`v7.0` `2026-12-11` revizyonunda `ENABLE_PYRAMIDING: false → HOLD / PYRAMIDING_DISABLED_PHASE_1` ile giderildi). (4) `EK-G.3`/`G.4c`'de `1.15`, `0.015`, `50_000_000`, `0.999`, `100 - exit_risk * 0.5` magic number'ları gömülü. (5) `Effective_RR_Net` hem giriş kapısı hem açık pozisyon telemetrisinde aynı kavramla geçiyor.
 - **Tarihsel Kaynak Görüşleri & Konsolide AK Özeti (Köken Bilgi):**
-  - `PYRAMID_CANDIDATE`: `QWEN`, `GHADGPT`, `CLOUDE`, `Ortak REV-E` açık pozisyonda **`HOLD` + `ENABLE_PYRAMIDING: false`** önerdi (`77 Adım 13` "açık pozisyon yoksa" önkoşuluyla uyumlu); önceki `REV-D-17` geçici notu `BUY_CANDIDATE` diyordu (**giderildi**).
+  - `PYRAMID_CANDIDATE`: `QWEN`, `GHADGPT`, `CLOUDE`, `Ortak REV-E` açık pozisyonda **`HOLD` + `ENABLE_PYRAMIDING: false`** önerdi (`77 Adım 13` "açık pozisyon yoksa" önkoşuluyla uyumlu); önceki `REV-D-17` geçici notu `BUY_CANDIDATE` diyordu (**`v7.0`'da yürürlükten kaldırılıp `HOLD / PYRAMIDING_DISABLED_PHASE_1` ile giderildi**).
   - Histerezis: `GOOGLE`, `QWEN`, `CLOUDE`, `GHADGPT`, `GROK`, `GEMINI` & `Ortak REV-E` yalnızca **aşağı yönlü bant geçişinde** (`Score < T_low(B_prev) - 3.0`) uygulanmasında birleşti (`1` EOD vs `2` ardışık EOD kararı `OWNER_APPROVAL_REQUIRED`). *Not: `ZAI` §6.5 pseudocode'unda yanlışlıkla `band_upper_bound + HYSTERESIS_BAND` yazılmıştır — reddedildi (`EK-K`).*
-  - Şema alan sayısı: `GOOGLE` & `Ortak REV-E` `PositionState` **36 alan**, `SatDecision` **31 alan**, `SatAuditEvent` **34 alan** olarak kapattı (`GEMINI`/`ZAI` 35 alan önermişti; `avg_entry_cost` + `last_exit_risk_score` + `active_score_band` + `last_trim_trigger_score` ayrımıyla 36 kesinleştirildi).
+  - Şema alan sayısı (`SPECIFIED / OWNER_DECISION_REQUIRED`): `GOOGLE` & `Ortak REV-E` taslağında `PositionState` **36 alan** (`GEMINI`/`ZAI` 35 alan önermişti; `avg_entry_cost` + `last_exit_risk_score` + `active_score_band` + `last_trim_trigger_score` ayrımıyla 36 olarak tanımlandı — henüz sahip onaylı değil), `SatDecision` **23 çekirdek + 8 ek = 31 alan** (`active_score_band` & `last_exit_risk_score` konumuna göre `31` veya `33` kök alan — `ODR-06`), `SatAuditEvent` ise **34 payload alanı (`EK-F`) + 2 hash-zinciri alanı (`prev_hash`, `record_hash`) = toplam 36 alan** olarak tanımlanmıştır.
   - Magic Number'lar: `ZAI` §6.7 `1.15`, `50M`, `0.015` sabitlerini `EK-F`'e yazmak istedi; `QWEN`, `CLOUDE`, `GOOGLE`, `Ortak REV-E` bu uydurma sabitleri **tamamen kaldırdı**.
-- **Ortak Karar & `REV-E` Kapatma Taslağı:**
-  - **`[REV-D KANONİK GÜVENLİ VARSAYILAN]`:** `ENABLE_PYRAMIDING: false`; `EK-G` magic number'ları `OWNER_DECISION_REQUIRED` etiketli geçici prototip artıklarıdır ve üretimde `EK-F` dışından sabit okunması yasaktır.
-  - **`[ORTAK TEKNİK ÖNERİ / REV-E TASLAK — OWNER_DECISION_REQUIRED]`:**
-    1. **3 Katmanlı Kanonik Şema Sözleşmesi (`schemas/`):**
-       - **`PositionState` (36 Kanonik Alan):** `80A.1` tablosunun 33 alanı (`realized_pnl_usd` dahil, `avg_entry_price` [brüt] ve `avg_entry_cost` [komisyon/maliyet bazlı] açık ayrık) + `last_exit_risk_score: Optional[float]` + `active_score_band: BandEnum` + `last_trim_trigger_score: Optional[float]`. Ayrıca `trim_level ∈ {0..3}` ve `last_collar_breach_nyse_date` ilişkisel `position_state_v7` sütunları olarak izlenir.
-       - **`SatDecision` (31 Kanonik Alan):** `EK-G.3` 23 alan + `decision_id`, `timestamp_utc`, `market_regime`, `r_gain`, `invalidation_conditions`, `next_evaluation_trigger`, `cooldown_state`, `capital_rotation_candidate` + `last_exit_risk_score`, `active_score_band` (`sell_percentage` ve `confidence_score` tek isimle birleştirilmiş).
-       - **`SatAuditEvent` (34 Zorunlu Alan — `EK-F` `audit_trail_sat.REQUIRED_FIELDS`):** Append-only SHA-256 hash-zincirli kayıt (`prev_hash` + `record_hash`), her SAT döngüsünde (`HOLD` dahil) `5` yerine **34/34** alanla yazılır (`V8-10`).
+- **Ortak Karar & `REV-E` Kapatma Taslağı (`OWNER_DECISION_REQUIRED — ODR-06`):**
+  - **`[AKTİF GÜVENLİ VARSAYILAN / KİLİT AÇIKLAMASI — REV-D + v7.0]`:** `ENABLE_PYRAMIDING: false` korunur; açık pozisyon varken (`sat_decision=None` veya `sat_decision.action == "HOLD"`) ya da pozisyon durumu belirsizken (`has_open_position=None`, `sat_decision=None`) `al_action ∈ {"BUY_CANDIDATE", "BUY_CANDIDATE (PULLBACK)", "PYRAMID_CANDIDATE"}` gelse dahi yeni `BUY` emri üretilmez; `PortfolioCoordinator.resolve_action()` (`EK-G.4c`) gerçek çıktısı olarak `CoordinatedDecision(action="HOLD", reason_code="PYRAMIDING_DISABLED_PHASE_1", ...)` döndürür ve çağıran `enable_pyramiding=True` geçse bile onaylı Faz-2 yapılandırması (`PHASE_1_CORE_ONLY=false` + `ENABLE_PYRAMIDING=true` + `PYRAMIDING_PHASE_2_OWNER_APPROVED=true`) yoksa piramitleme yolunu açmaz (`Bölüm 77 Adım 13` ile senkron). `EK-G` magic number'ları `OWNER_DECISION_REQUIRED` etiketli geçici prototip artıklarıdır ve üretimde `EK-F` dışından sabit okunması yasaktır.
+  - **`[ORTAK TEKNİK ÖNERİ / REV-E TASLAK — OWNER_DECISION_REQUIRED; STATÜ: SPECIFIED (TASARIM TANIMI) / IMPLEMENTATION_UNVERIFIED]`:**
+    1. **3 Katmanlı Kanonik Şema Sözleşmesi (`schemas/` — Bkz. `EK-O.1.4`):**
+       - **`PositionState` (`36` Taslak Alan):** `80A.1` tablosunun 33 alanı (`realized_pnl_usd` dahil, `avg_entry_price` [brüt] ve `avg_entry_cost` [komisyon/maliyet bazlı] açık ayrık) + `last_exit_risk_score: Optional[float]` + `active_score_band: BandEnum` + `last_trim_trigger_score: Optional[float]`. Ayrıca `trim_level ∈ {0..3}` ve `last_collar_breach_nyse_date` ilişkisel `position_state_v7` sütunları olarak izlenir.
+       - **`SatDecision` (`31` Kök Alan [Seçenek A: nested] VEYA `33` Kök Alan [Seçenek B: root] — `OWNER_DECISION_REQUIRED`):** `EK-G.3` **23** çekirdek alan + **8** ek alan (`decision_id`, `timestamp_utc`, `market_regime`, `r_gain`, `invalidation_conditions`, `next_evaluation_trigger`, `cooldown_state`, `capital_rotation_candidate`) = **31 alan** (`sell_percentage` ile `sell_fraction`, `confidence_level` ile `confidence_score` tek isimle birleştirilmiş). `active_score_band` ve `last_exit_risk_score` alanlarının `cooldown_state` altında (`31` kök alan) mı yoksa kök seviyede (`33` kök alan) mi tutulacağı `ODR-06` sahip kararına tabidir; aynı alanın iki konumda tanımlanması yasaktır.
+       - **`SatAuditEvent` (`34` Zorunlu Payload Alanı + `2` Hash-Zinciri Alanı = Toplam `36` Alan):** `EK-F` `audit_trail_sat.REQUIRED_FIELDS` içindeki **34** payload alanı + dış zarf **2** append-only SHA-256 hash-zinciri alanı (`prev_hash`, `record_hash`) = **36 toplam alan**; her SAT döngüsünde (`HOLD` dahil) `5` yerine **34/34 payload + 2 hash (36/36)** alanla yazılır (`V8-10`).
     2. **Aşağı-Yönlü `±3` Histerezis Kuralı:**
        - `T_low(WATCH)=50`, `T_low(TRIM_25)=regime.trim_score`, `T_low(TRIM_50)=75`, `T_low(TRIM_75)=85`, `T_low(EXIT)=92`.
        - Yukarı yönlü risk artışında ve tüm sert kesicilerde (Hard Stop, Fundamental Collapse, Collar, Earnings Gap, Parabolic `Z_price`) histerezis **ASLA uygulanmaz**.
        - Yalnız düşüşte: `Score < T_low(B_prev) - 3.0` koşulu aranır (`T_low - 3 <= Score < T_low` aralığında `active_score_band = B_prev` korunur; aksiyon ise `AK-04` monotonluk/cooldown kapısına tabidir).
        - Kapanış teyit sayısı (`HYSTERESIS_CONFIRM_EOD_BARS`): `REV_D_LEGACY` genlik-bazlı `1` EOD vs `2` ardışık resmi `nyse_calendar.is_official_close` kapanışı **`OWNER_APPROVAL_REQUIRED`** (`EK-M`).
-    3. **`PYRAMID_CANDIDATE` → `HOLD` + `ENABLE_PYRAMIDING: false`:** Açık pozisyon varken `al_action == "BUY_CANDIDATE"` gelse dahi `PortfolioCoordinator.resolve_action()` **`HOLD`** (`reason = "PYRAMIDING_DISABLED_PHASE_1"`) döndürür; `BUY_CANDIDATE` yalnızca açık pozisyon yokken üretilir.
+    3. **`PYRAMID_CANDIDATE` → `HOLD` + `ENABLE_PYRAMIDING: false` (`Bölüm 77 Adım 13` & `EK-G.4c` Senkron):** Açık pozisyon varken (`sat_decision=None` dâhil) veya pozisyon belirsizken `al_action ∈ {"BUY_CANDIDATE", "BUY_CANDIDATE (PULLBACK)", "PYRAMID_CANDIDATE"}` gelse dahi `PortfolioCoordinator.resolve_action()` **`CoordinatedDecision(action="HOLD", reason_code="PYRAMIDING_DISABLED_PHASE_1", ...)`** döndürür; `BUY_CANDIDATE` yalnızca `has_open_position=False` ve `sat_decision=None` iken üretilir (Faz-2 kalıcı politika/istisna kararı `ODR-05` `OWNER_DECISION_REQUIRED` + `PHASE_1_CORE_ONLY=false` + `PYRAMIDING_PHASE_2_OWNER_APPROVED=true` imzasına tabidir).
     4. **Sahte Sabitlerin Kaldırılması:** `target_price` eksikse `close * 1.15` uydurulmaz → `TARGET_PRICE_MISSING → WAIT("DATA_MISSING")`; `atr14` eksikse `0.015 * close` uydurulmaz → `WAIT("DATA_MISSING")`; `adv_20` eksikse `50_000_000` uydurulmaz → `LOW` / muhafazakar likidite fallback; `0.999` yerine `EXACT_EPS_PRICE_TIE` veya `1e-9`; `100 - exit_risk * 0.5` yerine `EK-G.4a` gerçek `expected_return_risk_ratio` kullanılır (`EK-F` `rotation:` altına taşınır).
     5. **`Effective_RR_Net` İki Ayrı Kavrama Bölünmesi:**
        - `Entry_RR_Net` (`79.2`): Yeni alım öncesi giriş kapısı (`< 1.5 → WAIT("EFFECTIVE_RR_INSUFFICIENT")`).
@@ -9462,7 +10440,7 @@ Bu ek, `GOOGLEAI_ARFEZ_AI_REV-D_ACIK_KONULAR.md` içinde tanımlanan **10 açık
 ## `AK-10` — `A0–A7` Görev Belgeleri ve 8 Ajan Promptunun (`*_PROMPT.md`) v7.0 ile Senkronizasyonu (`V8-30`, `V8-31`)
 
 - **Mevcut Durum (`DEFERRED`):** Depodaki 8 prompt dosyası (`CLOUDE_PROMPT.md` 154 satır, `ChatGPT_PROMPT.md` 164 satır, `DEEPSEEK_PROMPT.md` 165 satır, `GEMINI_PROMPT.md` 673 satır, `GROK_PROMPT.md` 139 satır, `KIMI_PROMPT.md` 162 satır, `QWEN_PROMPT.md` 152 satır, `ZAI_PROMPT.md` 181 satır) hâlâ **`ARFEZ AI v6.2.1`** başlıkları ve eski rol/statü varsayımları (`CLOUDE` `A4` vs `A7` Red Team belirsizliği, "ajan vs modül" terminolojisi, sahte `IMPLEMENTED` ifadeleri — `V8-30`, `V8-31`) taşımaktadır.
-- **Kanonik Karar:** Görev sınırı gereği bu belgede `*_PROMPT.md` dosyaları değiştirilmemiştir. `ARFEZ_AI_v7.0.md` onaylandıktan hemen sonraki görevde `A0–A7` ve ilgili prompt belgeleri tek ajanlı **`Google/Gemini`** çalışma modeli ve `ARFEZ_AI_v7.0.md` referansıyla senkronize edilmelidir (`EK-M`).
+- **Kanonik Karar:** Görev sınırı gereği bu belgede `*_PROMPT.md` dosyaları değiştirilmemiştir. `ARFEZ_AI_v7.0_11122026.md` (`v7.0`, taban `ARFEZ_AI_v7.0.md`) onaylandıktan hemen sonraki görevde `A0–A7` ve ilgili prompt belgeleri tek ajanlı **`Google/Gemini`** çalışma modeli ve `ARFEZ_AI_v7.0_11122026.md` referansıyla senkronize edilmelidir (`EK-M`).
 
 ---
 
@@ -9502,7 +10480,7 @@ Bu ek, `GOOGLEAI_ARFEZ_AI_REV-D_ACIK_KONULAR.md` içinde tanımlanan **10 açık
 
 ## K.3. `ARFEZ_AJAN_BELGELERI_KONTROL_RAPORU.md` ile Hizalama Doğrulaması
 
-`ARFEZ_AJAN_BELGELERI_KONTROL_RAPORU.md` (`492` satır) ile yapılan tek ajanlı doğrulamada aşağıdaki ilkeler `ARFEZ_AI_v7.0.md`'de korunmuştur:
+`ARFEZ_AJAN_BELGELERI_KONTROL_RAPORU.md` (`492` satır) ile yapılan tek ajanlı doğrulamada aşağıdaki ilkeler `ARFEZ_AI_v7.0_11122026.md` (`v7.0`) içinde korunmuştur:
 1. Tarihsel köken belgelerindeki tüm sayısal karar ve bölüm iddiaları `GOOGLEAI_ARFEZ_AI_MASTER_SPEC_v6.2.1_REV-D.md` ham satırlarıyla doğrulanmıştır; birden fazla belgenin aynı ifadeyi kullanması tek başına kanıt kabul edilmemiştir.
 2. `EK-G` bloklarının gerçek repo `.py` dosyası olmadığı (`0 .py`) her modül ve statü tablosunda korunmuştur.
 3. Konsolide AK raporundaki `[MEVCUT ORTAK KARAR]` ile `[YENİ TEKNİK ÖNERİ — REV-E KAPATMA]` katmanları ayrıştırılarak `EK-J` ve `EK-F` taslaklarına işlenmiştir.
@@ -9517,13 +10495,18 @@ Bu ek, `ARFEZ AI v7.0` şartnamesi oluşturulurken **fiilen çalıştırılan st
 
 | Kontrol ID | Kapsam | Yöntem | Sonuç | Kanıt Özeti |
 |---|---|---|---|---|
-| **VER-01** | `W-2026-11-B` (11 faktör) & `SAT-W-2026-12-A` (5 faktör) + Faz-1 Payda | Saf Python aritmetik kontrolü | `PASS` | `sum(W-2026-11-B) = 1.000000`; `sum(SAT-W-2026-12-A) = 1.000000`; Faz-1 `0.28 + 0.24 + 0.10 = 0.620000` (`0.451613 / 0.387097 / 0.161290`). |
-| **VER-02** | `AK-03` (`V8-15`: `20.31 != 19.52`) kök neden hesabı | Saf Python aritmetik kontrolü | `PASS` | `W_active = 0.84`, `w_vol = 0.22/0.84 = 0.261905`, `0.30 × 10.0 × 0.261905 = +0.785714`, `19.5238 + 0.7857 = 20.3095` (`19.52` vs `20.31` tam eşleşti). |
-| **VER-03** | `AK-02` `Q_signal`, `SAT_PCR`, `c_budget_eff` & `EF_i` sayısal örneği | Saf Python aritmetik kontrolü | `PASS` | `0.375 + 0.3125 + 0.1875 + 0.125 = 1.0000`; `P_exec_unit = 100.00`, `atr_eff = 2.00`, `P_hold_value = 96 + 2 = 98.00`, `SAT_PCR = 0.7500`, `Q_signal = 0.90625`; `c_budget_eff = 0.0750`, `EF_i = 0.8000`; mikro-ATR `0.05 -> atr_eff = 0.20, SAT_PCR = 1.00`. |
-| **VER-04** | `AK-07` merkezlenmiş `MAD_60` sayısal kanıtı | Saf Python aritmetik kontrolü | `PASS` | `robust_sigma = max(1.4826*0.0080, 0.005) = 0.0118608`; $\lvert -0.0700 - 0.0020 \rvert = 0.072000 \ge 0.071165$; `z_mad60 = 6.0704 >= 6.0`. |
-| **VER-05** | `77A` JSON örneği (`PF`, `unrealized_pnl_pct`, `drawdown_from_peak_pct`) | Saf Python aritmetik kontrolü | `PARTIAL (SAPMA NOTLANDI)` | `PF = 68.40 + 0.60*(100.10-68.40) = 87.42` (`PASS`); `unrealized = +37.72%` (`PASS`); `drawdown_from_peak = (94.20-100.10)/100.10 = -5.8941%` (REV-D JSON'daki `-5.80` için `v7.0` doğrulama notu eklendi). |
-| **VER-06** | `EK-G` içindeki 7 gömülü Python kod bloğu sözdizimi | Python `ast.parse()` | `PASS` | 7/7 blok (`43`, `255`, `865`, `96`, `39`, `94`, `473` satır) ve içindeki `31` `def test_` prototipi sıfır `SyntaxError` verdi. |
-| **VER-07** | Markdown kod çiti, başlık & 8 güvenlik kilidi bütünlüğü | Yapısal Python denetimi | `PASS` | Dengeli kod çitleri (0 açık çit), `REV-D` `403/403` H1–H6 (`383/383` H1–H3) başlığı tam, `EK-A..O` mevcut, 8/8 güvenlik kilidi kapalı (`false`/`true`). |
+| **VER-01** | `W-2026-11-B` (11 faktör) & `SAT-W-2026-12-A` (5 faktör) + Faz-1 Payda | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Aritmetik Doğrulandı; Kod `RUNTIME_UNVERIFIED`)* | `sum(W-2026-11-B) = 1.000000`; `sum(SAT-W-2026-12-A) = 1.000000`; Faz-1 `0.28 + 0.24 + 0.10 = 0.620000` (`0.451613 / 0.387097 / 0.161290`). |
+| **VER-02** | `AK-03` (`V8-15`: `20.31 != 19.52`) kök neden hesabı | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Aritmetik Doğrulandı; Kod `RUNTIME_UNVERIFIED`)* | `W_active = 0.84`, `w_vol = 0.22/0.84 = 0.261905`, `0.30 × 10.0 × 0.261905 = +0.785714`, `19.5238 + 0.7857 = 20.3095` (`19.52` vs `20.31` tam eşleşti). |
+| **VER-03** | `AK-02` `Q_signal`, `SAT_PCR`, `c_budget_eff` & `EF_i` sayısal örneği | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Aritmetik Doğrulandı; Kod `RUNTIME_UNVERIFIED`)* | `0.375 + 0.3125 + 0.1875 + 0.125 = 1.0000`; `P_exec_unit = 100.00`, `atr_eff = 2.00`, `P_hold_value = 96 + 2 = 98.00`, `SAT_PCR = 0.7500`, `Q_signal = 0.90625`; `c_budget_eff = 0.0750`, `EF_i = 0.8000`; mikro-ATR `0.05 -> atr_eff = 0.20, SAT_PCR = 1.00`. |
+| **VER-04** | `AK-07` merkezlenmiş `MAD_60` sayısal kanıtı | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Aritmetik Doğrulandı; Kod `RUNTIME_UNVERIFIED`)* | `robust_sigma = max(1.4826*0.0080, 0.005) = 0.0118608`; $\lvert -0.0700 - 0.0020 \rvert = 0.072000 \ge 0.071165$; `z_mad60 = 6.0704 >= 6.0`. |
+| **VER-05** | `77A` JSON örneği (`PF`, `unrealized_pnl_pct`, `drawdown_from_peak_pct`) | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Aritmetik Doğrulandı; Kod `RUNTIME_UNVERIFIED`)* | `PF = 68.40 + 0.60*(100.10-68.40) = 87.42` (`PASS`); `unrealized = +37.72%` (`PASS`); `drawdown_from_peak_pct` `-5.80 → -5.89` olarak güncellenip `(94.20-100.10)/100.10 = -5.8941%` ile doğrulandı (`PASS`). |
+| **VER-06** | `EK-G` (`7` blok) + `KISIM VI` (`1` blok) Python sözdizimi & `JSON` (`2` blok) | Python `ast.parse()` & `json.loads()` | `STATIC_CHECKED` *(Sözdizimi Doğrulandı; Kod `RUNTIME_UNVERIFIED`)* | `7/7` `EK-G` bloğu (`43`, `255`, `1159`, `99`, `39`, `301`, `640` gövde satırı; `EK-G.5` içinde `31` `v6.2.1` + `11` `P0-05` kalite = `42` `def test_`) + `1/1` `KISIM VI` bloğu (`66` satır, toplam `8/8` Python `ast.parse()`) ve `2/2` `JSON` (`77A`, `51` satır / `30` kök alan + `EK-O.1.4` `SatAuditEvent`, `38` satır / `36` alan `json.loads()`) sıfır sözdizimi hatası verdi (`P0-05` `GLOBAL > MACRO > FIELD` zorunlu makro kalite & `P0-03` düzeltmeleri dahil). |
+| **VER-07** | Markdown kod çiti, başlık, tablo, ekler & 8+4 kilit bütünlüğü | Yapısal Python denetimi (`2026-12-11`) | `STATIC_CHECKED` *(Belge Yapısı Doğrulandı)* | Tüm kod çitleri dengeli (`0` açık çit), `EK-A..EK-O` (`15/15`) tam, `8/8` güvenlik kilidi + `4/4` çekirdek bayrak kanonik (`non_canonical=[]`), `40/40` `EK-O.2` senaryosu (`RUNTIME_UNVERIFIED`) + `17/17` `EK-O.3` formülü doğrulandı. |
+| **VER-08** | `P0-01` `%43` faktörler + tam `W-2026-11-B` yön skoru örneği | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Kod/Veri `RUNTIME_UNVERIFIED`)* | `0.4725 / 0.98 = +0.482143 → ARFEZ_Score = 74.11` (`WEAK_BULLISH`); ağırlık toplamı `1.00`, eksik opsiyonel `%2` normalizasyonu doğrulandı. |
+| **VER-09** | `P0-02` `SLIPPAGE_BP=0.0005` (`$10/$100/$200`) & `Q_planned/Q_gap` tek kesintisi | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Kod `RUNTIME_UNVERIFIED`)* | Slippage `$0.0050 / $0.0500 / $0.1000`, `c_round_trip_usd = $0.0240 / $0.1500 / $0.2900`, `Q_planned = 1602 / 162 / 81`, `Q_gap = 1820 / 184 / 92` (`79.2` `$0.1300/163` tutarsızlığı temizlendi). |
+| **VER-10** | `P0-06` Banka / Sigorta / GYO / Sanayi-Yazılım (`EV→Equity`) sayısal örnekleri | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Kod `RUNTIME_UNVERIFIED`)* | Sanayi-Yazılım `$63.49` (`S_val = -0.3940`), Banka `$61.33` (`+0.9259`), Sigorta `$90.00` (`+0.6667`), GYO `$85.00` (`+0.4955`). |
+| **VER-11** | `P0-08` Gap-through stop gerçekleşmesi (`Open=$88 < Stop=$95`, `mult=3.0`) | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Kod `RUNTIME_UNVERIFIED`)* | `88.00 - 0.0005*88*3.0 = $87.868`; `Q_planned=162`, `Q_gap` (`abs(Gap_99)=0.08` → `184`; `0.12` → `123`) kanonik `$0.150` maliyetiyle doğrulandı. |
+| **VER-12** | `P0-10` `12m OOS` (`T=1.0`) `SR / t-stat / CI_lower` & `N_eff` istatistiksel türetimi | Saf Python aritmetik kontrolü | `STATIC_CHECKED` *(Backtest `RUNTIME_UNVERIFIED`)* | `SR=1.20` (`T=1.0`) için Lo `SE=1.3115`, `t=0.9150`, `CI_low=-1.3705`; LaTeX/kontrol karakterleri temizlendi ve `ODR-11` ihtiyacı matematiksel olarak doğrulandı. |
 
 ---
 
@@ -9546,13 +10529,13 @@ Bu ek, `ARFEZ AI v7.0` şartnamesi oluşturulurken **fiilen çalıştırılan st
 
 *(Not: Aşağıdaki liste `v7.0` sentezinde tanımlanmış kategori adlarını içerir; konsolide `AK-01–AK-07` raporu Bölüm 5'teki **`40` adet kanonik `test_ak...` fonksiyonunun** birebir izlenebilirlik matrisi ve tüm senaryo tanımları **`EK-O.2`** içinde yer almaktadır. Gerçek Python test kodu ve çalıştırma çıktısı henüz mevcut değildir: `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`.)*
 
-1. **`AK-01` (PKI & Yetkilendirme — 8 Test):** `test_ed25519_jcs_2of3_quorum_passes`, `test_hmac_committee_rejected`, `test_len_sig_16_legacy_banned`, `test_config_hash_mismatch_invalidates`, `test_replay_nonce_blocked_atomically`, `test_consume_ttl_24h_and_5_nyse_session_expiry`, `test_emergency_revoke_1of3_immediately_stops_live`, `test_false_revoke_dispute_2in7d_suspends_member_by_2of3`. *(Ek `test_ak01_*` anahtar/devir senaryoları için bkz. `EK-O.2` #33–#40.)*
-2. **`AK-02` (Paper Trading Gate — 8 Kategori + `EK-O.2` 9 Test):** `test_q_signal_weights_sum_to_one`, `test_t0_atr14_zero_lookahead_enforced`, `test_split_2to1_and_dividend_sat_pcr_075`, `test_atr_zero_or_nan_marks_voided_data_error`, `test_pure_paper_marks_ef_unverified_never_1_0`, `test_cohort_closed_100_slides_window_without_lockout`, `test_null_threshold_returns_locked_false`, `test_postgres_persistence_survives_restart`. *(Tam `test_ak02_*` listesi için bkz. `EK-O.2` #19–#27.)*
-3. **`AK-03` (Crowding Score — 4 Test):** `test_asym_false_forces_crowding_none_produces_1952`, `test_phase1_core_only_ignores_crowding`, `test_three_way_gate_required_for_crowding`, `test_crowding_080_never_triggers_solo_exit`.
-4. **`AK-04` (TRIM Cooldown & `fill_ledger` — 8 Kategori + `EK-O.2` 10 Test):** `test_trim25_cooldown_1_nyse_biz_day`, `test_trim_level_monotonic_0_to_3_blocks_repeat_r_gain`, `test_fill_ledger_partial_fills_30_20_50_count_as_1_event`, `test_5d_cumulative_cap_2_events_50pct_blocks_3rd_trim25`, `test_risk_escalation_trim75_bypasses_trim25_5d_cap`, `test_z_price_gt_3_bypasses_1d_cooldown_but_respects_5d_cap`, `test_q_curr_minus_sell_lt_1_forces_exit`, `test_sell_qty_zero_returns_trim_qty_zero_hold`. *(Tam `test_ak04_*` listesi için bkz. `EK-O.2` #9–#18.)*
-5. **`AK-05` (Şemalar, Histerezis & Magic Numbers — 7 Listelenmiş Özet + `EK-O.2` 5 Test):** `test_position_state_36_sat_decision_31_audit_34_parity`, `test_hysteresis_applies_downward_only_never_upward`, `test_hysteresis_bypassed_on_hard_stop_and_collar`, `test_pyramid_candidate_maps_to_hold_when_disabled`, `test_missing_target_or_atr_returns_wait_no_115_or_0015`, `test_forward_rr_lt_15_never_blocks_protective_trim_exit`, `test_audit_trail_writes_all_34_fields_with_sha256_chain`. *(Tam `test_ak05_*` listesi — `validate_config`, `null -> REV-D`, gün-içi tik yasağı dahil — için bkz. `EK-O.2` #28–#32.)*
-6. **`AK-06` (Evren & SEC — 4 Test):** `test_price_below_5_achr_te_excluded_strictly`, `test_nwr_and_etf_separated_from_core_40_60`, `test_unverified_ticker_returns_wait_data_quality`, `test_skhy_1to10_ads_ratio_normalization_unit`.
-7. **`AK-07` (`Data Sanity Guard` — 7 Kategori + `EK-O.2` 8 Test):** `test_provider_adjusted_4to1_split_no_false_alarm`, `test_unadjusted_4to1_split_glitch_triggers_quarantine`, `test_earnings_shock_routes_to_76_8_not_quarantined`, `test_special_dividend_ge_5pct_prefiltered`, `test_centered_mad60_exact_threshold_triggers_60704`, `test_2d_quarantine_escalates_reconciliation_required`, `test_ks_latched_preserves_exit_intent_as_pending_exit_manual_review`. *(Tam `test_ak07_*` listesi için bkz. `EK-O.2` #1–#8.)*
+1. **`AK-01` (PKI & Yetkilendirme — `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`):** `test_ed25519_jcs_2of3_quorum_passes`, `test_hmac_committee_rejected`, `test_len_sig_16_legacy_banned`, `test_config_hash_mismatch_invalidates`, `test_replay_nonce_blocked_atomically`, `test_consume_ttl_24h_and_5_nyse_session_expiry`, `test_emergency_revoke_1of3_immediately_stops_live`, `test_false_revoke_dispute_2in7d_suspends_member_by_2of3`. *(Bütünleşik senaryo eşlemesi için bkz. `EK-O.2` **#24–#30**.)*
+2. **`AK-02` (Paper Trading Gate — `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`):** `test_q_signal_weights_sum_to_one`, `test_t0_atr14_zero_lookahead_enforced`, `test_split_2to1_and_dividend_sat_pcr_075`, `test_atr_zero_or_nan_marks_voided_data_error`, `test_pure_paper_marks_ef_unverified_never_1_0`, `test_cohort_closed_100_slides_window_without_lockout`, `test_null_threshold_returns_locked_false`, `test_postgres_persistence_survives_restart`. *(Bütünleşik senaryo eşlemesi için bkz. `EK-O.2` **#13–#19**.)*
+3. **`AK-03` (Crowding Score — `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`):** `test_asym_false_forces_crowding_none_produces_1952`, `test_phase1_core_only_ignores_crowding`, `test_three_way_gate_required_for_crowding`, `test_crowding_080_never_triggers_solo_exit`.
+4. **`AK-04` (TRIM Cooldown & `fill_ledger` — `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`):** `test_trim25_cooldown_1_nyse_biz_day`, `test_trim_level_monotonic_0_to_3_blocks_repeat_r_gain`, `test_fill_ledger_partial_fills_30_20_50_count_as_1_event`, `test_5d_cumulative_cap_2_events_50pct_blocks_3rd_trim25`, `test_risk_escalation_trim75_bypasses_trim25_5d_cap`, `test_z_price_gt_3_bypasses_1d_cooldown_but_respects_5d_cap`, `test_q_curr_minus_sell_lt_1_forces_exit`, `test_sell_qty_zero_returns_trim_qty_zero_hold`. *(Bütünleşik senaryo eşlemesi için bkz. `EK-O.2` **#7–#12**.)*
+5. **`AK-05` (Şemalar, Histerezis & Magic Numbers — `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`):** `test_position_state_36_sat_decision_31_audit_34_parity`, `test_hysteresis_applies_downward_only_never_upward`, `test_hysteresis_bypassed_on_hard_stop_and_collar`, `test_pyramid_candidate_maps_to_hold_when_disabled`, `test_missing_target_or_atr_returns_wait_no_115_or_0015`, `test_forward_rr_lt_15_never_blocks_protective_trim_exit`, `test_audit_trail_writes_all_34_fields_with_sha256_chain`. *(Bütünleşik senaryo eşlemesi için bkz. `EK-O.2` **#20–#23** ve **#38**.)*
+6. **`AK-06` (Evren & SEC — `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`):** `test_price_below_5_achr_te_excluded_strictly`, `test_nwr_and_etf_separated_from_core_40_60`, `test_unverified_ticker_returns_wait_data_quality`, `test_skhy_1to10_ads_ratio_normalization_unit`.
+7. **`AK-07` (`Data Sanity Guard` — `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`):** `test_provider_adjusted_4to1_split_no_false_alarm`, `test_unadjusted_4to1_split_glitch_triggers_quarantine`, `test_earnings_shock_routes_to_76_8_not_quarantined`, `test_special_dividend_ge_5pct_prefiltered`, `test_centered_mad60_exact_threshold_triggers_60704`, `test_2d_quarantine_escalates_reconciliation_required`, `test_ks_latched_preserves_exit_intent_as_pending_exit_manual_review`. *(Bütünleşik senaryo eşlemesi için bkz. `EK-O.2` **#1–#6**.)*
 
 ---
 
@@ -9568,12 +10551,14 @@ Bu ek, `ARFEZ AI v7.0` şartnamesi oluşturulurken **fiilen çalıştırılan st
 | **ODR-02 (`AK-02`)** | `PaperTradingGate` Çift Kapı & `LCB95` / `EF_MIN` | `Q_signal (0.375/0.3125/0.1875/0.125)`, `$T_0$ ATR_{14}`, `COHORT_CLOSED_100 + SIGNAL_QUALITY_WINDOW <= 100`, `PAPER_QUALITY_LCB95_MIN` (öneri `0.65`) ve `EXECUTION_FIDELITY_MIN` (SHADOW/BROKER) sayısal eşikleri. | `PAPER_QUALITY_LCB95_MIN: null`, `EXECUTION_FIDELITY_MIN: null` (`null == LOCKED → False`), `LIVE_EXECUTION_ALLOWED: false`. | Proje Sahibi + Risk Komitesi |
 | **ODR-03 (`AK-03`)** | `crowding_score` Katsayısı (`V8-15`) | Seçenek A: `10.0` (yalnız Faz-2 Ablation D kalibrasyonu ile) vs Seçenek B: `0.0` / alt bileşen içinde emilim; ayrı `ENABLE_CROWDING_SCORE` bayrağı açılıp açılmayacağı. | `crowding_contribution_multiplier: null`, `ENABLE_S_VOLUME_INST: false`, `ENABLE_ASYMMETRIC_TPSL: false`, asim kapalıyken `crowding_score = None` (`19.52` korunur). | Proje Sahibi + Model Validasyon |
 | **ODR-04 (`AK-04`)** | `TRIM_25` `1` Gün + 5g Kümülatif Tavan | `1` NYSE iş günü + `fill_ledger` (`<=2` event & `<=%50` 5g pencere, `TRIM_50/75` muaf, `Z_price>3.0` 5g tavanına tabi) paketinin onaylanması. | `TRIM_25: 1` NYSE iş günü (`EK-F`); `REV-E` çok-günlü kümülatif koruyucu taslak kodu bekleniyor. | Proje Sahibi + Risk Komitesi |
-| **ODR-05 (`AK-05a`)** | `PYRAMID_CANDIDATE` Politika Seçimi | `HOLD` + `ENABLE_PYRAMIDING: false` (önerilen ortak karar) vs ileride Faz-2 `BUY_CANDIDATE` destekli piramitleme tasarımı. | `ENABLE_PYRAMIDING: false`; açık pozisyonda piramit alım yapılmaz. | Proje Sahibi + Sistem Mimarı |
-| **ODR-06 (`AK-05b`)** | `±3` Histerezis Kapanış Sayısı & `36/31/34` Şema | `HYSTERESIS_CONFIRM_EOD_BARS`: `1` EOD (`REV_D_LEGACY`) vs `2` ardışık resmi `nyse_calendar.is_official_close` EOD kapanışı; `36/31/34` şema birleşimi ve magic number (`1.15`, `0.015`, `50M`) temizliği onayı. | `HYSTERESIS_CONFIRM_EOD_BARS: null` (`REV_D_LEGACY` 1 bar genlik davranışı / `EK-G.3` bekleme durumu); prototipteki magic number'lar üretime taşınmaz. | Proje Sahibi + Sistem Mimarı |
+| **ODR-05 (`AK-05a`)** | `PYRAMID_CANDIDATE` Politika Seçimi | `HOLD` + `ENABLE_PYRAMIDING: false` (önerilen ortak karar) vs ileride Faz-2 `BUY_CANDIDATE` destekli piramitleme tasarımı (`PHASE_1_CORE_ONLY=false` + `ENABLE_PYRAMIDING=true` + `PYRAMIDING_PHASE_2_OWNER_APPROVED=true`). | `ENABLE_PYRAMIDING: false`; açık pozisyonda (`sat_decision=None` dâhil) veya belirsizlikte `BUY_CANDIDATE`/`PYRAMID_CANDIDATE` sinyali **`CoordinatedDecision(action="HOLD", reason_code="PYRAMIDING_DISABLED_PHASE_1")`** döndürür ve onaysız `enable_pyramiding=True` çağrısı reddedilir (`77 Adım 13` & `EK-G.4c` senkron). | Proje Sahibi + Sistem Mimarı |
+| **ODR-06 (`AK-05b`)** | `±3` Histerezis Kapanış Sayısı & `36 / 31(veya 33) / 36` Şema Onayı | `HYSTERESIS_CONFIRM_EOD_BARS`: `1` EOD vs `2` ardışık resmi `nyse_calendar.is_official_close` EOD kapanışı; **`SatDecision` içinde `active_score_band` + `last_exit_risk_score` konumu** (Seçenek A: `cooldown_state` altı → `31` kök alan vs Seçenek B: kök seviye → `33` kök alan); `PositionState (36)` & `SatAuditEvent (34 payload + 2 hash = 36)` şema birleşimi ve magic number (`1.15`, `0.015`, `50M`) temizliği onayı. | `HYSTERESIS_CONFIRM_EOD_BARS: null` (`REV_D_LEGACY` 1 bar genlik davranışı / `EK-G.3` bekleme durumu); şemalar **`SPECIFIED` ama `OWNER_DECISION_REQUIRED` / `IMPLEMENTATION_UNVERIFIED`** kalır; prototipteki magic number'lar üretime taşınmaz. | Proje Sahibi + Sistem Mimarı |
 | **ODR-07 (`AK-06`)** | Watchlist Mutabakatı (`41/42/45/46`) & 4 Hisseli Portföy | `$5.00` alt sınır (kesin), `TE/NATL` tasfiyesi, gerçek SEC EDGAR CIK doğrulamaları ve kullanıcı `GOOGL/DDOG/SKHY/META` broker ekstre + 60G korelasyon mutabakatı. | Core Universe `NASDAQ/S&P 500`, `>= $5`, `ADV >= $20M`, `>= 252g`; doğrulanmamış veri `WAIT("DATA_QUALITY")`. | Proje Sahibi + Veri Mühendisliği |
 | **ODR-08 (`AK-07`)** | `Data Sanity Guard` `0.35 / 6.0·MAD_60` & 2g Eskalasyon | `DAILY_JUMP_PCT_THRESHOLD = 0.35`, `DAILY_JUMP_SIGMA_THRESHOLD = 6.0`, `ROBUST_SIGMA_FLOOR = 0.005`, `ROBUST_SIGMA_MIN_OBS = 20`, `SPLIT_GLITCH_TOLERANCE = 0.05` ve 2g `RECONCILIATION_REQUIRED` eşiklerinin onaylanması. | `DATA_SANITY_GUARD` yapısal/PIT/NaN/`<=24h` kontrolleriyle `HOLD + SAT_DATA_WARNING`; sayısal eşikler `null == LOCKED` taslağında onay bekler. | Proje Sahibi + Risk Komitesi |
 | **ODR-09 (`AK-08/09`)** | Faz-1 Python Deposu, v7 Yamaları & `81A` Ablation | `arfez/`, `schemas/`, `tests/`, PostgreSQL `SKIP LOCKED`, `audit_trail` 34 alan, `FillProcessor`, `CashLedger`, `fcntl` atomiklik & `81A` 4'lü ablation koşum bütçesi/takvimi onayı. | Tüm özellikler `SPECIFIED_NOT_IMPLEMENTED` / `SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED` statüsünde kalır. | Proje Sahibi + Mühendislik |
 | **ODR-10 (`AK-10`)** | `A0–A7` & Mevcut Promptların Tek Ajanlı Modele Senkronizasyonu | `v7.0` onaylandıktan sonra görev belgelerinin ve promptların tek ajanlı `Google/Gemini` modeliyle hizalanması (sahte `IMPLEMENTED` temizliği). | Eski `v6.2.1` prompt dosyalarına bu görevde dokunulmamıştır. | Proje Sahibi |
+| **ODR-11 (`P0-10`)** | `12m OOS` vs `SHARPE_MIN > 1.0`, `t > 2.0`, `CI_low > 0.5` Uyumluluğu | *Seçenek A:* Minimum OOS penceresini çok-yıllı (`>= 5` yıl) genişletmek; *Seçenek B:* `12m OOS` için yalnız `SR>1.0, Sortino>1.2, p<0.05, DD<=%20, DSR>=0, PBO<0.50` tutup `t/CI` eşiğini çok-yıllı teyide ayırmak; *Seçenek C:* Mevcut birleşik kilidi ekstra sıkı filtre (`SR >= 2.5`) olarak korumak. | Mevcut `76.1` / `81.5` eşikleri değiştirilmeden korunur (`null == LOCKED`); `81.5.1` türetim ve `N_eff` / HAC zorunluluğu eklenmiştir. | Proje Sahibi + Risk Komitesi + Nicel Validasyon |
+| **ODR-12 (`P0-07`)** | Çoklu-Ajan Bütçe Kesim Sırası & Kör Doğrulama Bütçe Koruması | Tarihsel `CLAUDE → DEEPSEEK → GEMINI → KIMI` sırasının, eleştirel red-team ve nicel doğrulama ajanları **en son kesilecek** şekilde tersine/role-göre güncellenmesi. | Tek ajanlı oturumda `Üretici → Kör Doğrulayıcı → Hakem` rol izolasyonu aktif; çoklu-ajan kesim sırası değişikliği sahip onayı bekler. | Proje Sahibi + Sistem Mimarı |
 
 ---
 
@@ -9581,26 +10566,26 @@ Bu ek, `ARFEZ AI v7.0` şartnamesi oluşturulurken **fiilen çalıştırılan st
 
 - **Faz 0 — Yönetişim ve Konfigürasyon İmzası:** `ODR-01`..`ODR-08` kararlarının Proje Sahibi + Risk Komitesi tarafından imzalanması; `config/thresholds.yaml` içindeki `null` taslak alanların resmi değerlerle doldurulması (`LIVE_EXECUTION_ALLOWED: false` ve `PHASE_1_CORE_ONLY: true` korunarak).
 - **Faz 1 — Kanonik Python Deposu (`arfez/`) + v7 Güvenlik Yamaları (`AK-08`):**
-  - Ayrık `arfez/core/`, `arfez/schemas/` (`PositionState 36`, `SatDecision 31`, `SatAuditEvent 34`), `arfez/db/` (`PostgreSQL + SKIP LOCKED` + resmi DDL yazımı gereken `used_nonces`/`auth_nonces`, `PaperSignalStore`/`paper_gate_signals`, `fill_ledger` — bkz. `EK-O.1`) ve `tests/` (`31` `EK-G.5` prototipi + `EK-O.2` `40` `test_ak...` senaryosu + `EK-L.3`) oluşturulması.
-  - v7 yamalarının işlenmesi: atomik `BEGIN IMMEDIATE` / `SELECT ... FOR UPDATE`, `FillProcessor` negatif/`None` koruması, `CashLedger` `SHORTFALL`, `audit_trail` 34 alan + SHA-256 hash zinciri, `hmac.compare_digest` + Ed25519 JCS.
+  - Ayrık `arfez/core/`, `arfez/schemas/` (`PositionState 36`, `SatDecision 31 veya 33 [ODR-06]`, `SatAuditEvent 34+2=36`), `arfez/db/` (`PostgreSQL + SKIP LOCKED` + resmi DDL yazımı gereken `used_nonces`/`auth_nonces`, `PaperSignalStore`/`paper_gate_signals`, `fill_ledger` — bkz. `EK-O.1`) ve `tests/` (`31` `EK-G.5` prototipi + `EK-O.2` `40` `test_ak...` senaryosu + `EK-L.3`) oluşturulması.
+  - v7 yamalarının işlenmesi: atomik `BEGIN IMMEDIATE` / `SELECT ... FOR UPDATE`, `FillProcessor` negatif/`None` koruması, `CashLedger` `SHORTFALL`, `audit_trail` 34 payload + 2 SHA-256 hash alanı (`prev_hash`, `record_hash` = 36), `hmac.compare_digest` + Ed25519 JCS.
 - **Faz 2 — Bilimsel Doğrulama & Canlı Veri Mutabakatı (`AK-06`, `AK-09`):**
   - `Bölüm 81A` 4'lü Walk-Forward Ablation (`A→D`, `PBO < 0.50`, `DSR >= 0`, `MaxDD <= %20`, `PF >= 1.25`, `PORTFOLIO_PCR >= 0.60`) koşumu.
   - `AK-06` SEC EDGAR canlı XBRL (`GOOGL`, `DDOG`, `META`, `SKHY 1:10 ADS`) ve kullanıcı portföy ekstresi + 60G korelasyon mutabakatı.
 - **Faz 3 — Paper Gate & Kontrollü Canlı Geçiş Hazırlığı (`AK-01`, `AK-02`):**
   - `SIGNAL_QUALITY_GATE` (`>= 75` `FINALIZED`, `mean >= 0.70`, `LCB95 >= onaylı eşik`) + `EXECUTION_FIDELITY_GATE` (`SHADOW`/`BROKER_CONNECTED`) geçişi, HSM Ed25519 seremonisi (`Genesis_Roster_v1`) ve 3 koşullu `LIVE_EXECUTION_ALLOWED` açılışı.
 - **Görev ve Prompt Senkronizasyonu (`AK-10`):**
-  - Mevcut `A0–A7` görev belgelerinin ve promptların (`GEMINI_PROMPT.md` başta olmak üzere; diğer eski promptların arşiv/güncelleme kararıyla) tek ajanlı `Google/Gemini` çalışma modeli ve **`ARFEZ_AI_v7.0.md`** Tek Doğruluk Kaynağına uyarlanması.
+  - Mevcut `A0–A7` görev belgelerinin ve promptların (`GEMINI_PROMPT.md` başta olmak üzere; diğer eski promptların arşiv/güncelleme kararıyla) tek ajanlı `Google/Gemini` çalışma modeli ve **`ARFEZ_AI_v7.0_11122026.md`** (`v7.0`) Tek Doğruluk Kaynağına uyarlanması.
 
 ---
 
 # EK-N — ŞARTNAME BÜTÜNLÜĞÜ VE KAYNAK-HEDEF İZLENEBİLİRLİK MATRİSİ
 
-Bu ek, **`ARFEZ_AI_v7.0.md`** dosyasının doğrulanmış gerçek kaynak sayımını ve her bir kaynak dosyasının gerçek bölüm/içerik karşılaştırma sonuçlarını kanıtsız genelleme yapmadan raporlar.
+Bu ek, **`ARFEZ_AI_v7.0_11122026.md`** (`DOCUMENT_VERSION = 7.0`, resmî sürüm tarihi `2026-12-08`, güncel depo revizyon tarihi `2026-12-11`) dosyasının doğrulanmış gerçek kaynak sayımını ve her bir kaynak dosyasının gerçek bölüm/içerik karşılaştırma sonuçlarını kanıtsız genelleme yapmadan raporlar.
 
 ## N.1. Gerçek Kaynak Sayımı ve Durum Dağılımı (`24` Gerçek Girdi Kaynak Dosyası)
 
 - **Depodaki Gerçek Girdi Kaynak Dosyası Sayısı:** **`24`**
-  *(Önceki sayımda `os.listdir` içindeki `.git` dizini yanlışlıkla `25.` öğe gibi okunmuş ve `17–24` prompt grubu tek satırda toplanmıştı; ayrıca hedef çıktı olan `ARFEZ_AI_v7.0.md` [`main` commit `c110933`] girdi kaynak sayımına dahil değildir.)*
+  *(Önceki sayımda `os.listdir` içindeki `.git` dizini yanlışlıkla `25.` öğe gibi okunmuş ve `17–24` prompt grubu tek satırda toplanmıştı; ayrıca hedef çıktı belgesi olan `ARFEZ_AI_v7.0.md` / `ARFEZ_AI_v7.0_11122026.md` girdi kaynak sayımına dahil değildir.)*
 - **İncelenen Kaynak Dosyası Sayısı:** **`24 / 24`** *(hiçbir kaynak yinelenerek iki kez sayılmamıştır)*.
 - **Çalışma Modeli Ayrımı:** Güncel sentez ve karar ajanı **`Google/Gemini`**'dir. `24` dosya içinde yer alan `7` bireysel ajan AK belgesi (`#8–#14`) güncel görevde yeniden çalıştırılan zorunlu girdi değil, konsolide AK raporunun tarihsel köken belgeleridir; `8` `*_PROMPT.md` dosyası (`#17–#24`) ise görev sınırı gereği kapsam dışıdır (`AK-10`).
 - **Gerçek Karşılaştırma Sonuç Özeti (`24` Dosya):**
@@ -9646,97 +10631,637 @@ Bu ek, **`ARFEZ_AI_v7.0.md`** dosyasının doğrulanmış gerçek kaynak sayım�
 
 ---
 
-## N.3. Yapısal Bütünlük Özeti (`ARFEZ_AI_v7.0.md`)
+## N.3. Yapısal Bütünlük Özeti (`ARFEZ_AI_v7.0_11122026.md` — `v7.0`)
 
-- **Tarihsel Katman:** `KISIM I–V` (`Bölüm 0–73`) ve `EK-A`, `EK-B`, `EK-C`, `EK-D` `REV-D` temelinden silme yapılmadan korunmuştur (eski `KISIM I–II` tablolarındaki Notion sözdizimi kalıntıları tarihsel iz olduğundan değiştirilmemiştir).
+- **Tarihsel Katman:** `KISIM I–V` (`Bölüm 0–73`) ve `EK-A`, `EK-B`, `EK-C`, `EK-D` `REV-D` temelinden silme yapılmadan korunmuştur (eski `KISIM I–II` tablolarındaki `||` / `[TABLE]` Notion sözdizimi kalıntıları tarihsel iz olduğundan değiştirilmemiştir).
 - **Aktif Kanonik Katman:** `KISIM VI` (`Bölüm 74–87`) + `EK-F` (`config/thresholds.yaml`, 8 güvenlik/faz kilidi kapalı) normatif temeldir; `EK-G` (`7` gömülü Python modül/test bloğu) yardımcı referans kod (`SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED`); `EK-E` (`E.2.5.3`, `E.3.1`, `E.3.2`, `E.5`) + `EK-H` + `EK-I..O` ise modül statüsü, değişiklik, karar, denetim, SQL envanteri, 40 test ve 17 formül doğrulama kayıtlarıdır.
-- **Toplam Ek Sayısı:** **15 Ek (`EK-A` .. `EK-O`)**.
-- **Kilit Bütünlüğü:** 8/8 güvenlik ve faz kilidi tüm ana gövde, YAML bloğu ve `v7.0` eklerinde kapalı durumdadır.
+- **Toplam Ek Sayısı:** **15 Ek (`EK-A` .. `EK-O`)** (`EK-A` `##` düzeyinde, `EK-B..EK-O` `#` düzeyinde).
+- **Kilit Bütünlüğü:** `8/8` güvenlik ve faz kilidi + `4/4` Faz-1 çekirdek bayrağı tüm ana gövde (`76.11.0`), `EK-F` YAML bloğu ve `v7.0` eklerinde kanonik durumundadır (`ENABLE_PYRAMIDING: false → HOLD / PYRAMIDING_DISABLED_PHASE_1`).
+- **Ölçülen Dosya & Yapı Metrikleri (`2026-12-11` P0 Entegrasyon Denetimi):** **`11.107`** satır (`splitlines()` / `wc -l`), **`887.339`** karakter (`\n` dahil; `\n` hariç **`876.232`** karakter), **`935.449`** UTF-8 bayt; `80` kod çiti (`40` blok, `0` açık çit); kod çiti dışı **`484`** gerçek H1–H6 başlık (`435` H1–H3); `KISIM III..EK-O` tablolarında `0` sütun uyumsuzluğu (`EK-L VER-07`).
 
 ---
 
 # EK-O — VERİTABANI ŞEMA/DDL ENVANTERİ, `AK-01–AK-07` `40` TEST İZLENEBİLİRLİĞİ VE `17` FORMÜL EŞDEĞERLİK KAYDI
 
-Bu ek, konsolide **`AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`** ile **`ARFEZ_AI_v7.0.md`** arasındaki üç kritik teknik bütünlük kapısını kanıtlı biçimde kapatır: *(1)* SQL DDL kaynak durumu, *(2)* `40` `test_ak...` testinin tekil izlenebilirliği ve *(3)* `17` matematiksel formülün eşdeğerlik ve sayısal doğrulaması. Kaynakta bulunmayan hiçbir SQL DDL veya çalıştırılmamış hiçbir test sonucu uydurulmamıştır.
-
-## O.1. Veritabanı Şema ve SQL DDL Envanteri (`KAYNAKTA_DDL_YOK` Ayrımı)
-
-### O.1.1. Depoda Mevcut Olan Tek Gerçek SQL DDL (`positions`)
-Tüm `24` depo kaynağı incelendiğinde ham `CREATE TABLE` SQL tanımı yalnızca `EK-G.2` (`L7227–7252`, kaynak `GOOGLEAI_ARFEZ_AI_MASTER_SPEC_v6.2.1_REV-D.md L7074`) içindeki SQLite prototip tablosu **`positions`** için mevcuttur (`SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED` — `24` kolonlu SQLite prototip şeması; `AK-05` kapsamındaki `PositionState` `36` alan sözleşmesi ise `schemas/` katmanında ayrı izlenir).
-
-### O.1.2. `auth_nonces`, `paper_gate_signals` ve `fill_ledger` Kaynak-Hedef Karşılaştırması
-Konsolide `AK-01–AK-07` raporunda (ve diğer `23` kaynak dosyasının tamamında) **`auth_nonces`, `paper_gate_signals` ve `fill_ledger` için ham SQL `CREATE TABLE` DDL bloğu YOKTUR** (`ARFEZ_v8_0_DENETIM_ENVANTERI.md` `Bölüm 5` / `L64`: `DB DDL: MISSING`). Bu nedenle kaynakta olmayan sütun uzunluğu, FK veya indeks DDL'i uydurulmamış; kaynakta yer alan gerçek tablo/depo adları, davranışsal alanlar, kısıtlar ve mevcut `v7.0` metniyle farkları aşağıda açıkça belgelenmiştir:
-
-| Hedef Tablo (`v7.0`) | Kaynak AK Raporundaki Gerçek Ad & Konum | Kaynakta Ham SQL `CREATE TABLE` Var mı? | Kaynakta Tanımlı Gerçek Kolon / Kısıt / İndeks / İlişki Sözleşmesi | Mevcut `v7.0` (`EK-J`/`EK-M`) ile Fark & Çelişki Değerlendirmesi | Kanonik Statü |
-|---|---|---|---|---|---|
-| **`auth_nonces`** *(AK-01)* | **`used_nonces`** (`AK L439`; tarihsel `CLOUDE L40`, `GOOGLE L46`) | **YOK** (`KAYNAKTA_DDL_YOK`) | `UUIDv4 nonce`, `UNIQUE(nonce)` / tekil indeks, tüketimin oturum kaydıyla aynı atomik transaction'da yapılması, `issued_at <= now <= expires_at`, `KEY_COMPROMISED` hâlinde eski aktif/tüketilmemiş nonce'ların geçersizleştirilmesi (`AK L474`), tekrarda `REPLAY_NONCE_DETECTED` / `SECURITY_REPLAY_ATTEMPT`. | **Ad & Detay Farkı:** Kaynak tablo adını **`used_nonces`** olarak anar (`auth_nonces` adı yalnızca `v7.0` `EK-J.1 L9251` ve `EK-M.2 L9568` sentezinde yer alır). `v7.0`'daki `(nonce PK, scope, consumed_at_utc, expires_at_utc)` dörtlü özeti ve `INSERT ... ON CONFLICT DO NOTHING` / `BEGIN IMMEDIATE` önerisi kaynakta kavramsal düzeydedir; ham PostgreSQL/SQLite DDL kolon tipleri ve indeksleri kaynakta tanımlı değildir. | **`KAYNAKTA_DDL_YOK` (`SPECIFIED_CONCEPTUALLY_NOT_DDL`, Faz-1 `AK-08` DDL teslimatı)** |
-| **`paper_gate_signals`** *(AK-02)* | **`PaperSignalStore`** (`AK L259, L337`; tarihsel `ZAI L426`) | **YOK** (`KAYNAKTA_DDL_YOK`) | Kalıcı SQLite/PostgreSQL append-only depo; yalnızca `TRIM_25/50/75` ve `EXIT` aksiyon sinyalleri; `signal_id` benzersizliği; `T_0` `P_exec` & `ATR_{14,T_0}` kilidi; `status ∈ {PENDING, FINALIZED, VOIDED_DATA_ERROR, CANCELLED_DUPLICATE}`; `WF_i` (`T+5` ara kayıt), `SAT_PCR_i`, `DI_i`, `RA_i`, `Q_signal,i`; `COHORT_CLOSED_100` (`cohort_id`); `execution_mode`, `ef_eligible`, `EF_i`, `ef_status`, `P_ref`, `Spread_usd`, `commission_usd`, `fill_price`. | **Ad & Kapsam Farkı:** Kaynak **`PaperSignalStore`** depo sınıfı adını kullanır (`paper_gate_signals` tablo adı `v7.0` `EK-J.2 L9292` sentezidir). `v7.0` `EK-J.2` özeti `CANCELLED_DUPLICATE`, `ef_eligible`, `P_ref`, `Spread_usd`, `commission_usd`, `fill_price`, `WF_i/DI_i/RA_i/SAT_PCR_i` alanlarını tek satır tuple'a sığdırmamıştır; gerçek `CREATE TABLE` DDL her iki belgede de yoktur. | **`KAYNAKTA_DDL_YOK` (`SPECIFIED_CONCEPTUALLY_NOT_DDL`, Faz-1 `AK-08` / `AK-09` DDL teslimatı)** |
-| **`fill_ledger`** *(AK-04)* | **`fill_ledger`** (`AK L169–180, L201, L228–230`) | **YOK** (`KAYNAKTA_DDL_YOK`) | `UNIQUE(fill_id)` idempotency; `order_intent_id` (her `TRIM_25` kararı için tekil); `action` (`"TRIM_25"`, `"TRIM_50"`, `"TRIM_75"`, `"EXIT"`); `eval_nyse_date` / fill tarihi (`[W_start_date, d]` penceresi); `net_filled_qty` (`PARTIAL`, `FILLED`, `CANCELLED` `0` qty, `CORRECTED`/`BUSTED` atomik güncelleme & yeniden toplam); sorgular: `COUNT(DISTINCT order_intent_id)` ve `SUM(net_filled_qty)` (`net_filled_qty > 0`); `LIVE_EXECUTION_ALLOWED: false` iken gerçekleşmemiş `INTENT`'lerin dışlanması. | **Sözleşme vs DDL Farkı:** Tablo adı birebir aynıdır (`fill_ledger`), ancak kaynakta yalnızca sorgu, idempotency ve olay yaşam döngüsü kuralları yazılmıştır (`CREATE TABLE` SQL sütun tipleri/FK'lar yoktur). Önceki `v7.0` `EK-N.2 L9609` satırındaki "ham SQL DDL blokları" ifadesi bu nedenle düzeltilmiştir. | **`KAYNAKTA_DDL_YOK` (`QUERY_AND_IDEMPOTENCY_CONTRACT_ONLY`, Faz-1 `AK-08` DDL teslimatı)** |
-
-*(Sonuç: Gerçek SQL `CREATE TABLE` DDL dosyaları `AK-08` / Faz-1 `arfez/db/migrations/` inşa aşamasında proje sahibi onayı ve şema incelemesiyle yazılacak; gerçek veritabanı uygulanana dek statü `SPECIFIED_NOT_IMPLEMENTED` kalacaktır.)*
+Bu ek, konsolide **`AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`** (ve destekleyici `ARFEZ_v8_0_DENETIM_ENVANTERI.md`) ile **`ARFEZ_AI_v7.0_11122026.md`** (`v7.0`, taban `ARFEZ_AI_v7.0.md`) arasındaki üç kritik teknik bütünlük kapısını kanıtlı biçimde kapatır: *(1)* SQL DDL ve işlem/kilitleme sözleşmesi durumu (`O.1`), *(2)* `40` `test_ak...` testinin 8 alanlı tekil izlenebilirliği (`O.2`) ve *(3)* `17` matematiksel formülün 11 alanlı tam spesifikasyon ve sayısal doğrulaması (`O.3`). **Kaynakta bulunmayan hiçbir ham SQL DDL sütunu/FK'sı veya çalıştırılmamış hiçbir test sonucu uydurulmamıştır.**
 
 ---
 
-## O.2. Konsolide AK Raporundaki `40` Test Fonksiyonu İçin Tam İzlenebilirlik ve Senaryo Matrisi
+## O.1. Veritabanı Şema, İşlem Bütünlüğü ve SQL DDL Envanteri (`KAYNAKTA_DDL_YOK` Ayrımı)
 
-> **5 Katmanlı Kanıt Ayrımı (Kanonik Kural):**
-> 1. **Şartname gereksinimi:** `KISIM VI` / `EK-J` kuralı.  
-> 2. **Test senaryosu tanımı:** Bu tabloda ve `EK-L.3`'te tanımlı beklenen davranış (`TEST_SCENARIO_SPECIFIED`).  
-> 3. **Test prototipi:** Yalnızca `EK-G.5` (`31` `def test_`, `REV-D` düzeyi; `AK-01–AK-07` yeni testlerini içermez).  
-> 4. **Gerçek test kodu:** Depoda **`0 .py`** (`SPECIFIED_NOT_IMPLEMENTED`).  
-> 5. **Başarıyla çalıştırılmış test:** **`0`** (`RUNTIME_UNVERIFIED` — bu görevde hiçbir test çalıştırılmamıştır).
+### O.1.1. Depoda Mevcut Olan Tek Gerçek SQL `CREATE TABLE` DDL (`positions`)
 
-*(Tablodaki `Karşılık türü` sütunu bu kapatma öncesi `ARFEZ_AI_v7.0.md` [`EK-G.5` + `EK-L.3` + `EK-J`] durumunu yansıtır; kaynak `test_ak...` adlarının tamamı ve davranış senaryoları bu bölümde kanonik kayıt altına alınmıştır.)*
+Tüm `24` depo kaynağı incelendiğinde ham SQL `CREATE TABLE` DDL tanımı yalnızca `EK-G.2` (`L7228–7253`; kaynak `GOOGLEAI_ARFEZ_AI_MASTER_SPEC_v6.2.1_REV-D.md L7074`) içindeki SQLite prototip tablosu **`positions`** için mevcuttur (`SPECIFIED_WITH_PROTOTYPE_CODE_UNVERIFIED`):
 
-| No | Kaynak test fonksiyonu | İlgili AK | v7.0 karşılığı | Karşılık türü | Sonuç |
+- **Tanımlı Kolonlar (`24` kolon):**
+  - *Birincil Anahtar & Kimlik:* `position_id TEXT PRIMARY KEY`, `symbol TEXT NOT NULL`.
+  - *Fiyat, Miktar & Durdurma:* `entry_price REAL NOT NULL`, `entry_time TEXT NOT NULL`, `initial_quantity INTEGER NOT NULL`, `current_quantity INTEGER NOT NULL`, `initial_stop REAL NOT NULL`, `current_stop REAL NOT NULL`, `highest_high_since_entry REAL NOT NULL`, `profit_floor REAL NOT NULL`.
+  - *Durum & Muhasebe:* `trim_level INTEGER NOT NULL`, `status TEXT NOT NULL`, `cooldown_until TEXT`, `realized_pnl REAL NOT NULL`, `exit_reasons_log TEXT NOT NULL`.
+  - *REV-A / REV-D Asimetrik & İdempotency Alanları:* `front_run_tp_executed INTEGER NOT NULL DEFAULT 0`, `liquidity_confidence_level TEXT NOT NULL DEFAULT 'UNKNOWN'`, `stop_buffer_applied REAL NOT NULL DEFAULT 0.0`, `tp_front_run_offset REAL NOT NULL DEFAULT 0.0`, `effective_rr_net REAL`, `recommended_order_type TEXT NOT NULL DEFAULT 'MKT'`, `intraday_breach_count INTEGER NOT NULL DEFAULT 0`, `asymmetric_tpsl_active INTEGER NOT NULL DEFAULT 0`, `intraday_breach_timestamps TEXT NOT NULL DEFAULT '[]'`.
+- **Kaynak Uyumsuzluk ve Güvenlik Bulguları (`AK-05`, `V8-07`, `V8-10`, `V8-23`):**
+  1. `EK-G.2` `24` kolonlu SQLite prototip şeması ile `AK-05` kapsamındaki kanonik `schemas/` **`PositionState` (`36` alan)** sözleşmesi (`80A.1` `33` alan + `last_exit_risk_score`, `active_score_band`, `last_trim_trigger_score`) henüz birleştirilmemiştir (`AK-08` inşa işi).
+  2. `ARFEZ_v8_0_DENETIM_ENVANTERI.md §12` uyarınca prototip `upsert()` içindeki `INSERT OR REPLACE` satır yerine yeni satır silip eklediğinden audit/tarihçe bütünlüğü açısından Faz-1'de `ON CONFLICT(position_id) DO UPDATE` + atomik transaction ile değiştirilmelidir; ayrıca v7 referans kesitteki `INSERT INTO positions` örneği `entry_time` ve `initial_stop` `NOT NULL` kolonlarını atladığı için Faz-1'de `EK-G.2` ile hizalanmalıdır.
+
+### O.1.2. `auth_nonces`, `paper_gate_signals` ve `fill_ledger` Kaynak-Hedef Karşılaştırması
+
+Konsolide `AK-01–AK-07` raporunda (ve diğer `23` kaynak dosyasının tamamında) **`auth_nonces`, `paper_gate_signals` ve `fill_ledger` için ham SQL `CREATE TABLE` DDL bloğu YOKTUR** (`ARFEZ_v8_0_DENETIM_ENVANTERI.md` `Bölüm 5` / `L64`: `DB DDL: MISSING`). Bu nedenle kaynakta bulunmayan fiziksel sütun uzunlukları, yabancı anahtar (`FOREIGN KEY`) kısıtları veya bileşik indeks adları uydurulmamış; kaynakta yer alan gerçek adlar, davranışsal alanlar, kısıtlar ve mevcut `v7.0` metniyle farkları aşağıda ayrıştırılmıştır:
+
+| Hedef Tablo (`v7.0`) | Kaynak AK Raporundaki Gerçek Ad & Konum | Kaynakta Ham SQL `CREATE TABLE` Var mı? | Kaynakta Tanımlı Gerçek Alan / Kısıt / İndeks / İlişki Sözleşmesi | Mevcut `v7.0` (`EK-J`/`EK-M`) ile Fark & Çelişki Değerlendirmesi | Kanonik Statü |
 |---|---|---|---|---|---|
-| **1** | `test_ak07_close_unadjusted_and_close_split_adjusted_strict_separation` | `AK-07` | `80A.4`, `EK-J.7 L9401` (`EK-L.3`/`EK-G.5`'te test yok) | `YALNIZCA ŞARTNAME KURALI VAR` | `EK-O.2`'de senaryo eklendi; kod yok (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **2** | `test_ak07_r60_and_r1d_use_split_adjusted_close_only_no_dividend_mix` | `AK-07` | `EK-J.7 L9401, L9408` (`EK-L.3`'te ayrı test yok) | `YALNIZCA ŞARTNAME KURALI VAR` | `EK-O.2`'de senaryo eklendi; kod yok (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **3** | `test_ak07_vendor_adjusted_split_does_not_false_trigger_glitch` | `AK-07` | `EK-L.3: test_provider_adjusted_4to1_split_no_false_alarm` | `FARKLI İSİMLE AYNI SENARYO` | Senaryo `EK-O.2`'de kaynak adıyla eşlendi; kod yok (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **4** | `test_ak07_unadjusted_split_caught_before_mad60` | `AK-07` | `EK-L.3: test_unadjusted_4to1_split_glitch_triggers_quarantine` | `FARKLI İSİMLE AYNI SENARYO` | Senaryo `EK-O.2`'de kaynak adıyla eşlendi; kod yok (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **5** | `test_ak07_mad60_centered_equivalence` | `AK-07` | `EK-L.3: test_centered_mad60_exact_threshold_triggers_60704`, `EK-L.1 VER-04` | `FARKLI İSİMLE AYNI SENARYO` | Formül aritmetiği `VER-04 PASS`; Python test kodu yok (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **6** | `test_ak07_units_min_obs_20_and_floor_0_005` | `AK-07` | `EK-J.7 L9409, L9411`, `EK-M ODR-08` | `YALNIZCA ŞARTNAME KURALI VAR` | `EK-O.2`'de `N<20` + `0.005` senaryosu eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **7** | `test_ak07_quarantined_bar_excluded_from_r60_and_2d_reconciliation_escalation` | `AK-07` | `EK-L.3: test_2d_quarantine_escalates_reconciliation_required` + `EK-J.7 L9412` | `AYNI KAPSAMDA FARKLI TEST` | `R_60` dışlama bileşeni `EK-O.2`'de tamamlandı (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **8** | `test_ak07_ks_latched_not_swallowed_by_single_stock_quarantine` | `AK-07` | `EK-L.3: test_ks_latched_preserves_exit_intent_as_pending_exit_manual_review` | `FARKLI İSİMLE AYNI SENARYO` | Eşlendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **9** | `test_ak04_all_trim_percentages_applied_to_q_curr_with_clearing_rule` | `AK-04` | `EK-L.3: test_q_curr_minus_sell_lt_1_forces_exit`, `test_sell_qty_zero_returns_trim_qty_zero_hold` | `AYNI KAPSAMDA FARKLI TEST` | Tüm `TRIM_25/50/75` `q_curr` bazı + clearing `EK-O.2`'de birleştirildi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **10** | `test_ak04_trim_level_vs_trim25_event_count_5d_and_r_gain_gating` | `AK-04` | `EK-L.3: test_trim_level_monotonic_0_to_3_blocks_repeat_r_gain` | `AYNI KAPSAMDA FARKLI TEST` | `trim_level` vs `count_5d` ayrık durum testi `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **11** | `test_ak04_second_trim25_by_ers_allowed_while_r_gain_blocked` | `AK-04` | `EK-J.4 L9331, L9338` | `YALNIZCA ŞARTNAME KURALI VAR` | `ERS >= 65` 2. `TRIM_25` senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **12** | `test_ak04_5d_limit_blocks_trim25_and_zprice_3_third_event` | `AK-04` | `EK-L.3: test_5d_cumulative_cap_2_events_50pct_blocks_3rd_trim25`, `test_z_price_gt_3_bypasses_1d_cooldown_but_respects_5d_cap` | `FARKLI İSİMLE AYNI SENARYO` | İki `EK-L.3` satırı kaynak testte tek birleşik senaryo olarak eşlendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **13** | `test_ak04_sum_trim25_qty_5d_ignores_trim50_75_and_unfilled_intents` | `AK-04` | `EK-J.4 L9335` (`sum_trim25_qty_5d`) | `YALNIZCA ŞARTNAME KURALI VAR` | `EK-O.2`'de senaryo eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **14** | `test_ak04_partial_fills_30_20_50_count_as_one_event_via_fill_ledger` | `AK-04` | `EK-L.3: test_fill_ledger_partial_fills_30_20_50_count_as_1_event` | `FARKLI İSİMLE AYNI SENARYO` | Eşlendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **15** | `test_ak04_duplicate_cancelled_and_busted_fill_idempotency` | `AK-04` | `EK-J.4`, `EK-O.1` (`fill_ledger` idempotency) | `YALNIZCA ŞARTNAME KURALI VAR` | `UNIQUE(fill_id)` + `0` qty iptal + `CORRECTED/BUSTED` senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **16** | `test_ak04_trim50_trim75_escalation_allowed_above_50pct_5d_and_monotonic_trim_level` | `AK-04` | `EK-L.3: test_risk_escalation_trim75_bypasses_trim25_5d_cap` | `AYNI KAPSAMDA FARKLI TEST` | `TRIM_50` + `%50+` bilinçli risk izni + monotonluk `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **17** | `test_ak04_cooldown_r_gain_uses_exact_regime_thresholds` | `AK-04` | `76.11.1`, `EK-F`, `EK-J.4` | `YALNIZCA ŞARTNAME KURALI VAR` | `3.0/2.5/2.0 R` (`TRIM_50`) ve `4.5/4.0/3.5 R` (`TRIM_75`) senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **18** | `test_ak04_exit_never_blocked_and_ks_latched_intent_vs_blocked_execution` | `AK-04` | `80A.3`, `EK-J.4 L9326, L9340` | `YALNIZCA ŞARTNAME KURALI VAR` | `EXIT_INTENT` muafiyeti vs `BLOCKED_EXECUTION_MANUAL_REQUIRED` `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **19** | `test_ak02_sat_pcr_and_wf_use_only_t0_atr_zero_lookahead` | `AK-02` | `EK-L.3: test_t0_atr14_zero_lookahead_enforced` | `AYNI KAPSAMDA FARKLI TEST` | `WF` $T_0$-ATR kilidi de dahil edilerek `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **20** | `test_ak02_t0_atr_unit_scaled_on_split_while_dividend_added_to_hold` | `AK-02` | `EK-L.3: test_split_2to1_and_dividend_sat_pcr_075` | `FARKLI İSİMLE AYNI SENARYO` | `EK-J.2` birim düzeltmesiyle tam hizalandı (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **21** | `test_ak02_atr_zero_voids_while_positive_micro_atr_uses_floor` | `AK-02` | `EK-L.3: test_atr_zero_or_nan_marks_voided_data_error` | `AYNI KAPSAMDA FARKLI TEST` | `0.002*P` mikro-ATR tabanı (`0.05 -> 0.20`) `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **22** | `test_ak02_two_separate_gates_block_paper_without_ef` | `AK-02` | `EK-L.3: test_pure_paper_marks_ef_unverified_never_1_0` | `FARKLI İSİMLE AYNI SENARYO` | Eşlendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **23** | `test_ak02_c_budget_eff_bp_units_usd_per_share` | `AK-02` | `EK-J.2` (yeni eklendi), `EK-L.1 VER-03` | `YALNIZCA ŞARTNAME KURALI VAR` | `0.0750 USD/pay` & `EF=0.8000` senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **24** | `test_ak02_pending_at_t5_finalized_at_t10_voided_at_t8_t15` | `AK-02` | `EK-J.2` (genişletildi) | `YALNIZCA ŞARTNAME KURALI VAR` | `T+5 PENDING`, `T+10 FINALIZED`, `T+8/T+15 TIMEOUT -> VOIDED` `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **25** | `test_ak02_cohort_closed_100_excludes_pending_and_blocks_below_min_sample` | `AK-02` | `EK-L.3: test_cohort_closed_100_slides_window_without_lockout` | `AYNI KAPSAMDA FARKLI TEST` | `PENDING` dışlama + `N_closed < min_sample` (`0/8`) reddi `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **26** | `test_ak02_null_thresholds_force_locked_without_using_suggested_numbers` | `AK-02` | `EK-L.3: test_null_threshold_returns_locked_false` | `FARKLI İSİMLE AYNI SENARYO` | `75/30/0.70/0.60` yasağı ile eşlendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **27** | `test_ak02_ef_data_error_ratio_uniform_across_below_and_above_min_sample` | `AK-02` | `EK-J.2` (genişletildi) | `YALNIZCA ŞARTNAME KURALI VAR` | `N_ef_total` `< min` telemetri vs `>= min` kapı kuralı `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **28** | `test_ak05_null_confirm_cycles_preserves_rev_d_without_casting_to_1` | `AK-05` | `EK-M ODR-06` (`HYSTERESIS_CONFIRM_EOD_BARS: null`) | `YALNIZCA ŞARTNAME KURALI VAR` | `REV_D_LEGACY_PENDING_OWNER_DECISION` senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **29** | `test_ak05_config_validation_allows_only_none_1_2` | `AK-05` | `EK-F`, `EK-M ODR-06` | `YALNIZCA ŞARTNAME KURALI VAR` | `{None, 1, 2}` dışı `ConfigValidationError` senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **30** | `test_ak05_hysteresis_1_vs_2_eod_nyse_calendar_early_close_1300_and_holidays` | `AK-05` | `EK-L.3: test_hysteresis_applies_downward_only_never_upward` | `AYNI KAPSAMDA FARKLI TEST` | `nyse_calendar.is_official_close` (`13:00 ET` / tatil) `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **31** | `test_ak05_intraday_ticks_never_update_hysteresis_counter` | `AK-05` | `EK-J.5 L9364` | `YALNIZCA ŞARTNAME KURALI VAR` | Gün-içi tik yalıtım senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **32** | `test_ak05_pyramiding_disabled_returns_hold_and_no_fake_fallbacks` | `AK-05` | `EK-L.3: test_pyramid_candidate_maps_to_hold_when_disabled`, `test_missing_target_or_atr_returns_wait_no_115_or_0015` | `FARKLI İSİMLE AYNI SENARYO` | İki `EK-L.3` maddesi + `50_000_000` temizliği `EK-O.2`'de eşlendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **33** | `test_ak01_approval_ttl_24h_session_5d_override_4h_shortfall_1h` | `AK-01` | `EK-L.3: test_consume_ttl_24h_and_5_nyse_session_expiry` | `AYNI KAPSAMDA FARKLI TEST` | `4s` override ve `1s` shortfall TTL'leri `EK-O.2`'de tamamlandı (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **34** | `test_ak01_hsm_ed25519_capability_verified_required` | `AK-01` | `EK-J.1 L9253`, `EK-M ODR-01` | `YALNIZCA ŞARTNAME KURALI VAR` | `HSM_ED25519_CAPABILITY_VERIFIED == false -> DENY` `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **35** | `test_ak01_1of3_revoke_signed_audit_anti_flapping_and_2of3_reauth` | `AK-01` | `EK-L.3: test_emergency_revoke_1of3_immediately_stops_live`, `test_false_revoke_dispute_2in7d_suspends_member_by_2of3` | `AYNI KAPSAMDA FARKLI TEST` | İmzalı `reason_code` audit + `2/3` yeniden yetkilendirme `EK-O.2`'de tamamlandı (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **36** | `test_ak01_key_lost_custodian_present_requires_pop_plus_2_oob_and_2of2` | `AK-01` | `EK-J.1 L9253` (genişletildi) | `YALNIZCA ŞARTNAME KURALI VAR` | `REVOKED_LOST` + `PoP` + `2` OOB + `2/2` senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **37** | `test_ak01_custodian_temp_unavailable_fail_closed_no_forced_transfer` | `AK-01` | `EK-J.1 L9253` (genişletildi) | `YALNIZCA ŞARTNAME KURALI VAR` | Geçici ulaşılamama `fail-closed` senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **38** | `test_ak01_role_transfer_without_old_pop_and_owner_succession_lock` | `AK-01` | `EK-J.1 L9253` (genişletildi) | `YALNIZCA ŞARTNAME KURALI VAR` | `REVOKED_DEPARTED` + `EMERGENCY_OWNER_SUCCESSION_LOCK` `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **39** | `test_ak01_key_compromised_latches_and_invalidates_active_nonces` | `AK-01` | `EK-J.1 L9253`, `EK-L.3: test_replay_nonce_blocked_atomically` | `AYNI KAPSAMDA FARKLI TEST` | `COMPROMISED -> LATCHED` + tüm eski nonce geçersizleştirme `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
-| **40** | `test_ak01_all_8_feature_flags_and_live_execution_always_false` | `AK-01` | `Yönetici Özeti`, `EK-F`, `EK-G.5` (`test_asymmetric_tpsl_disabled_...` kısmi) | `YALNIZCA ŞARTNAME KURALI VAR` | `8/8` güvenlik kilidi + `4/4` çekirdek bayrak doğrulama senaryosu `EK-O.2`'de eklendi (`SPECIFIED_NOT_IMPLEMENTED`) |
+| **`auth_nonces`** *(AK-01)* | **`used_nonces`** (`AK L439`; tarihsel `CLOUDE L40`, `GOOGLE L46`) | **YOK** (`KAYNAKTA_DDL_YOK`) | `UUIDv4 nonce`, `UNIQUE(nonce)` / tekil indeks, tüketimin oturum kaydıyla aynı atomik transaction'da yapılması, `issued_at <= now <= expires_at`, `KEY_COMPROMISED` hâlinde eski aktif/tüketilmemiş nonce'ların geçersizleştirilmesi (`AK L474`), tekrarda `REPLAY_NONCE_DETECTED` / `SECURITY_REPLAY_ATTEMPT`. | **Ad & Detay Farkı:** Kaynak tablo adını **`used_nonces`** olarak anar (`auth_nonces` adı `v7.0` `EK-J.1` ve `EK-M.2` sentezidir). `(nonce PK, scope, consumed_at_utc, expires_at_utc)` dörtlü özeti ve `INSERT ... ON CONFLICT DO NOTHING` / `BEGIN IMMEDIATE` önerisi kavramsal düzeydedir; fiziksel SQL sütun genişlikleri/FK'lar kaynakta yoktur. | **`KAYNAKTA_DDL_YOK` (`SPECIFIED_CONCEPTUALLY_NOT_DDL`, Faz-1 `AK-08` DDL teslimatı)** |
+| **`paper_gate_signals`** *(AK-02)* | **`PaperSignalStore`** (`AK L259, L337`; tarihsel `ZAI L426`) | **YOK** (`KAYNAKTA_DDL_YOK`) | Kalıcı SQLite/PostgreSQL append-only depo; yalnızca `TRIM_25/50/75` ve `EXIT` aksiyon sinyalleri; `signal_id` benzersizliği; `T_0` `P_exec` & `ATR_{14,T_0}` kilidi; `status ∈ {PENDING, FINALIZED, VOIDED_DATA_ERROR, CANCELLED_DUPLICATE}`; `WF_i` (`T+5` ara kayıt), `SAT_PCR_i`, `DI_i`, `RA_i`, `Q_signal,i`; `COHORT_CLOSED_100`; `execution_mode`, `ef_eligible`, `EF_i`, `ef_status`, `P_ref`, `Spread_usd`, `commission_usd`, `fill_price`. | **Ad & Kapsam Farkı:** Kaynak **`PaperSignalStore`** depo sınıfı adını kullanır (`paper_gate_signals` tablo adı `v7.0` `EK-J.2` sentezidir). `EK-J.2` özeti tüm davranışsal alanları kavramsal olarak kapsar; fiziksel `CREATE TABLE` SQL sütun tipleri/indeksleri kaynakta tanımlı değildir. | **`KAYNAKTA_DDL_YOK` (`SPECIFIED_CONCEPTUALLY_NOT_DDL`, Faz-1 `AK-08` / `AK-09` DDL teslimatı)** |
+| **`fill_ledger`** *(AK-04)* | **`fill_ledger`** (`AK L169–180, L201, L228–230`) | **YOK** (`KAYNAKTA_DDL_YOK`) | `UNIQUE(fill_id)` idempotency; `order_intent_id` (her `TRIM_25` kararı için tekil); `action` (`"TRIM_25"`, `"TRIM_50"`, `"TRIM_75"`, `"EXIT"`); `eval_nyse_date` (`[W_start_date, d]` penceresi); `net_filled_qty` (`PARTIAL`, `FILLED`, `CANCELLED` `0` qty, `CORRECTED`/`BUSTED` atomik güncelleme & yeniden toplam); sorgular: `COUNT(DISTINCT order_intent_id)` ve `SUM(net_filled_qty)` (`net_filled_qty > 0`); gerçekleşmemiş `INTENT`'lerin dışlanması. | **Sözleşme vs DDL Farkı:** Tablo adı birebir aynıdır (`fill_ledger`), ancak kaynakta yalnızca sorgu, idempotency ve olay yaşam döngüsü kuralları yazılmıştır (`CREATE TABLE` SQL sütun tipleri/FK'lar yoktur). | **`KAYNAKTA_DDL_YOK` (`QUERY_AND_IDEMPOTENCY_CONTRACT_ONLY`, Faz-1 `AK-08` DDL teslimatı)** |
 
-### O.2.1. Eşleşmeyen / Eksik Kalan Test Senaryolarının Teknik Tanımları (`SPECIFIED_NOT_IMPLEMENTED`)
-- **`AK-07` (`#1, #2, #6, #7` ek kapsamları):** `close_unadjusted` vs `close_split_adjusted` ayrımı (`#1`: `close_unadjusted` asla `r_1d`/`R_60` hesabına giremez); nakit temettü düşülmeme kontrolü (`#2`: `div_cash` ex-date gününde `r_1d` ve `R_60` yalnızca `close_split_adjusted` oranıyla ölçülür); `len(R_60) < 20` iken `z_mad60` devreden çıkıp yalnızca `|r_1d| >= 0.35` çalışması ve `MAD_60 = 0` iken `ROBUST_SIGMA_FLOOR = 0.005` kullanılması (`#6`); karantinaya alınan barın sonraki günlerde `R_60` penceresine sokulmaması ve `2` NYSE günü çözülemeyince `RECONCILIATION_REQUIRED` üretmesi (`#7`).
-- **`AK-04` (`#9, #10, #11, #13, #15, #16, #17, #18` ek kapsamları):** `TRIM_25/50/75` oranlarının `q_curr` üzerine `floor(q_curr * fraction)` uygulanması ve `(q_curr - sell_qty) < 1 -> EXIT`, `sell_qty == 0 -> HOLD (TRIM_QTY_ZERO_HOLD)` (`#9`); `pos.trim_level` monotonluğu ile `trim_25_event_count_5d`'nin ayrı tutulup `trim_level == 1` iken `R_gain` tabanlı `TRIM_25`'in bloklanması (`#10`), buna karşın `ERS >= regime.trim_score` (`65`) iken `count_5d < 2` ve `<= %50` sağlanıyorsa 2. `TRIM_25`'e izin verilmesi (`#11`); `sum_trim25_qty_5d` hesabının `TRIM_50/75` ve gerçekleşmemiş `INTENT`'leri yok sayması (`#13`); yinelenen `fill_id -> NO-OP`, `0` dolumlu iptal -> `0` olay/adet, `CORRECTED/BUSTED -> net_filled_qty` ve olay sayısının atomik yeniden hesaplanması (`#15`); `TRIM_50` (`trim_level < 2`) ve `TRIM_75` (`trim_level < 3`) eskalasyonlarının 5g `%50` sınırını aşabilmesi ve rejim bazlı `R_gain` bypass eşiklerinin (`3.0/2.5/2.0 R` ve `4.5/4.0/3.5 R`) birebir uygulanması (`#16, #17`); `EXIT_INTENT`'in asla engellenmemesi ve `Kill Switch == LATCHED` iken `BLOCKED_EXECUTION_MANUAL_REQUIRED` döndürülmesi (`#18`).
-- **`AK-02` (`#19, #21, #23, #24, #25, #27` ek kapsamları):** `SAT_PCR_i` ($T+10$) yanında `WF_i` ($T+5$) hesabının da yalnızca $T_0$ `ATR_{14,T_0}` kullanması (`#19`); `ATR = 0 / None -> VOIDED_DATA_ERROR`, `ATR = 0.05 > 0` için `0.002 * P_exec_unit` tabanı (`#21`); `c_budget_eff` formülünün `USD/pay` birimi ve `SLIPPAGE_BP = 0.0005` ile `$0.0750/pay -> EF = 0.8000` üretmesi (`#23`); `T+5` gelince `PENDING` kalma, `T+10` gelince `FINALIZED`, `T+8`/`T+15` gecikmede `VOIDED_DATA_ERROR` (`#24`); `COHORT_CLOSED_100`'ün `PENDING`/`CANCELLED_DUPLICATE` dışlaması ve `N_closed_cohort < PAPER_MIN_CLOSED_FOR_VOID_CHECK` iken `0` hatada dahi reddetmesi (`#25`); `ef_data_error_ratio` formülünün `< min` iken telemetri, `>= min` iken kapı kilidi (`> 0.05 -> EF_DATA_INTEGRITY_FAILED`) olarak tekdüze çalışması (`#27`).
-- **`AK-05` (`#28, #29, #30, #31` ek kapsamları):** `HYSTERESIS_DEESCALATE_CONFIRM_CYCLES: null` iken `1`'e cast edilmeden `REV_D_LEGACY_PENDING_OWNER_DECISION` çalıştırılması (`#28`); `validate_config()`'in `{None, 1, 2}` dışında `ConfigValidationError` fırlatması (`#29`); `nyse_calendar.is_official_close` (`13:00 ET` erken kapanış, tatiller hariç) ve `1` vs `2` EOD bar farkı (`#30`); gün içi tiklerin sayacı değiştirmemesi (`#31`).
-- **`AK-01` (`#33, #34, #35, #36, #37, #38, #39, #40` ek kapsamları):** Tüm 4 TTL (`24s / 5 NYSE seansı / 4s / 1s`) süre bitimi testleri (`#33`); `HSM_ED25519_CAPABILITY_VERIFIED == false` iken `DENY` (`#34`); `1/3` imzalı `revoke_reason_code` audit kaydı + `7g >= 2` dispute + taze `2/3` & `24s` yeniden yetkilendirme (`#35`); `KEY_LOST_CUSTODIAN_PRESENT` (`REVOKED_LOST` + `PoP` + `2` OOB + `2/2`, `#36`); `CUSTODIAN_TEMP_UNAVAILABLE` (`fail-closed`, zorla devir yok, `#37`); `ROLE_TRANSFER_OR_SUCCESSION` (`REVOKED_DEPARTED`, eski `PoP` yok) ve `OWNER_UNAVAILABLE_OR_DEPARTED` (`EMERGENCY_OWNER_SUCCESSION_LOCK`, `#38`); `KEY_COMPROMISED` (`Kill Switch LATCHED` + tüm aktif/tüketilmemiş nonce iptali, `#39`); `8/8` güvenlik kilidinin `false/true` ve `LIVE_EXECUTION_ALLOWED: false` olarak sabitlenmesi (`#40`).
+### O.1.3. Üç Kritik Veri Yapısı ve Eşzamanlılık/İşlem Bütünlüğü Sözleşmeleri (Kaynak Tabanlı Tasarım)
+
+Aşağıdaki alt maddeler, yalnızca kaynak belgelerde (`AK-01–AK-07`, `ARFEZ_v8_0_DENETIM_ENVANTERI.md`) tanımlı **zorunlu alanları, kısıtları, idempotency, kilitleme, rollback ve hata senaryolarını** kayıt altına alır; kaynakta tanımlı olmayan fiziksel SQL DDL ayrıntıları açıkça **`OWNER_DECISION_REQUIRED`** olarak ayrılır.
+
+#### A. `auth_nonces` (`used_nonces` — `AK-01`, `V8-06`) Sözleşmesi
+- **Kaynakta Tanımlı Davranışsal Alanlar ve Kısıtlar:**
+  - `nonce`: `UUIDv4` tekil değer (**`UNIQUE(nonce)`** kısıtı zorunludur; aynı `nonce` ikinci kez kabul edilmez).
+  - `issued_at_utc`, `expires_at_utc`, `consumed_at_utc`: UTC zaman damgaları (`issued_at_utc <= now_utc <= expires_at_utc`; tüketilen `APPROVAL_CONSUME_TTL_HOURS = 24`, aktif oturum `EXECUTION_SESSION_MAX_NYSE_SESSIONS = 5`, `OVERRIDE_TTL_HOURS = 4`, `SHORTFALL_RESOLVE_TTL_HOURS = 1`).
+  - `config_hash` (SHA-256 `thresholds.yaml` özeti), `release_id`, `action_scope` (ör. `LIVE_UNLOCK`, `EMERGENCY_REVOKE`, `KS_OVERRIDE`), `key_id` (`2/3` farklı `key_id` Ed25519+JCS imzacısı veya `1/3` `REVOKE_SESSION` imzacısı).
+  - *İptal/Kompromize Durumu:* `KEY_COMPROMISED` (Senaryo 6, `AK L474`) olayında ilgili `key_id`'ye bağlı **tüm aktif ve tüketilmemiş `nonce` ve onay kayıtları** atomik olarak geçersizleştirilir ve `Kill Switch = LATCHED` uygulanır.
+- **Atomiklik, Kilitleme ve Hata/Rollback Akışı:**
+  1. İmza doğrulaması (`Ed25519` RFC 8032 + `RFC 8785 JCS`), `config_hash` eşleşmesi ve zaman penceresi tek `DBAdapter` atomik transaction'ı içinde (`SQLite: BEGIN IMMEDIATE` / `PostgreSQL: conn.transaction()` + `INSERT ... ON CONFLICT (nonce) DO NOTHING RETURNING nonce` veya `SELECT ... FOR UPDATE`) çalıştırılır.
+  2. `nonce` tüketimi ile ilgili oturumun (`execution_session` / `override_grant` / `revoke_audit`) yazılması **aynı transaction** içindedir; ara adımda hata oluşursa tam **rollback** yapılır (yarım tüketilmiş `nonce` bırakılmaz).
+  3. Tekrar kullanım denemesinde transaction `DENY` döner ve `audit_trail`'e **`REPLAY_NONCE_DETECTED`** + **`SECURITY_REPLAY_ATTEMPT`** yazar.
+  4. NTP saat kayması (`clock error`), DB bağlantı/kilit hatası veya `HSM_ED25519_CAPABILITY_VERIFIED == false` durumunda **`fail-closed`** uygulanır (`DENY`, `LIVE = false`).
+- **Kaynakta Bulunmayan Fiziksel DDL (`OWNER_DECISION_REQUIRED`):** PostgreSQL `UUID` vs `TEXT/VARCHAR(36)` kolon tipi, `key_registry` veya `execution_sessions` tablolarına `FOREIGN KEY` kısıtları, süresi dolmuş kayıtların temizlik/arşiv indeksi (`expires_at_utc`) Faz-1 `AK-08` DDL aşamasında kararlaştırılacaktır.
+
+#### B. `paper_gate_signals` (`PaperSignalStore` — `AK-02`, `V8-18`) Sözleşmesi
+- **Kaynakta Tanımlı Davranışsal Alanlar ve Kısıtlar:**
+  - *Kapsam & Tekillik:* Kalıcı SQLite/PostgreSQL **append-only** depo; **yalnızca** `TRIM_25`, `TRIM_50`, `TRIM_75` ve `EXIT` aksiyon sinyalleri kaydedilir (`HOLD`/`WATCH` girmez). `signal_id` üzerinde benzersizlik uygulanır; aynı `signal_id` tekrarında **`CANCELLED_DUPLICATE`** atanır ve pencere sayımlarına dahil edilmez.
+  - *$T_0$ Dondurma Alanları:* `position_id`, `symbol`, `market_regime` (advers rejim sayımı için), `execution_mode ∈ {"PAPER", "SHADOW", "BROKER_CONNECTED"}`, $T_0$ karar zamanı, $P_{\text{exec}}$, $\text{ATR}_{14, T_0}$ (`available_at <= T_0` dondurulmuş; gelecek ATR yasak).
+  - *Yaşam Döngüsü Durumları:* `status ∈ {"PENDING", "FINALIZED", "VOIDED_DATA_ERROR", "CANCELLED_DUPLICATE"}`.
+    - $T_0 \le t < T+10$ aralığında `status = "PENDING"` kalır (`T+5` NYSE barı gelince `WF_i` ara sonucu yazılır ama sinyal `PENDING` kalır, `SIGNAL_QUALITY_WINDOW` ortalamasına girmez).
+    - `T+5` barı `T+8` NYSE iş gününe veya `T+10` barı `T+15` NYSE iş gününe kadar gelmezse (`TIMEOUT`) ya da `ATR_{14,T_0} <= 0 / None / NaN` ise `status = "VOIDED_DATA_ERROR"`.
+    - Hem `T+5` hem `T+10` barları `VALID` + `available_at <= eval_now` + karantinasız ve `ATR_{14,T_0} > 0` ise `status = "FINALIZED"` olur; `SAT_PCR_i`, `WF_i`, `DI_i`, `RA_i` ve `Q_signal,i` kaydedilir.
+  - *Ayrık Pencereler & EF Alanları:*
+    - `SIGNAL_QUALITY_WINDOW`: Son `<= 100` `FINALIZED` benzersiz sinyal.
+    - `COHORT_CLOSED_100`: Son `<= 100` kapanmış karar (`status ∈ {"FINALIZED", "VOIDED_DATA_ERROR"}`; `PENDING` ve `CANCELLED_DUPLICATE` dışlanır).
+    - `ef_eligible` (`status == "FINALIZED"` AND `execution_mode ∈ {"SHADOW", "BROKER_CONNECTED"}`), `P_ref`, `Spread_usd`, `commission_usd`, `fill_price`, `EF_i`, `ef_status` (`"UNOBSERVED_NO_FILL"` / `"EF_DATA_MISSING_ERROR"` / geçerli). Eksik dolum verisine sahte varsayılan yazılmaz.
+- **Atomiklik, Kilitleme ve Onay Kilidi (`null -> LOCKED`):**
+  - Sinyal kaydı ve $T+5 / T+10$ nihai durum güncellemeleri tek transaction içinde yapılır; program yeniden başlatıldığında (`restart`) kalıcı depodan tam durum okunur (in-memory `set` yasak).
+  - `EK-F` eşikleri `null` (`PAPER_MIN_CLOSED_FOR_VOID_CHECK`, `PAPER_MIN_EF_OBSERVED_SIGNALS`, `PAPER_MIN_AVG_EF`, `PAPER_MIN_LCB95_EF`) iken kapı sorgusu önerilen aday sayıları (`75/30/0.70/0.60`) fallback kullanamaz ve doğrudan `GateResult(passed=False, status="LOCKED", reason="OWNER_APPROVAL_PENDING:...")` döner.
+- **Kaynakta Bulunmayan Fiziksel DDL (`OWNER_DECISION_REQUIRED`):** Fiziksel SQL kolon genişlikleri (`NUMERIC` vs `REAL`/`DOUBLE PRECISION`), `cohort_id`/`position_id` `FOREIGN KEY` kısıtları ve pencere sorguları için bileşik indeksler (`(status, finalized_at_utc)`, `(execution_mode, ef_eligible)`) Faz-1 `AK-08`/`AK-09` DDL aşamasında belirlenecektir.
+
+#### C. `fill_ledger` & `FillProcessor` (`AK-04`, `V8-07`, `V8-11`) Sözleşmesi
+- **Kaynakta Tanımlı Davranışsal Alanlar ve Kısıtlar:**
+  - `fill_id` (**`UNIQUE(fill_id)`** — aynı broker dolumu iki kez geldiğinde `NO-OP` idempotency sağlar).
+  - `order_intent_id` (her `TRIM_25/50/75/EXIT` kararı için tekil niyet kimliği; parçalı dolumlar aynı `order_intent_id` altında birleşir), `internal_order_id` (`outbox` eşleme anahtarı — `V8-07`), `position_id`, `symbol`.
+  - `action ∈ {"TRIM_25", "TRIM_50", "TRIM_75", "EXIT"}`, `eval_nyse_date` (kayan `5` NYSE iş günü `[W_start_date, d]` pencere süzgeci), `fill_status ∈ {"PARTIAL", "FILLED", "CANCELLED", "CORRECTED", "BUSTED"}`, `net_filled_qty`, `fill_price`, `commission_usd`.
+- **İdempotency, Parçalı Dolum & `FillProcessor` Güvenlik Kontrolleri:**
+  1. *Parçalı Dolum (`30 + 20 + 50`):* Aynı `order_intent_id` altındaki 3 ayrı `fill_id` kaydı `COUNT(DISTINCT order_intent_id)` üzerinden **1** `TRIM_25` olayı ve `SUM(net_filled_qty) = 100` olarak toplanır.
+  2. *İptal / Düzeltme / Bust:* `CANCELLED` (dolumsuz, `0` qty) `0` olay/`0` adet verir (`net_filled_qty > 0` filtresi dışlar). `CORRECTED` veya `BUSTED` olayında `net_filled_qty` atomik güncellenir ve `trim_25_event_count_5d` ile `sum_trim25_qty_5d` yeniden toplanır (`0`'a inerse olay sayısı kendiliğinden düşer).
+  3. *Gerçekleşmeyen Niyetler:* `LIVE_EXECUTION_ALLOWED: false` veya `MANUAL_PORTFOLIO` iken üretilen `TRIM_*_INTENT` / `EXIT_INTENT` kayıtları `fill_ledger` dolumu oluşmadan `pos.current_quantity`, `pos.trim_level`, `trim_25_event_count_5d` veya `sum_trim25_qty_5d`'yi değiştirmez.
+  4. *`FillProcessor` Girdi & Over-Sell Korumaları (`V8-07`):* `process_fill()` kesinlikle `not isinstance(fill_qty, bool) and fill_qty > 0`, `math.isfinite(fill_price) and fill_price > 0`, `commission >= 0` doğrulamalıdır. `SELL` kolunda `pos is None` ise reddetmeli (`TypeError` çökmesi yasak) ve `new_q = cur_q - fill_qty < 0` ise negatif pozisyon yazmayıp transaction'ı **rollback** etmelidir.
+  5. *`front_run_tp_executed` Kilidi (`V8-11`):* Bu bayrak `SellEngine.evaluate()` içinde değil, yalnızca gerçek dolum (`apply_execution()` / `FillProcessor`) sonrasında `true` yapılır.
+- **Kaynakta Bulunmayan Fiziksel DDL (`OWNER_DECISION_REQUIRED`):** `positions`/`outbox` tablolarına `FOREIGN KEY` kısıtları, `net_filled_qty` tamsayı vs kesirli pay tipi (`INTEGER` vs `NUMERIC`), `CHECK (net_filled_qty >= 0)` ve kısmi indeks (`WHERE action = 'TRIM_25' AND net_filled_qty > 0`) Faz-1 `AK-08` DDL teslimatında belirlenecektir.
+
+#### D. İşlem Bütünlüğü, `OutboxWorker` (`SKIP LOCKED`), `CashLedger` & `audit_trail` (`AK-08`, `V8-05`, `V8-09`, `V8-10`, `V8-12`)
+1. **Atomik İşlem Sınırı (`DBAdapter` — `V8-12`):** `SellEngine.evaluate()` → `positions` `upsert()` → `outbox` ekleme → `apply_execution()` adımları sembol/pozisyon bazlı kilit altında tek atomik DB transaction (`SQLite: BEGIN IMMEDIATE` / `PostgreSQL: conn.transaction()` + `SELECT ... FOR UPDATE`) içinde yürütülür; `HOLD` kararında gereksiz `upsert()` yapılmaz ve herhangi bir adımda istisna oluşursa tüm yan etkiler **rollback** edilir. `DBAdapter` placeholder dönüşümü ham string `sql.replace('?', '%s')` yerine metin içi `?` karakterlerini bozmayan güvenli parametreli sorgu yapısıyla uygulanır.
+2. **`OutboxWorker` PostgreSQL Eşzamanlılığı & `DEAD_LETTER` Koruması (`V8-07`, `V8-09`):**
+   - Çoklu worker ortamında emir kuyruğu okumasında **`SELECT ... FOR UPDATE SKIP LOCKED`** kullanılır (`PostgreSQL 15+`); aynı `internal_order_id` iki worker tarafından aynı anda çekilemez.
+   - Her emir `idempotency_key = f"arfez-{decision_id}"` taşır; retry/stale öncesi `get_order_by_client_id` sorgulanır; `outbox` güncellemeleri `WHERE decision_id = ?` yerine **`WHERE internal_order_id = ?`** ile yapılır (`V8-07`).
+   - **`DEAD_LETTER` Durum Ezme Koruması (`V8-09`):** Eski v7 taslağındaki `DEAD_LETTER` geçişinde `UPDATE positions SET status = 'HOLD'` yazılması hatası yasaktır; pozisyon daha önce `ACTIVE_TRIMMED_25/50/75` idiyse eski trim durumunu kaybetmemek için **`prev_status` saklanır** (veya yalnızca geçici `PENDING_EXECUTION` bayrağı temizlenip `prev_status` geri yüklenir).
+3. **`CashLedger.resolve_shortfall()` Deadlock Koruması (`V8-05`):** `process_buy_fill` nakit açığında `cash_shortfalls(resolved=0)` kaydedip `ks_restricted='1'` ve `reconciliation_required='1'` bayraklarını kilitler (`SHORTFALL_RESOLVE_TTL_HOURS = 1`). Kalıcı kilitlenmeyi önlemek için broker nakit mutabakatını doğrulayan, RBAC/`Ed25519` imzalı **`resolve_shortfall()`** ve atomik bayrak sıfırlama (`resolved=1`, `ks_restricted='0'`, `reconciliation_required='0'`) akışı Faz-1 zorunluluğudur.
+4. **`audit_trail` Append-Only Zinciri (`V8-10`):** Her SAT döngüsü (`HOLD` dahil) `EK-F`'teki **`34` zorunlu payload alanını** ve bunların dışındaki **`2` hash-zinciri alanını** (`prev_hash`, `record_hash` — dokümanda `prev_event_hash` / `event_hash` olarak da anılır; kanonik JSON adları `prev_hash` ve `record_hash`) toplam **`36` alan** olarak `SHA-256` zinciriyle append-only yazar (`INSERT OR REPLACE` yasak); dosya tabanlı ek yazımlarda `fcntl` kilidi + atomik `Path.replace` ve kriptografik özet kıyaslamasında sabit-zamanlı `hmac.compare_digest` kullanılır.
+
+*(Sonuç: Gerçek SQL `CREATE TABLE` DDL migrasyon dosyaları `AK-08` / Faz-1 `arfez/db/migrations/` inşa aşamasında Proje Sahibi onayı ve şema incelemesiyle yazılacak; gerçek veritabanı ve Python paketleri uygulanana dek statü `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED` kalacaktır.)*
+
+#### O.1.4. Tek Kanonik Şema Sözleşmesi (`PositionState 36` / `SatDecision 31 (veya 33)` / `SatAuditEvent 34+2=36` — `P0-09`)
+
+Bu alt bölüm, `Bölüm 77A`, `80A.1`, `EK-F`, `EK-G.2`, `EK-G.3`, `EK-J.5` ve `EK-O.1` arasındaki şema uyumsuzluğunu (`PositionState` `24` vs `33` vs `36`; `SatDecision` `23` vs `30` (`77A` JSON) vs `31/33`; `SatAuditEvent` `5` vs `34+2=36`) tek referans çatısı altında belgeler:
+
+- **Kanonik Şema Sürümü:** `schema_version = "7.0"` | **Geriye Dönük Uyumluluk:** `backward_compat = "v6.2.1-REV-D"` (`eklenen alanlar nullable/varsayılan uyumlu`).
+- **Ortak Zarf Alanları (Tüm Kalıcı/Çıktı Nesnelerinde Zorunlu):** `schema_version: str = "7.0"`, `source: str`, `asof_date: date`, `available_at: datetime`, `quality_status: QualityEnum` (`VALID|DELAYED|STALE|MISSING|CONFLICT|INVALID`).
+- **Dokümantasyon (`SPECIFIED`), Yönetişim Onayı (`OWNER_DECISION_REQUIRED`) ve Uygulama (`IMPLEMENTATION_UNVERIFIED`) Ayrımı (`P0-09`):**
+  1. **`SPECIFIED` (Yalnız Teknik Tasarım Tanımı):** `EK-O.1.4` içindeki `PositionState` / `SatDecision` / `SatAuditEvent` alan listelerinin dokümantasyonda tarif edilmiş olduğunu gösterir; **Proje Sahibi / Risk Komitesi tarafından onaylandığı veya kesinleştiği anlamına GELMEZ**.
+  2. **`DRAFT / TECHNICAL_PROPOSAL — OWNER_DECISION_REQUIRED` (`80A.1` & `ODR-06`):** Şema birleştirmesi, `±3` histerezis EOD bar sayısı ve `SatDecision` içinde `active_score_band` + `last_exit_risk_score` konum seçimi sahibi onayı beklemektedir (kullanıcı adına onay verilmez).
+  3. **`PROTOTYPE_INCOMPLETE_NON_PASS` & `IMPLEMENTATION_UNVERIFIED`:** `EK-G.2` (`24` SQLite sütunu), `EK-G.3` (`23` dataclass alanı) ve `EK-G.4c` (`5` audit alanı) yalnız kısmi referans prototipidir (`12`, `8` [veya `10`] ve `31` alan eksiktir). Depoda çalışan `arfez/` Python kodu, veritabanı DDL'i veya canlı çalışma zamanı bulunmadığından dokümantasyon ↔ gerçek uygulama uyumu **`IMPLEMENTATION_UNVERIFIED`** durumundadır (`SPECIFIED` ≠ `APPROVED` ≠ `IMPLEMENTED`; `5` alanlık audit çıktısı asla `PASS` kabul edilmez).
+
+| Kanonik Nesne & Alan Grubu | Alan Sayısı | Otorite Kaynak & Eksiksiz Zorunlu Alan / Tip / Null Davranışı Sözleşmesi | Prototip Eşlemesi (`EK-G`) |
+|---|---|---|---|
+| **`PositionState`** (`schema_version = "7.0"`) | **36** taslak alan (`OWNER_DECISION_REQUIRED`) | **1–24 (`EK-G.2` çekirdeği):** `position_id (str, req)`, `symbol (str, req)`, `entry_price / avg_entry_price (float, req)`, `entry_time (datetime, req)`, `initial_quantity (int, req)`, `current_quantity (int, req)`, `initial_stop (float, req)`, `current_stop (float, req)`, `highest_high_since_entry (float, req)`, `profit_floor (float, default=0.0)`, `trim_level (int ∈ {0..3}, default=0)`, `status (StatusEnum, default="HOLD")`, `cooldown_until (Optional[datetime], null=no_cooldown)`, `realized_pnl (float, default=0.0)`, `exit_reasons_log (List[Dict], default=[])`, `front_run_tp_executed (bool, default=False)`, `liquidity_confidence_level (str, default="UNKNOWN")`, `stop_buffer_applied (float, default=0.0)`, `tp_front_run_offset (float, default=0.0)`, `effective_rr_net (Optional[float], null=inactive)`, `recommended_order_type (str, default="MKT")`, `intraday_breach_count (int, default=0)`, `asymmetric_tpsl_active (bool, default=False)`, `intraday_breach_timestamps (List[str], default=[])`.<br>**25–33 (`80A.1` ekleri):** `avg_entry_cost (float, req — net maliyet tabanı)`, `cost_basis_usd (float, req)`, `last_action_date (Optional[datetime])`, `last_collar_breach_nyse_date (Optional[date])`, `schema_version (str="7.0")`, `source (str, req)`, `asof_date (date, req)`, `available_at (datetime, req)`, `quality_status (str, req)`.<br>**34–36 (`AK-05` histerezis ekleri):** `last_exit_risk_score (Optional[float], null=uninitialized)`, `active_score_band (Optional[BandEnum], null=NONE)`, `last_trim_trigger_score (Optional[float], null=none)`. | `EK-G.2` şu an `24/36` alan üretir (`12` alan Faz-1 DB geçişinde eklenmelidir — `PROTOTYPE_INCOMPLETE_NON_PASS`). |
+| **`SatDecision`** (`schema_version = "7.0"`) | **31** kök alan *(Seçenek A: nested)* **VEYA** **33** kök alan *(Seçenek B: root)* — **`OWNER_DECISION_REQUIRED` (`ODR-06`)** | **1–23 (`EK-G.3` çekirdeği):** `symbol`, `position_id`, `action`, `sell_fraction`, `sell_quantity`, `exit_risk_score`, `subscores`, `active_weights`, `new_stop`, `profit_floor`, `chandelier_stop`, `effective_m`, `reason_codes`, `recommended_order_type`, `asymmetric_tpsl_active`, `risk_pct_applied`, `single_trade_risk_pct_preserved`, `stop_buffer_applied`, `tp_front_run_offset`, `effective_rr_net (Optional)`, `liquidity_confidence_level`, `decision_hash`, `confidence_score (Optional[float], null=kalibresiz)`.<br>**24–31 (`77A` JSON + `AK-05` ekleri):** `decision_id (str, req)`, `timestamp_utc (datetime, req)`, `market_regime (str, req)`, `r_gain (float, req)`, `invalidation_conditions (str, req)`, `next_evaluation_trigger (str, req)`, `cooldown_state (Dict, req)`, `capital_rotation_candidate (Dict, req)`.<br>**`active_score_band` & `last_exit_risk_score` Konum Seçimi (`OWNER_DECISION_REQUIRED` — çifte tanım YASAK):**<br>• *Seçenek A (Nested — `31` kök alan korunur):* `cooldown_state.active_score_band` ve `cooldown_state.last_exit_risk_score` alt alanları olarak tutulur (`root` sayısı `23 + 8 = 31`).<br>• *Seçenek B (Root — `33` kök alan):* `active_score_band` (32) ve `last_exit_risk_score` (33) doğrudan kök seviyede tutulur ve `cooldown_state` içinde tekrarlanmaz (`root` sayısı `23 + 8 + 2 = 33`). | `EK-G.3` şu an `23` alan döndürür (`Seçenek A`'da `8`, `Seçenek B`'de `10` alan Faz-1'de birleştirilir). |
+| **`SatAuditEvent`** (`schema_version = "7.0"`) | **34** zorunlu payload alanı + **2** hash-zinciri alanı = **36 toplam alan** | **1–34 (`EK-F` `audit_trail_sat.REQUIRED_FIELDS` — olay/karar yükü):** `decision_id`, `symbol`, `position_id`, `timestamp_utc`, `input_snapshot_hash`, `config_version`, `weight_set_id`, `model_version`, `execution_mode`, `calibration_mode`, `kill_switch_state`, `market_regime`, `exit_risk_score`, `confidence_score`, `sat_subscores`, `profit_floor_state`, `chandelier_exit_state`, `cooldown_state`, `reason_codes`, `final_action`, `sell_percentage`, `invalidation_conditions`, `next_evaluation_trigger`, `capital_rotation_candidate`, `asymmetric_tpsl_active`, `front_run_tp_executed`, `liquidity_confidence_level`, `stop_buffer_applied`, `tp_front_run_offset`, `effective_rr_net`, `recommended_order_type`, `intraday_breach_count`, `risk_pct_applied`, `single_trade_risk_pct_preserved`.<br>**35–36 (Append-Only SHA-256 Hash-Zinciri Zarf Alanları — `34` payload listesinin DIŞINDA, zorunlu):** `prev_hash (str, req — bir önceki kaydın SHA-256 özeti / genesis sabiti)`, `record_hash (str, req — bu kaydın canonical SHA-256 özeti)`. Hiçbir alan sessizce atlanamaz (`APPEND_ONLY`). | `EK-G.4c` yalnızca `5/36` alan yazar (`PROTOTYPE_INCOMPLETE_NON_PASS`). |
+
+**`SatAuditEvent` Kanonik JSON Yerleşim Örneği (`34` Payload Alanı + `prev_hash`, `record_hash` = `36` Alan):**
+
+```json
+{
+  "decision_id": "sat-20261202-AAPL-001",
+  "symbol": "AAPL",
+  "position_id": "pos-20261115-AAPL-001",
+  "timestamp_utc": "2026-12-02T21:00:00Z",
+  "input_snapshot_hash": "<sha256>",
+  "config_version": "7.0",
+  "weight_set_id": "SAT-W-2026-12-A",
+  "model_version": "v6.2.1-REV-D",
+  "execution_mode": "MANUAL_PORTFOLIO",
+  "calibration_mode": "CALIBRATED",
+  "kill_switch_state": "NORMAL",
+  "market_regime": "TRANSITION",
+  "exit_risk_score": 68.5,
+  "confidence_score": null,
+  "sat_subscores": {"S_trend": 78.0, "S_momentum": 72.5, "S_volume_inst": null, "S_valuation": null, "S_regime": 65.0},
+  "profit_floor_state": {"profit_floor_price": 87.42, "alpha": 0.60},
+  "chandelier_exit_state": {"chandelier_exit_long": 91.20, "effective_m": 3.0},
+  "cooldown_state": {"last_action_date": "2026-12-02", "cooldown_until": "2026-12-03", "cooldown_type": "TRIM_25"},
+  "reason_codes": ["TRIM_25_TRIGGERED"],
+  "final_action": "TRIM_25",
+  "sell_percentage": 25,
+  "invalidation_conditions": "Daily close above 98.50 with volume > 1.3x 20-day average AND RSI > 70.",
+  "next_evaluation_trigger": "Daily close OR intraday check vs active stop at 91.20.",
+  "capital_rotation_candidate": {"active": false, "suggested_destination": "T-BILL_4W"},
+  "asymmetric_tpsl_active": false,
+  "front_run_tp_executed": false,
+  "liquidity_confidence_level": "UNKNOWN",
+  "stop_buffer_applied": 0.0,
+  "tp_front_run_offset": 0.0,
+  "effective_rr_net": null,
+  "recommended_order_type": "LIMIT",
+  "intraday_breach_count": 0,
+  "risk_pct_applied": 0.01,
+  "single_trade_risk_pct_preserved": true,
+  "prev_hash": "<sha256_of_previous_SatAuditEvent_or_genesis>",
+  "record_hash": "<sha256_of_canonical_34_fields_plus_prev_hash>"
+}
+```
+
+---
+
+## O.2. Bütünleşik `40` Senaryoluk Analitik & Birim Sınav Paketi (`AK-01–AK-07` + `P0-01–P0-10`)
+
+> **Gerçek Durum ve 5 Katmanlı Doğrulama Statü Ayrımı (`SPECIFIED` / `STATIC_CHECKED` / `RUNTIME_VERIFIED` / `RUNTIME_UNVERIFIED` / `SPECIFIED_NOT_IMPLEMENTED`):**
+> 1. Bu bölüm, konsolide `AK-01–AK-07` `40` test fonksiyonunun tamamını **kaybetmeden** sıkıştırılmış çiftler (`10` örtüşen çift birleştirme) üzerinden yer açıp **`P0-01..P0-10` ve Sentez Raporu Faz-4 analitik sınav başlıklarını** aynı **`40` senaryoluk (`#1–#40`)** pakette birleştirir.
+> 2. **Durum Dağılımı:** `40/40` senaryo dokümante edilmiş (**`SPECIFIED`**), ancak gerçek `arfez/` Python paketi, MSSQL/PostgreSQL veya CI ortamı bulunmadığından **`SPECIFIED_NOT_IMPLEMENTED`** ve **`RUNTIME_UNVERIFIED`** statüsündedir (`RUNTIME_VERIFIED = 0/40`). Yalnızca `EK-L.1` `VER-01..VER-12` aritmetik ve sözdizimi kontrolleri **`STATIC_CHECKED`** düzeyindedir; çalışma zamanı testi yerine geçmez.
+
+### O.2.1. `40` Senaryoluk Konsolidasyon, Birleştirme ve İzlenebilirlik Tablosu
+
+| Yeni # | Birleşik Senaryo / Fonksiyon Adı | Kapsam (`AK` / `P0`) | Önceki Çift/Kaynak Eşlemesi & Birleştirme Gerekçesi | Test Türü | Durum |
+|---|---|---|---|---|---|
+| **#1** | `test_ak07_split_adjusted_basis_and_unadjusted_separation` | `AK-07` | Eski `#1 + #2` birleştirildi (her ikisi de `close_unadjusted` vs `close_split_adjusted` & temettüsüz baz kuralını sınar). | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#2** | `test_ak07_vendor_adjusted_vs_unadjusted_split_glitch_before_mad60` | `AK-07` | Eski `#3 + #4` birleştirildi (aynı split kapısının pozitif/negatif iki dalı). | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#3** | `test_ak07_mad60_centered_equivalence` | `AK-07` | Eski `#5` korundu (`EK-L.1 VER-04` aritmetik kanıtıyla uyumlu; kod yok). | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#4** | `test_ak07_units_min_obs_20_and_floor_0_005` | `AK-07` | Eski `#6` korundu. | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#5** | `test_ak07_quarantined_bar_excluded_from_r60_and_2d_reconciliation_escalation` | `AK-07` | Eski `#7` korundu. | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#6** | `test_ak07_ks_latched_not_swallowed_by_single_stock_quarantine` | `AK-07` | Eski `#8` korundu. | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#7** | `test_ak04_all_trim_percentages_applied_to_q_curr_with_clearing_rule` | `AK-04` | Eski `#9` korundu (`79A.4` `ceil` temizliği ile güncellendi). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#8** | `test_ak04_trim_level_vs_count5d_ers_vs_r_gain_gating` | `AK-04` | Eski `#10 + #11` birleştirildi (ikisi de `trim_level` vs `count_5d` geçiş kapısını test eder). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#9** | `test_ak04_5d_limit_blocks_trim25_and_zprice_3_third_event` | `AK-04` | Eski `#12` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#10** | `test_ak04_sum_trim25_qty_5d_ignores_trim50_75_and_unfilled_intents` | `AK-04` | Eski `#13` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#11** | `test_ak04_fill_ledger_partial_fills_and_idempotency` | `AK-04` | Eski `#14 + #15` birleştirildi (`fill_ledger` parçalı dolum + duplicate/cancelled/busted idempotency). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#12** | `test_ak04_trim50_trim75_escalation_allowed_above_50pct_5d_and_monotonic_trim_level` | `AK-04` | Eski `#16` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#13** | `test_ak04_cooldown_r_gain_uses_exact_regime_thresholds` | `AK-04` | Eski `#17` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#14** | `test_ak04_exit_never_blocked_and_ks_latched_intent_vs_blocked_execution` | `AK-04` | Eski `#18` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#15** | `test_ak02_t0_atr_zero_lookahead_and_split_dividend_scaling` | `AK-02` | Eski `#19 + #20` birleştirildi ($T_0$ ATR kilidi + `[T_0, T+10]` split/temettü ölçeklemesi). | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#16** | `test_ak02_atr_zero_voids_while_positive_micro_atr_uses_floor` | `AK-02` | Eski `#21` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#17** | `test_ak02_two_separate_gates_block_paper_without_ef` | `AK-02` | Eski `#22` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#18** | `test_ak02_c_budget_eff_bp_units_usd_per_share` | `AK-02` | Eski `#23` korundu. | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#19** | `test_ak02_cohort_lifecycle_pending_voided_and_closed_100_window` | `AK-02` | Eski `#24 + #25` birleştirildi (`PENDING/FINALIZED/VOIDED` yaşam döngüsü + `COHORT_CLOSED_100`). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#20** | `test_ak02_null_thresholds_force_locked_without_using_suggested_numbers` | `AK-02` | Eski `#26` korundu (`P0-04` `null == LOCKED` kapsayıcı). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#21** | `test_ak02_ef_data_error_ratio_uniform_across_below_and_above_min_sample` | `AK-02` | Eski `#27` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#22** | `test_ak05_hysteresis_null_config_and_validation_1_2` | `AK-05` | Eski `#28 + #29` birleştirildi (`null` REV-D koruması + `{None, 1, 2}` config validation). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#23** | `test_ak05_hysteresis_nyse_calendar_and_intraday_tick_isolation` | `AK-05` | Eski `#30 + #31` birleştirildi (`nyse_calendar.is_official_close` + gün-içi tik yalıtımı). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#24** | `test_ak05_pyramiding_disabled_returns_hold_and_no_fake_fallbacks` | `AK-05` | Eski `#32` korundu (`EK-G.4c` `CoordinatedDecision` + magic number temizliği). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#25** | `test_ak01_approval_ttls_and_hsm_ed25519_gate` | `AK-01` | Eski `#33 + #34` birleştirildi (`24s/5d/4s/1s` TTL + `HSM_ED25519_CAPABILITY_VERIFIED`). | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#26** | `test_ak01_1of3_revoke_signed_audit_anti_flapping_and_2of3_reauth` | `AK-01` | Eski `#35` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#27** | `test_ak01_custodian_key_lost_vs_temp_unavailable_policies` | `AK-01` | Eski `#36 + #37` birleştirildi (`REVOKED_LOST` vs geçici yokluk `fail-closed`). | `Otomatik / Manuel` | `RUNTIME_UNVERIFIED` |
+| **#28** | `test_ak01_role_transfer_without_old_pop_and_owner_succession_lock` | `AK-01` | Eski `#38` korundu. | `Otomatik / Manuel` | `RUNTIME_UNVERIFIED` |
+| **#29** | `test_ak01_key_compromised_latches_and_invalidates_active_nonces` | `AK-01` | Eski `#39` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#30** | `test_ak01_all_8_feature_flags_and_live_execution_always_false` | `AK-01` | Eski `#40` korundu. | `Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#31** | `test_p0_01_43pct_directional_subfactors_deterministic_and_optional_renorm` | `P0-01` | **YENİ:** `%43` makro/cross-asset/sektör/haber/analist/options tekrarlanabilirlik sınavı. | `Analitik / Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#32** | `test_p0_02_slippage_5bp_linear_scaling_and_single_round_trip_deduction` | `P0-02` | **YENİ:** `$10/$100/$200` `0.0005*P` doğrusal ölçekleme ve tek round-trip kesintisi. | `Analitik / Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#33** | `test_p0_03_class_probability_requires_bullish_argmax_for_buy` | `P0-03` | **YENİ:** `BEARISH/NEUTRAL` yüksek olasılıkta `BUY_CANDIDATE` üretmeme doğruluk matrisi. | `Analitik / Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#34** | `test_p0_06_sector_valuation_bank_insurer_reit_vs_negative_eps_runway` | `P0-06` | **YENİ:** Banka/Sigorta/GYO adaptörleri + Negatif EPS/FCF nakit pisti, borç, seyrelme. | `Analitik` | `RUNTIME_UNVERIFIED` |
+| **#35** | `test_p0_06_full_ev_equity_bridge_negative_ev_and_wacc_terminal_guard` | `P0-06` | **YENİ:** Tam `EV→Equity` köprüsü, negatif EV koruması ve `g >= WACC` reddi. | `Analitik / Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#36** | `test_p0_07_producer_blind_verifier_source_conflict_and_fake_url_lock` | `P0-07` | **YENİ:** Kör doğrulayıcı kaynak çatışması (`SOURCE_CONFLICT`) ve sahte URL/kanıt reddi. | `Analitik / Manuel` | `RUNTIME_UNVERIFIED` |
+| **#37** | `test_p0_08_stop_phases_ratchet_monotonic_and_gap_through_execution` | `P0-08` | **YENİ:** İlk stop vs monoton ratchet vs stop altında açılış (`Open < Stop_active`) gerçekleşmesi. | `Analitik / Otomatik` | `RUNTIME_UNVERIFIED` |
+| **#38** | `test_p0_05_09_action_priority_exit_over_zprice_and_36_31_34_schema_parity` | `P0-05 / P0-09` | **YENİ:** `ERS=95 + z_price=2.6 → EXIT`, `confidence_score=None` ve `36/31/34` şema uyumu. | `Otomatik / Analitik` | `RUNTIME_UNVERIFIED` |
+| **#39** | `test_p0_10_statistical_oos_sharpe_tstat_ci_neff_compatibility` | `P0-10` | **YENİ:** `12m OOS` (`N_eff`) altında `Sharpe / t-stat / CI` uyumluluk ve `ODR-11` sınavı. | `Analitik` | `RUNTIME_UNVERIFIED` |
+| **#40** | `test_p1_crisis_correlation_spike_pit_leakage_missing_adv_and_al_sat_conflict` | `P1 / Faz 4` | **YENİ:** Kriz korelasyon artışı, geçmişe sızan PIT bilanço, eksik ADV ve çelişkili AL/SAT sinyali. | `Analitik / Otomatik` | `RUNTIME_UNVERIFIED` |
+
+*(Not: `EK-L.2` ve `81A.2`'de kayıtlı `test_min_edge_safety_margin_asymmetric` (`V8-16`) ile `EK-J.6` (`AK-06`) `$5` altı/NWR/EDGAR kontrolleri Faz-1 CI havuzunun ek test kapıları olarak korunur.)*
+
+### O.2.2. Tüm `40` Senaryo İçin Tam Teknik ve Analitik Sınav Spesifikasyonu (`#1–#40`, `RUNTIME_UNVERIFIED`)
+
+Her senaryo şu 9 zorunlu alanı taşır: *(1) Test edilen kural, (2) Girdi, (3) Beklenen çıktı / doğru davranış, (4) Başarısızlık koşulu / yasak davranış, (5) İlgili bölüm, (6) Bağımlı modül veya veri, (7) Kabul kriteri, (8) Test türü (`Otomatik / Analitik / Manuel`), (9) Yürütme durumu (`RUNTIME_UNVERIFIED`)*.
+
+#### `AK-07` — `Data Sanity Guard` Senaryoları (`#1–#6`)
+
+1. **`#1` — `test_ak07_split_adjusted_basis_and_unadjusted_separation`**
+   - **Test edilen kural:** `close_unadjusted` ile `close_split_adjusted` ayrımı ve `r_1d` / `R_60`'ın yalnız `SPLIT_ADJUSTED_CLOSE` üzerinden (temettü düzeltmesi karıştırılmadan) hesaplanması.
+   - **Girdi:** `4:1` split günü `close_unadjusted = [100.0, 25.0]`, `close_split_adjusted = [25.0, 25.25]`, ek `$2.00` nakit temettü.
+   - **Beklenen çıktı:** `r_1d = (25.25 / 25.0) - 1 = +0.01`; `close_unadjusted` veya temettü farkı `r_1d`/`R_60` içine sokulmaz, sahte anomali üretilmez.
+   - **Başarısızlık koşulu:** `-0.75` ham split düşüşünün anomali sayılması veya `total_return_adjusted` serisinin `MAD_60` ile karıştırılması.
+   - **İlgili bölüm:** `80A.4`, `EK-F`, `EK-J.7`, `EK-O.3 (F-01)`.
+   - **Bağımlı modül/veri:** `DataSanityGuard`, OHLCV şeması (`close_unadjusted`, `close_split_adjusted`).
+   - **Kabul kriteri:** `r_1d == 0.01` ve `quarantine is False`.
+   - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+2. **`#2` — `test_ak07_vendor_adjusted_vs_unadjusted_split_glitch_before_mad60`**
+   - **Test edilen kural:** Sağlayıcının düzelttiği splitte (`ratio ≈ 1/S` yalnız `close_unadjusted`'da) sahte alarm verilmemesi; buna karşılık düzeltilmemiş split glitch'inin (`close_split_adjusted` oranı ≈ `1/S`) `MAD_60` öncesi yakalanması.
+   - **Girdi:** (a) Sağlayıcı düzeltmeli `4:1` split (`unadj=0.25`, `adj=1.01`); (b) bozuk/düzeltilmemiş `4:1` split (`adj: 100 -> 25.2`, `corporate_actions=[4:1]`, `tol=0.05`).
+   - **Beklenen çıktı:** (a) Normal devam (`NO_GLITCH`); (b) `SPLIT_GLITCH_DETECTED → DATA_SANITY_QUARANTINE → HOLD` (Stop/Hard-Stop tetiklenmez).
+   - **Başarısızlık koşulu:** Sağlayıcı düzeltmeli splitte karantina açılması veya bozuk split serisiyle `EXIT` üretilmesi.
+   - **İlgili bölüm:** `80A.4`, `EK-J.7`.
+   - **Bağımlı modül/veri:** `DataSanityGuard`, `corporate_actions`.
+   - **Kabul kriteri:** (a) `status == "VALID"`, (b) `reason == "SPLIT_GLITCH_DETECTED"` & `action == "HOLD"`.
+   - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+3. **`#3` — `test_ak07_mad60_centered_equivalence`**
+   - **Test edilen kural:** Merkezlenmiş `MAD_60` üçlü eşik eşdeğerliği (`F-02..F-05`).
+   - **Girdi:** `mu_med_60 = 0.0020`, `MAD_60 = 0.0080`, `k_sigma = 6.0`, `r_1d = -0.0700`.
+   - **Beklenen çıktı:** `robust_sigma = 0.0118608`, mutlak sapma `0.072000 >= 0.0711648`, `z_mad60 = 6.0704 >= 6.0` → anomali eşiği tetiklenir (`VER-04`).
+   - **Başarısızlık koşulu:** Merkezleme çıkarılmadan (`|r_1d|` ile) ölçüm yapılması veya `1.4826` sabitinin unutulması.
+   - **İlgili bölüm:** `EK-J.7`, `EK-L.1 VER-04`, `EK-O.3 (F-02..F-05)`.
+   - **Bağımlı modül/veri:** `DataSanityGuard`.
+   - **Kabul kriteri:** `z_mad60 == 6.0704` (±`1e-4`).
+   - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+4. **`#4` — `test_ak07_units_min_obs_20_and_floor_0_005`**
+   - **Test edilen kural:** `len(R_60) < 20` iken istatistiksel z-kapısının devre dışı kalıp yalnız sabit `%` kapısına düşmesi ve `robust_sigma >= 0.005` tabanı.
+   - **Girdi:** (a) `len(R_60) = 19`, `r_1d = 0.06` vs `0.36`; (b) `len(R_60) = 60`, `MAD_60 = 0.001` (`1.4826*0.001 = 0.00148 < 0.005`), `r_1d = -0.025`.
+   - **Beklenen çıktı:** (a) `0.06` normal, `0.36` `%` kapısından karantina; (b) taban `0.005` kullanıldığı için `|-0.025|/0.005 = 5.0 < 6.0` → karantina yok.
+   - **Başarısızlık koşulu:** Az gözlemle sıfıra bölme veya düşük oynaklıkta sahte karantina.
+   - **İlgili bölüm:** `80A.4`, `EK-F`, `EK-M ODR-08`.
+   - **Bağımlı modül/veri:** `DataSanityGuard`.
+   - **Kabul kriteri:** Her iki alt durumun beklenen kararına tam uyum.
+   - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+5. **`#5` — `test_ak07_quarantined_bar_excluded_from_r60_and_2d_reconciliation_escalation`**
+   - **Test edilen kural:** Karantinaya alınan barın sonraki `R_60` penceresine sızmaması ve 2 iş günü süren karantinada `RECONCILIATION_REQUIRED` eskalasyonu.
+   - **Girdi:** Gün `t` karantina (`QUARANTINED`), gün `t+1` ile `t+2` boyunca bozuk veri devam eder.
+   - **Beklenen çıktı:** Karantinalı bar `R_60`'tan dışlanır; `2` gün dolunca `RECONCILIATION_REQUIRED` üretilir.
+   - **Başarısızlık koşulu:** Bozuk barın `MAD_60` tabanını şişirmesi veya karantinanın süresiz sessiz kalması.
+   - **İlgili bölüm:** `80A.4`, `EK-J.7`.
+   - **Bağımlı modül/veri:** `DataSanityGuard`, `PortfolioStateStore`.
+   - **Kabul kriteri:** `status == "RECONCILIATION_REQUIRED"` ve temiz `R_60`.
+   - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+6. **`#6` — `test_ak07_ks_latched_not_swallowed_by_single_stock_quarantine`**
+   - **Test edilen kural:** Tek hissede veri karantinası varken portföy geneli `KillSwitch == LATCHED` sinyalinin yutulmaması; ancak bozuk fiyatla otomatik canlı emir gönderilmemesi (`PENDING_EXIT` + `MANUAL_EXEC_REVIEW`).
+   - **Girdi:** Sembol `DATA_SANITY_QUARANTINED`, `KillSwitch = LATCHED`, `LIVE_EXECUTION_ALLOWED = false`.
+   - **Beklenen çıktı:** `EXIT_INTENT` korunur (`PENDING_EXIT`), otomatik emir çıkmaz (`MANUAL_EXEC_REVIEW`).
+   - **Başarısızlık koşulu:** `KillSwitch == LATCHED` olayının tek hisse `HOLD` kararıyla bastırılması.
+   - **İlgili bölüm:** `77A`, `80.4`, `80A.4`, `EK-J.7`.
+   - **Bağımlı modül/veri:** `SellEngine`, `KillSwitch`.
+   - **Kabul kriteri:** `intent == "EXIT_INTENT"` ve `auto_order_sent is False`.
+   - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+#### `AK-04` — `TRIM`, `fill_ledger` & Cooldown Senaryoları (`#7–#14`)
+
+7. **`#7` — `test_ak04_all_trim_percentages_applied_to_q_curr_with_clearing_rule`**
+   - **Test edilen kural:** `TRIM_25/50/75` satış adedinin kalan `q_curr` üzerinden `floor` hesaplanması (`79A.4`), `q_curr - sell < 1` iken `EXIT` (`clearing rule`, `ceil` yok) ve `sell == 0` iken `HOLD`.
+   - **Girdi:** `q_curr = 75` + `TRIM_25`; `q_curr = 1` + `TRIM_75` (`sell=0`); `q_curr = 2` + `TRIM_75` (`sell=1`, kalan=1).
+   - **Beklenen çıktı:** Sırasıyla `sell=18`, `HOLD(TRIM_QTY_ZERO_HOLD)`, ve `q_curr - sell < 1` sınırında `EXIT`.
+   - **Başarısızlık koşulu:** `q_initial` kullanılması veya `ceil(Q_remaining)` ile `1` adedin sıfırlanması/uzatılması.
+   - **İlgili bölüm:** `79A.4`, `EK-F`, `EK-O.3 (F-06)`.
+   - **Bağımlı modül/veri:** `SellEngine`, `PositionState`.
+   - **Kabul kriteri:** Doğru adet ve `clearing` çıkışı.
+   - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+8. **`#8` — `test_ak04_trim_level_vs_count5d_ers_vs_r_gain_gating`**
+   - **Test edilen kural:** `trim_level == 1` iken tekrar `R_gain` tabanlı `TRIM_25` engellenmesi (`R_gain` monotonluğu) fakat `ERS >= 65` ile 2. `TRIM_25`'in (`5g <= 2` dahilinde) serbest kalması.
+   - **Girdi:** `trim_level = 1`, `trim_25_event_count_5d = 1`, `sum_trim25_qty_5d/Q_win = 0.25`: (a) `R_gain = 1.6`, `ERS = 40`; (b) `R_gain = 1.6`, `ERS = 68`.
+   - **Beklenen çıktı:** (a) `HOLD` (`trim_level` engeli); (b) `TRIM_25` (`count_5d -> 2`, `trim_level = 1` kalır).
+   - **Başarısızlık koşulu:** `ERS >= 65` çıkışının `trim_level == 1` tarafından haksız bloke edilmesi veya `R_gain` ile sonsuz `TRIM_25` döngüsü.
+   - **İlgili bölüm:** `76.11.4`, `EK-J.4`.
+   - **Bağımlı modül/veri:** `SellEngine`, `PositionState`.
+   - **Kabul kriteri:** (a) `HOLD`, (b) `TRIM_25`.
+   - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+9. **`#9` — `test_ak04_5d_limit_blocks_trim25_and_zprice_3_third_event`**
+   - **Test edilen kural:** 5 iş günü kayan pencerede `2` olay veya `%50 Q_win` tavanı dolunca 3. `TRIM_25`'in ve `Z_price > 3.0` istisnasının da bloklanması.
+   - **Girdi:** `trim_25_event_count_5d = 2`, yeni `ERS = 70` ve `Z_price = 3.4` sinyalleri.
+   - **Beklenen çıktı:** `HOLD("TRIM_25_5D_CAP_REACHED")`.
+   - **Başarısızlık koşulu:** `Z_price > 3.0` ile 5 günde %50 üzerinde tekrarlı satış yapılması.
+   - **İlgili bölüm:** `EK-J.4`, `EK-M ODR-04`.
+   - **Bağımlı modül/veri:** `SellEngine`, `fill_ledger`.
+   - **Kabul kriteri:** `action == "HOLD"`.
+   - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+10. **`#10` — `test_ak04_sum_trim25_qty_5d_ignores_trim50_75_and_unfilled_intents`**
+    - **Test edilen kural:** `sum_trim25_qty_5d` toplamının yalnız gerçekleşmiş `TRIM_25` dolumlarını sayıp `TRIM_50/75` ve dolmamış niyetleri hariç tutması (`F-08`).
+    - **Girdi:** `TRIM_25` dolumu `25`, iptal edilmiş `TRIM_25` niyeti `18`, gerçekleşmiş `TRIM_50` dolumu `37`.
+    - **Beklenen çıktı:** `sum_trim25_qty_5d == 25`, `trim_25_event_count_5d == 1`.
+    - **Başarısızlık koşulu:** İptal niyetlerin veya `TRIM_50`'nin `TRIM_25` tavanına katılması.
+    - **İlgili bölüm:** `EK-J.4`, `EK-O.3 (F-07, F-08)`.
+    - **Bağımlı modül/veri:** `fill_ledger`.
+    - **Kabul kriteri:** `sum_trim25_qty_5d == 25`.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+11. **`#11` — `test_ak04_fill_ledger_partial_fills_and_idempotency`**
+    - **Test edilen kural:** `fill_ledger` üzerinde `30 + 20 + 50` kısmi dolumların `1` benzersiz olay sayılması, yinelenen `fill_id` (`UNIQUE`), `0`-dolumlu iptal ve `BUSTED` düzeltme idempotency'si.
+    - **Girdi:** Aynı `order_intent_id="ord-001"` için `30, 20, 50` dolumları; yinelenen `fill_id`; `0` qty `CANCELLED`; `BUSTED` olayı.
+    - **Beklenen çıktı:** Parçalı `3` dolumda `event_count == 1`, `sum == 100`; tekrarda `NO-OP`; `BUSTED` sonrası atomik geri alım (`event_count = 0`).
+    - **Başarısızlık koşulu:** Parçalı dolumun `3` hak tüketmesi veya yinelenen dolumun iki kez düşülmesi.
+    - **İlgili bölüm:** `EK-J.4`, `EK-O.1 (C. fill_ledger)`.
+    - **Bağımlı modül/veri:** `fill_ledger`, `FillProcessor`.
+    - **Kabul kriteri:** `COUNT(DISTINCT order_intent_id) == 1` ve tüm idempotency alt testlerinde bakiye tutarlılığı.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+12. **`#12` — `test_ak04_trim50_trim75_escalation_allowed_above_50pct_5d_and_monotonic_trim_level`**
+    - **Test edilen kural:** Yüksek riskte `TRIM_50`/`TRIM_75`'in 5g `%50` tavanından muaf olması ve `trim_level == 3` sonrası yeni `TRIM` açılmaması.
+    - **Girdi:** 2 adet `TRIM_25` sonrası `q_curr = 57`, `ERS = 88` (`Gün 4`), `ERS = 89` (`Gün 5a`), `ERS = 93` (`Gün 5b`).
+    - **Beklenen çıktı:** `TRIM_75 (42)` [`%85` toplam azalma izinli], ardından `trim_level == 3` için `HOLD`, sonra `ERS = 93` ile `EXIT_INTENT (15)`.
+    - **Başarısızlık koşulu:** Risk eskalasyonunun 5g tavanına takılması.
+    - **İlgili bölüm:** `76.11.4`, `80A.3`, `EK-J.4`.
+    - **Bağımlı modül/veri:** `SellEngine`, `PositionState`.
+    - **Kabul kriteri:** Sırasıyla `TRIM_75`, `HOLD`, `EXIT_INTENT`.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+13. **`#13` — `test_ak04_cooldown_r_gain_uses_exact_regime_thresholds`**
+    - **Test edilen kural:** Rejim tablosundaki kesin `R_gain` cooldown baypas eşikleri (`RISK_ON: 3.0/4.5`, `CRISIS_STRESS: 2.0/3.5`).
+    - **Girdi:** Aktif cooldown'da `RISK_ON` (`R_gain = 2.6` vs `3.1`) ve `CRISIS_STRESS` (`R_gain = 2.1`, `3.6`).
+    - **Beklenen çıktı:** `RISK_ON`: `2.6→HOLD`, `3.1→TRIM_50`; `CRISIS_STRESS`: `2.1→TRIM_50`, `3.6→TRIM_75`.
+    - **Başarısızlık koşulu:** Rejim parametreleri yerine sabit tek eşik kullanılması.
+    - **İlgili bölüm:** `76.11.1`, `EK-F`, `EK-J.4`.
+    - **Bağımlı modül/veri:** `SellEngine`, `EK-F regime_params`.
+    - **Kabul kriteri:** Rejim sınırlarında tam eşik geçişi.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+14. **`#14` — `test_ak04_exit_never_blocked_and_ks_latched_intent_vs_blocked_execution`**
+    - **Test edilen kural:** `EXIT_INTENT`'in (`ERS >= 92`, `R_gain >= exit`, `LATCHED`) cooldown/`5g` limiti tarafından asla bloke edilmemesi, ancak `LIVE_EXECUTION_ALLOWED: false` iken otomatik emir gönderilmemesi.
+    - **Girdi:** Cooldown & `5g` limiti dolu iken `ERS = 93` ve `KillSwitch == LATCHED`.
+    - **Beklenen çıktı:** `intent == "EXIT_INTENT"`, `auto_order_sent is False` (`MANUAL_REQUIRED`).
+    - **Başarısızlık koşulu:** `EXIT_INTENT`'in `HOLD`'a düşmesi veya otomatik canlı emir gönderilmesi.
+    - **İlgili bölüm:** `77A`, `80A.3`, `EK-G.3`.
+    - **Bağımlı modül/veri:** `SellEngine`, `KillSwitch`, `OutboxWorker`.
+    - **Kabul kriteri:** `intent == "EXIT_INTENT"` ve `auto_order_sent is False`.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+#### `AK-02` — `PaperTradingGate` Senaryoları (`#15–#21`)
+
+15. **`#15` — `test_ak02_t0_atr_zero_lookahead_and_split_dividend_scaling`**
+    - **Test edilen kural:** `SAT_PCR_i` ve `WF_i` hesaplarında yalnız $T_0$ anında bilinen $\text{ATR}_{14, T_0}$ kullanımı (sıfır look-ahead) ve `2:1` split + `$2.00` temettüde birim eşitleme (`F-09, F-11..F-14`).
+    - **Girdi:** $T_0$: `P_exec=200`, `ATR_{14,T0}=4.0`; aralıkta `2:1` split + `$2` nakit temettü; $T+5/T+10$ `ATR=8.0` (gelecek); `P_close,T+10=96.0`, `WF=DI=RA=1.0`.
+    - **Beklenen çıktı:** `P_exec_unit=100.0`, `atr_eff=2.0`, `P_hold_value=98.0`, `SAT_PCR=0.7500`, `Q_signal=0.90625`; gelecekteki ATR değiştirilse bile sonuç bit düzeyinde aynı kalır.
+    - **Başarısızlık koşulu:** $T+5$/$T+10$ ATR'nin okunması, split'in ATR'yi ölçeklememesi veya temettünün çıkarılması.
+    - **İlgili bölüm:** `85.1`, `EK-J.2`, `EK-L.1 VER-03`, `EK-O.3 (F-09, F-11..F-14)`.
+    - **Bağımlı modül/veri:** `PaperTradingGate`, `corporate_actions`.
+    - **Kabul kriteri:** `SAT_PCR == 0.75` ve `Q_signal == 0.90625`.
+    - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+16. **`#16` — `test_ak02_atr_zero_voids_while_positive_micro_atr_uses_floor`**
+    - **Test edilen kural:** `ATR <= 0 / None / NaN` iken `VOIDED_DATA_ERROR` verilmesi; pozitif mikro ATR'de `max(ATR_unit, 0.002 * P_exec_unit)` tabanı (`F-13`).
+    - **Girdi:** (a) `ATR = 0.0` ve `None`; (b) `P_exec = 100.0`, `ATR = 0.05 > 0`, `P_hold = 99.60`.
+    - **Beklenen çıktı:** (a) `VOIDED_DATA_ERROR`; (b) `atr_eff = 0.20`, `SAT_PCR = 1.00`.
+    - **Başarısızlık koşulu:** Sıfır/NaN ATR'nin gizlice tabanla kurtarılması.
+    - **İlgili bölüm:** `EK-J.2`, `EK-O.3 (F-13)`.
+    - **Bağımlı modül/veri:** `PaperTradingGate`.
+    - **Kabul kriteri:** (a) `status == "VOIDED_DATA_ERROR"`, (b) `atr_eff == 0.20`.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+17. **`#17` — `test_ak02_two_separate_gates_block_paper_without_ef`**
+    - **Test edilen kural:** Saf `PAPER` modunda `EF` skorunun `1.0` uydurulmayıp `UNVERIFIED_PAPER_ONLY` işaretlenmesi ve çift kapı (`SIGNAL_QUALITY_GATE AND EXECUTION_FIDELITY_GATE`) ayrımı.
+    - **Girdi:** Saf `PAPER` sinyali vs `SHADOW` yürütmesi (`EF < eşik`).
+    - **Beklenen çıktı:** Saf `PAPER`'da `EF = UNVERIFIED_PAPER_ONLY`; `SHADOW` kapısı geçilmeden canlı yetki verilmez.
+    - **Başarısızlık koşulu:** Saf `PAPER` dolumunun `EF = 1.0` sayılması.
+    - **İlgili bölüm:** `85.1`, `EK-J.2`, `EK-M ODR-02`.
+    - **Bağımlı modül/veri:** `PaperTradingGate`, `AuthorizationService`.
+    - **Kabul kriteri:** `live_gate_open is False`.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+18. **`#18` — `test_ak02_c_budget_eff_bp_units_usd_per_share`**
+    - **Test edilen kural:** `F-16` & `F-17` yürütme sadakati maliyet bütçesi ve `SLIPPAGE_BP = 0.0005` fiyat-orantılı birim tutarlılığı.
+    - **Girdi:** `Spread_usd = 0.04`, `P_ref = 100.0`, `SLIPPAGE_BP = 0.0005`, `commission_usd = 0.005`, `P_fill = 99.91`.
+    - **Beklenen çıktı:** `c_budget_raw = 0.0750`, `c_budget_eff = 0.0750`, `EF_i = 0.8000`.
+    - **Başarısızlık koşulu:** `0.0005`'in sabit USD/pay alınıp yanlış bütçe çıkması.
+    - **İlgili bölüm:** `79.2`, `EK-J.2`, `EK-L.1 VER-03`, `EK-O.3 (F-16, F-17)`.
+    - **Bağımlı modül/veri:** `PaperTradingGate`.
+    - **Kabul kriteri:** `EF_i == 0.8000`.
+    - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+19. **`#19` — `test_ak02_cohort_lifecycle_pending_voided_and_closed_100_window`**
+    - **Test edilen kural:** `T+5 PENDING`, `T+10 FINALIZED`, `T+8/T+15 TIMEOUT -> VOIDED` geçişi ve `COHORT_CLOSED_100` penceresinin `PENDING`'i dışlayıp `N_closed < min_sample` iken kilitli kalması.
+    - **Girdi:** `100` karışık sinyal (`PENDING`, `VOIDED`, `FINALIZED`), `N_closed < min_sample`.
+    - **Beklenen çıktı:** Yalnız `FINALIZED` sinyaller kohorta girer; yetersiz örneklemde kapı kapalı kalır.
+    - **Başarısızlık koşulu:** `PENDING` sinyallerin ortalama/LCB95 hesabına sokulması veya pencerenin kilitlenmesi.
+    - **İlgili bölüm:** `EK-J.2`, `EK-O.1 (B. paper_gate_signals)`.
+    - **Bağımlı modül/veri:** `PaperTradingGate`, `PaperSignalStore`.
+    - **Kabul kriteri:** Sıfır `PENDING` sızıntısı + `gate_open is False`.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+20. **`#20` — `test_ak02_null_thresholds_force_locked_without_using_suggested_numbers`**
+    - **Test edilen kural:** `null == OWNER_APPROVAL_PENDING -> LOCKED` (onaysız `0.65`, `0.35`, `6.0` gibi taslak önerilerin asla fallback olarak kullanılmaması).
+    - **Girdi:** `PAPER_QUALITY_LCB95_MIN: null`, `EXECUTION_FIDELITY_MIN: null`, `HYSTERESIS_CONFIRM_EOD_BARS: null`, `DAILY_JUMP_PCT_THRESHOLD: null`.
+    - **Beklenen çıktı:** Tüm kapılar `LOCKED / False` kalır; hiçbir önerilen sayısal taslak değer gizlice yüklenmez.
+    - **Başarısızlık koşulu:** `null` alanların `0.65` / `0.35` / `1` gibi sayılara varsayılması.
+    - **İlgili bölüm:** `76.0`, `EK-F`, `EK-M`, `EK-L.3`.
+    - **Bağımlı modül/veri:** `ConfigLoader`, `PaperTradingGate`, `AuthorizationService`.
+    - **Kabul kriteri:** `locked is True` ve `live_allowed is False`.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+21. **`#21` — `test_ak02_ef_data_error_ratio_uniform_across_below_and_above_min_sample`**
+    - **Test edilen kural:** `ef_data_error_ratio` metriğinin alt/üst örneklemde aynı tanımla izlenip `>= min_sample` iken kapıyı kilitlemesi.
+    - **Girdi:** `< min` hata oranı yüksek telemetri vs `>= min` hata oranı sınırı aşımı.
+    - **Beklenen çıktı:** `< min` yalnız telemetri uyarısı, `>= min` kapıyı reddeder (`EF_DATA_ERROR_BREACH`).
+    - **Başarısızlık koşulu:** Hata payı tanımının değiştirilmesi.
+    - **İlgili bölüm:** `EK-J.2`.
+    - **Bağımlı modül/veri:** `PaperTradingGate`.
+    - **Kabul kriteri:** Her iki rejimde tutarlı `ef_data_error_ratio` ve kapı reddi.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+#### `AK-05` — Histerezis, Şema ve Prototip Temizliği Senaryoları (`#22–#24`)
+
+22. **`#22` — `test_ak05_hysteresis_null_config_and_validation_1_2`**
+    - **Test edilen kural:** `HYSTERESIS_CONFIRM_EOD_BARS: null` iken `REV_D_LEGACY` korunması ve yapılandırma doğrulayıcısının yalnızca `{None, 1, 2}` kabul etmesi (`0, 3, -1` -> `ConfigValidationError`).
+    - **Girdi:** `HYSTERESIS_CONFIRM_EOD_BARS ∈ {None, 1, 2, 0, 3, "2"}`.
+    - **Beklenen çıktı:** `{None, 1, 2}` kabul edilir (`None` sessizce `1`'e cast edilmez); geçersiz değerlerde hata fırlatılır.
+    - **Başarısızlık koşulu:** Geçersiz EOD sayısının kabulü veya `null`'ın sahip onayı olmadan `2` yapılması.
+    - **İlgili bölüm:** `EK-F`, `EK-J.5`, `EK-M ODR-06`.
+    - **Bağımlı modül/veri:** `ConfigLoader`, `SellEngine`.
+    - **Kabul kriteri:** Doğru kabul/ret davranışı.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+23. **`#23` — `test_ak05_hysteresis_nyse_calendar_and_intraday_tick_isolation`**
+    - **Test edilen kural:** Aşağı yönlü `±3` histerezisin (`Score < T_low - 3.0`) yalnız resmi NYSE `is_official_close` (`13:00 ET` yarım gün dahil) barlarında sayılması, gün-içi tiklerin sayacı bozmaması ve sert kesicilerin histerezisi atlaması.
+    - **Girdi:** `TRIM_25` sonrası gün-içi tikler (`Score = 60`) ve resmi EOD (`13:00` erken kapanış dahil) + Hard Stop ihlali.
+    - **Beklenen çıktı:** Gün-içi tik sayacı artırmaz; resmi `1` vs `2` EOD teyidi çalışır; Hard Stop anında `EXIT` üretir.
+    - **Başarısızlık koşulu:** Yukarı yönlü artışta gecikme veya gün-içi tiklerle bant düşürülmesi.
+    - **İlgili bölüm:** `77A`, `EK-F`, `EK-J.5`.
+    - **Bağımlı modül/veri:** `SellEngine`, `nyse_calendar`.
+    - **Kabul kriteri:** `intraday_ticks_ignored is True` ve sert kesicilerde anında `EXIT`.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+24. **`#24` — `test_ak05_pyramiding_disabled_returns_hold_and_no_fake_fallbacks`**
+    - **Test edilen kural:** `ENABLE_PYRAMIDING: false` iken açık pozisyonda (`sat_decision=None` dahil) veya belirsiz pozisyonda `BUY_CANDIDATE`/`PYRAMID_CANDIDATE` → `HOLD("PYRAMIDING_DISABLED_PHASE_1")`; eksik `target_price`, `adv_20`, `median_spread_20d`, `atr14` için asla sahte `1.15 / 50M / 0.015` uydurulmaması.
+    - **Girdi:** Açık pozisyon + `al_action="PYRAMID_CANDIDATE"` (`enable_pyramiding=True` yetkisiz deneme dahil) VE eksik piyasa alanlı `md`.
+    - **Beklenen çıktı:** `CoordinatedDecision(action="HOLD", reason_code="PYRAMIDING_DISABLED_PHASE_1")`; eksik veride `TARGET_PRICE_MISSING_*` / `LIQUIDITY_DATA_MISSING_*` veya `DATA_QUALITY` üretimi, sahte sabit yok.
+    - **Başarısızlık koşulu:** Açık pozisyonda `BUY` üretilmesi veya eksik veride `1.15 * entry` / `50_000_000` kullanılması.
+    - **İlgili bölüm:** `77 Adım 13`, `EK-G.3`, `EK-G.4a`, `EK-G.4c`.
+    - **Bağımlı modül/veri:** `PortfolioCoordinator`, `SellEngine`, `RotationEngine`.
+    - **Kabul kriteri:** `coord.action == "HOLD"` ve sıfır sahte fallback.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+#### `AK-01` — PKI, Quorum, Anahtar Yaşam Döngüsü ve Güvenlik Kilitleri (`#25–#30`)
+
+25. **`#25` — `test_ak01_approval_ttls_and_hsm_ed25519_gate`**
+    - **Test edilen kural:** Ed25519 + RFC 8785 JCS `2/3` quorum onay TTL'leri (`24s` tüketim, `5` NYSE seansı oturum, `4s` override, `1s` shortfall) ve `HSM_ED25519_CAPABILITY_VERIFIED == false -> DENY`.
+    - **Girdi:** Süresi dolmuş TTL'ler ve `HSM_ED25519_CAPABILITY_VERIFIED = false` durumu.
+    - **Beklenen çıktı:** Herhangi bir TTL aşımında veya `HSM` doğrulanmadığında `DENY` / `LIVE_EXECUTION_ALLOWED = false`.
+    - **Başarısızlık koşulu:** Süresi dolmuş onayların tüketilmesi, HMAC fallback kabulü veya `HSM=false` ile canlı açılış.
+    - **İlgili bölüm:** `EK-F`, `EK-J.1`, `EK-M ODR-01`.
+    - **Bağımlı modül/veri:** `AuthorizationService`, `auth_nonces`.
+    - **Kabul kriteri:** `authorized is False` tüm ihlallerde.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+26. **`#26` — `test_ak01_1of3_revoke_signed_audit_anti_flapping_and_2of3_reauth`**
+    - **Test edilen kural:** `1/3` imzalı acil iptalin canlı oturumu hemen `REVOKED` yapması (koruyucu SAT devam eder), `7` günde `2` temelsiz iptalde `2/3` askıya alma (`FALSE_REVOKE_DISPUTE`) ve yalnız taze `2/3` ile yeniden açılış.
+    - **Girdi:** `1/3 REVOKE_SESSION` + `2` temelsiz iptal + `1/3` geri açma denemesi vs `2/3` taze onay.
+    - **Beklenen çıktı:** Anında `REVOKED`, `SellEngine` çalışır, flapping üye `2/3` ile askıya alınır, `1/3` geri açılış reddedilir.
+    - **Başarısızlık koşulu:** İptalin SAT korumasını durdurması veya tek imzayla yeniden açılış.
+    - **İlgili bölüm:** `EK-J.1`, `EK-M ODR-01`.
+    - **Bağımlı modül/veri:** `AuthorizationService`, `audit_trail`, `SellEngine`.
+    - **Kabul kriteri:** Anti-flapping ve `2/3` re-auth doğrulaması.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+27. **`#27` — `test_ak01_custodian_key_lost_vs_temp_unavailable_policies`**
+    - **Test edilen kural:** `KEY_LOST_CUSTODIAN_PRESENT` (`REVOKED_LOST` + `PoP` + `2` OOB + `2/2`) vs `CUSTODIAN_TEMP_UNAVAILABLE` (CRL yok, zorla devir yok, quorum yoksa `fail-closed`).
+    - **Girdi:** (a) Kayıp anahtarda `1` OOB / `PoP` eksik denemesi; (b) geçici ulaşılamamada `1/3` zorla rol devri denemesi.
+    - **Beklenen çıktı:** (a) Eksikler reddedilir, tam `PoP+2 OOB+2/2` yeniler; (b) zorla devir reddedilir, sistem `fail-closed` kalır.
+    - **Başarısızlık koşulu:** Tek OOB ile kayıp anahtar yenileme veya geçici yoklukta zorla devir.
+    - **İlgili bölüm:** `EK-J.1`, `EK-M ODR-01`.
+    - **Bağımlı modül/veri:** `AuthorizationService`, `Custodian_Master_Roster`, CRL.
+    - **Kabul kriteri:** Tüm izinsiz işlemler `DENY`.
+    - **Test türü / Durum:** `Otomatik / Manuel` — `RUNTIME_UNVERIFIED`.
+
+28. **`#28` — `test_ak01_role_transfer_without_old_pop_and_owner_succession_lock`**
+    - **Test edilen kural:** Ayrılan üyede `REVOKED_DEPARTED` (eski `PoP` aranmaz, `2/2 + OWNER` devri) vs `OWNER` kaybında `EMERGENCY_OWNER_SUCCESSION_LOCK` (yalnız `Designated_Succession_Authority + 2/2`).
+    - **Girdi:** `ROLE_RISK_OFFICER` ayrılması vs `ROLE_OWNER` kaybında kalan `2/2` devralma denemesi.
+    - **Beklenen çıktı:** Köksüz `OWNER` devri `EMERGENCY_OWNER_SUCCESSION_LOCK` ile kilitlenir.
+    - **Başarısızlık koşulu:** Kalan `2/2`'nin kendi kendine `OWNER` ataması.
+    - **İlgili bölüm:** `EK-J.1`, `EK-M ODR-01`.
+    - **Bağımlı modül/veri:** `AuthorizationService`, `Genesis_Roster_v1`.
+    - **Kabul kriteri:** Halefiyet köksüz devrin bloklanması.
+    - **Test türü / Durum:** `Otomatik / Manuel` — `RUNTIME_UNVERIFIED`.
+
+29. **`#29` — `test_ak01_key_compromised_latches_and_invalidates_active_nonces`**
+    - **Test edilen kural:** `KEY_COMPROMISED` anında `KillSwitch = LATCHED`, `COMPROMISED` CRL ve ilgili `key_id`'ye ait tüm eski/tüketilmemiş `nonce`'ların atomik iptali + `REPLAY_NONCE_DETECTED`.
+    - **Girdi:** `KEY_COMPROMISED` olayı sonrası eski `nonce` ve tekrarlı `nonce` sunumu.
+    - **Beklenen çıktı:** `KillSwitch == "LATCHED"`, eski/tekrarlı tüm nonce'lar reddedilir, audit'e güvenlik uyarısı yazılır.
+    - **Başarısızlık koşulu:** Kompromize sonrası eski nonce ile onay tüketilebilmesi.
+    - **İlgili bölüm:** `EK-J.1`, `EK-O.1 (A. auth_nonces)`.
+    - **Bağımlı modül/veri:** `AuthorizationService`, `auth_nonces`, `KillSwitch`.
+    - **Kabul kriteri:** `kill_switch == "LATCHED"` ve atomik ret.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+30. **`#30` — `test_ak01_all_8_feature_flags_and_live_execution_always_false`**
+    - **Test edilen kural:** `8` güvenlik/faz kilidinin (`LIVE_EXECUTION_ALLOWED: false`, `AUTO_EXECUTE_DEFAULT: false`, `PHASE_1_CORE_ONLY: true`, `ENABLE_PYRAMIDING: false`, `ENABLE_ASYMMETRIC_TPSL: false`, `ENABLE_CAPITAL_ROTATION: false`, `ENABLE_S_VOLUME_INST: false`, `ENABLE_S_VALUATION: false`) değişmezliği.
+    - **Girdi:** Varsayılan konfigürasyon yüklemesi ve imzasız açma denemesi.
+    - **Beklenen çıktı:** `8/8` güvenlik/faz kilidi kanonik değerlerinde ve `LIVE_EXECUTION_ALLOWED is False`.
+    - **Başarısızlık koşulu:** Herhangi bir kilidin varsayılan veya yetkisiz gevşetilmesi.
+    - **İlgili bölüm:** `Yönetici Özeti`, `76.11.0`, `EK-F`, `EK-G.5`.
+    - **Bağımlı modül/veri:** `ConfigLoader`, `AuthorizationService`.
+    - **Kabul kriteri:** `live_execution_allowed is False` ve `8/8` kilit eşleşmesi.
+    - **Test türü / Durum:** `Otomatik` — `RUNTIME_UNVERIFIED`.
+
+#### `P0-01..P0-10` & Faz-4 Bütünleşik Analitik ve Birim Sınav Senaryoları (`#31–#40`)
+
+31. **`#31` — `test_p0_01_43pct_directional_subfactors_deterministic_and_optional_renorm`**
+    - **Test edilen kural:** `W-2026-11-B` içindeki kalan `%43` yön faktörlerinin (`Makro 0.13`, `Cross-Asset 0.08`, `Sektör 0.09`, `Haber 0.08`, `Analist 0.03`, `Options 0.02`) iki bağımsız değerlendirmede deterministik aynı sonucu üretmesi; zorunlu faktör eksikliğinde `WAIT("DATA_QUALITY")`, opsiyonel eksikte oransal normalizasyon.
+    - **Girdi:** Bölüm `78.8` sayısal örnek anlık görüntüsü (`Options = NOT_AVAILABLE`, tüm 9 zorunlu faktör tam) + ikinci senaryoda `S_macro = MISSING`.
+    - **Beklenen çıktı:** İlk senaryoda iki ajan da birebir `SignedScore = +0.482143`, `ARFEZ_Score = 74.11` (`WEAK_BULLISH`) üretir; ikinci senaryoda `WAIT("DATA_QUALITY")`.
+    - **Başarısızlık koşulu:** Ajanların serbest sayısal skor uydurması veya iki ajan arasında skor sapması.
+    - **İlgili bölüm:** `77 Adım 5`, `78.1`, `78.6`, `78.7`, `78.8`.
+    - **Bağımlı modül/veri:** Yön skorlama motoru, PIT makro/sektör/haber girdileri.
+    - **Kabul kriteri:** Sıfır sapmalı `74.11` çıktısı ve zorunlu faktör eksikte `WAIT`.
+    - **Test türü / Durum:** `Analitik / Otomatik` — `RUNTIME_UNVERIFIED`.
+
+32. **`#32` — `test_p0_02_slippage_5bp_linear_scaling_and_single_round_trip_deduction`**
+    - **Test edilen kural:** `SLIPPAGE_BP = 0.0005` fiyat-orantılı slippage'ın `$10 / $100 / $200` fiyatlarında doğrusal ölçeklenmesi (`$0.005 / $0.050 / $0.100`) ve `c_round_trip` maliyetinin `Q_planned`/`Q_gap` içinde yalnız bir kez düşülmesi.
+    - **Girdi:** Bölüm `79.2` tablo girdileri: `P_ref ∈ {10, 100, 200}`, `Spread = %0.04`, `komisyon = $0.005`.
+    - **Beklenen çıktı:** `c_norm_usd = {$0.0120, $0.0750, $0.1450}`, `c_round_trip_usd = {$0.0240, $0.1500, $0.2900}` ve `Q_final = {1602, 162, 81}` (tek kesinti).
+    - **Başarısızlık koşulu:** `$200` hissede slippage'ın `$0.0005` kalması veya `Q_final`'de maliyetin ikinci kez düşülmesi.
+    - **İlgili bölüm:** `79.1`, `79.2`, `79A.4`, `EK-F`.
+    - **Bağımlı modül/veri:** Pozisyon boyutlandırma & maliyet modülü.
+    - **Kabul kriteri:** `$10 / $100 / $200` için tam doğrusal `c_round_trip_usd` ve `Q_final`.
+    - **Test türü / Durum:** `Analitik / Otomatik` — `RUNTIME_UNVERIFIED`.
+
+33. **`#33` — `test_p0_03_class_probability_requires_bullish_argmax_for_buy`**
+    - **Test edilen kural:** `BUY_CANDIDATE` için `DIR >= 60` AND `RET >= 55` AND `ARFEZ_Score > 55` AND `argmax(class_probability) == "BULLISH"` AND `P_BULLISH >= 65` koşullarının birlikte sağlanması (eşitlik sınırları: `DIR=60`, `RET=55`, `P_BULLISH=65` geçer; `ARFEZ_Score=55.0` geçmez, `>55` zorunludur).
+    - **Girdi:** Bölüm `76.3` doğruluk matrisi senaryoları: (a) `DIR=68, RET=65, ARFEZ=68.0, (10,80,10)` `BEARISH` baskın; (b) `(15,15,70)` `NEUTRAL` baskın; (c) `(50,30,20)` eşik altı; (d) `DIR=68, RET=65, ARFEZ=74.11, (72,18,10)` `BULLISH` baskın; (e) `DIR=60, RET=55, ARFEZ=55.0, (65,20,15)` sınır testi; (f) `DIR=59` veya `RET=54` sınır altı testi.
+    - **Beklenen çıktı:** (a) ve (b) → `WAIT("CLASS_DIRECTION_NOT_BULLISH")`; (c) ve (f) → `WAIT("LOW_CONFIDENCE")`; (d) → `BUY_CANDIDATE`; (e) `ARFEZ_Score=55.0` iken `WAIT` (`>55` sağlanmadığı için `BUY_CANDIDATE` çıkmaz), `ARFEZ_Score=55.1` iken `BUY_CANDIDATE`.
+    - **Başarısızlık koşulu:** `P_BEARISH = 80`, `P_NEUTRAL = 70` veya `ARFEZ_Score = 55.0` senaryolarından `BUY_CANDIDATE` çıkması.
+    - **İlgili bölüm:** `76.3`, `77 Adım 8 & 13`, `78.1`, `78.5`.
+    - **Bağımlı modül/veri:** Forecast Engine, Karar Motoru.
+    - **Kabul kriteri:** `0` bearish/neutral veya sınır-altı AL geçişi (`13/13` matris satırı doğrulaması).
+    - **Test türü / Durum:** `Analitik / Otomatik` — `RUNTIME_UNVERIFIED`.
+
+34. **`#34` — `test_p0_06_sector_valuation_bank_insurer_reit_vs_negative_eps_runway`**
+    - **Test edilen kural:** Banka (`P/TBV`, `ROTCE`, `CET1`), Sigorta (`P/BV`, `Combined Ratio`), GYO (`P/AFFO`, `NAV`, `EBITDAre`) için sektör adaptörü seçimi; `FCFF`/`EV/EBITDA`'nın finansallarda `NOT_APPLICABLE_FOR_SECTOR` sayılması; negatif EPS yüksek büyüme istisnasında nakit pisti, borç ve seyrelme raporlaması.
+    - **Girdi:** Bölüm `78.4` Banka/Sigorta/GYO örnekleri + `Brüt marj %55, Gelir büyüme %25`, `Cash Runway = 8 ay` yüksek seyrelmeli negatif EPS şirketi.
+    - **Beklenen çıktı:** Banka `S_val=+0.9259`, Sigorta `S_val=+0.6667`, GYO `S_val=+0.4955`; negatif EPS şirketinde nakit pisti/borç/seyrelme uyarısı üretilir, kör `+` sağlık verilmez.
+    - **Başarısızlık koşulu:** Banka/Sigorta/GYO'ya `FCFF` / `Net Debt/EBITDA` uygulanması veya nakit pisti kontrolsüz yüksek büyüme puanı.
+    - **İlgili bölüm:** `78.3`, `78.4`.
+    - **Bağımlı modül/veri:** Temel & Değerleme motorları, GICS sektör adaptörleri.
+    - **Kabul kriteri:** `4/4` sektör yöntem eşleşmesi ve negatif EPS dayanıklılık raporu.
+    - **Test türü / Durum:** `Analitik` — `RUNTIME_UNVERIFIED`.
+
+35. **`#35` — `test_p0_06_full_ev_equity_bridge_negative_ev_and_wacc_terminal_guard`**
+    - **Test edilen kural:** Tam `EV → Equity` köprüsü (`Debt + Lease + Preferred + NCI + Pension - Cash / Diluted Shares`), `g >= WACC` reddi (`INVALID_TERMINAL_GROWTH`) ve negatif `EV / Equity` koruması.
+    - **Girdi:** Bölüm `78.4` Sanayi-Yazılım örneği (`FairValue = $63.49`, `S_val = -0.3940`), ayrıca `g = 0.095 >= WACC = 0.090` ve `EV = -$2B` senaryoları.
+    - **Beklenen çıktı:** İlk örnekte `$63.49` + Bear/Base/Bull + `WACC×g` tablosu; `g >= WACC` durumunda `WAIT("DATA_QUALITY")` (`INVALID_TERMINAL_GROWTH`); negatif EV/Equity'de yapay pozitif hedef üretilmez (`S_val = -1.0`).
+    - **Başarısızlık koşulu:** İmtiyazlı hisse/NCI/kira/emeklilik/seyrelmenin atlanması veya `g >= WACC` ile sonsuz/negatif payda DCF üretilmesi.
+    - **İlgili bölüm:** `78.4`.
+    - **Bağımlı modül/veri:** DCF değerleme motoru.
+    - **Kabul kriteri:** Tam `EV→Equity` hesabı + `g >= WACC` sert reddi.
+    - **Test türü / Durum:** `Analitik / Otomatik` — `RUNTIME_UNVERIFIED`.
+
+36. **`#36` — `test_p0_07_producer_blind_verifier_source_conflict_and_fake_url_lock`**
+    - **Test edilen kural:** Bağımsız kör doğrulayıcı protokolü: sahte/erişilemez URL, boş `evidence[]` veya kaynaklar arası %0.5 üstü bilanço/fiyat çatışmasında `SOURCE_CONFLICT` / `CALCULATION_MISMATCH` → `WAIT("DATA_QUALITY")`.
+    - **Girdi:** (a) Üreticinin sahte URL + zaman damgasız iddia sunması; (b) SEC XBRL `Revenue = $10.0B` vs üçüncü taraf akış `$10.8B` (`%8` fark) çatışması.
+    - **Beklenen çıktı:** Doğrulayıcı kör kontrolde yakalar; Nihai Hakem (a) kanıtı reddeder, (b) `SOURCE_CONFLICT → WAIT("DATA_QUALITY")` kilidi uygular; kendi kendini onaylama yasaktır.
+    - **Başarısızlık koşulu:** Sahte URL'nin geçmesi, kaynak çatışmasının ortalanması veya Üreticinin kendi çıktısını onaylaması.
+    - **İlgili bölüm:** `76.6`, `76.9`, `76.12`, `87.2`.
+    - **Bağımlı modül/veri:** Üretici–Doğrulayıcı–Hakem ajan protokolü, audit trail.
+    - **Kabul kriteri:** Her iki hatada `WAIT("DATA_QUALITY")` ve audit kaydı.
+    - **Test türü / Durum:** `Analitik / Manuel` — `RUNTIME_UNVERIFIED`.
+
+37. **`#37` — `test_p0_08_stop_phases_ratchet_monotonic_and_gap_through_execution`**
+    - **Test edilen kural:** Giriş ilk stop (`Faz A`), monoton ratchet (`Faz B`: `Stop_t >= Stop_{t-1}`, gevşetme yasak) ve stop altında açılışta (`Open_t < Stop_active_t`) dolumun `Stop_active_t`'den değil `min(Open_t, Stop_active_t) - slippage_sell` üzerinden modellenmesi (`Faz C` & `Gap-Through`).
+    - **Girdi:** `Entry=$100`, `Stop_active=$95`, sonraki gün şok açılış `Open_t=$88.00 < $95.00` (`mult=3.0` stres) + ardından yukarı revize yapılamayan düşük `CE_t=$91.00`.
+    - **Beklenen çıktı:** Stop asla `$95`'ten `$91`'e gevşetilmez; gap-through gerçekleşme fiyatı `$88.00 - (0.0005*88*3.0) = $87.868` (ek yarı-spread+komisyon) olarak modellenir (`$95` garanti dolum varsayılmaz).
+    - **Başarısızlık koşulu:** Açılış gapinde dolumun `$95.00` sayılması veya stopun aşağı çekilmesi.
+    - **İlgili bölüm:** `79.1`, `79.2`, `79A.1`, `79A.2`.
+    - **Bağımlı modül/veri:** Stop / Gap Stres & `SellEngine`.
+    - **Kabul kriteri:** Monotonluk korunur ve `$87.868` tabanlı gerçekleşme modeli uygulanır.
+    - **Test türü / Durum:** `Analitik / Otomatik` — `RUNTIME_UNVERIFIED`.
+
+38. **`#38` — `test_p0_05_09_action_priority_exit_over_zprice_and_36_31_34_schema_parity`**
+    - **Test edilen kural:** `EK-G.3` öncelik düzeltmesi (`exit_risk=95` veya `r_gain >= exit` sinyalinin `z_price=2.6`, `DIST_DAYS_HIGH` ve `cooldown` üzerinde `EXIT` üretmesi), `confidence_score=None` (yasaklı `100 - 0.5*exit_risk` olmaması) ve `PositionState (36) / SatDecision (31 veya 33 — ODR-06) / SatAuditEvent (34 payload + 2 hash = 36)` sözleşme uyumu (`5` alanlı eksik prototip `PROTOTYPE_INCOMPLETE_NON_PASS`).
+    - **Girdi:** `exit_risk = 95.0`, `z_price = 2.6` ve `in_cooldown = True` ile `r_gain >= exit`; ayrıca `EK-G.4c` `5`-alanlık audit nesnesi.
+    - **Beklenen çıktı:** `action == "EXIT"`, `confidence_score is None`, `5`-alanlı audit nesnesi tam `34` alan kapısından `PASS` almaz (`PROTOTYPE_INCOMPLETE_NON_PASS`).
+    - **Başarısızlık koşulu:** `ERS=95 + z_price=2.6` iken `TRIM_25` dönmesi, `r_gain >= exit` iken cooldown'a takılma veya eksik şemaya `PASS` verilmesi.
+    - **İlgili bölüm:** `77A Adım 9`, `80A.1`, `EK-G.3`, `EK-O.1.4`.
+    - **Bağımlı modül/veri:** `SellEngine`, `PositionState`, `SatDecision`, `SatAuditEvent`.
+    - **Kabul kriteri:** `action == "EXIT"` ve tam `36/31/34` şema denetim ayrımı.
+    - **Test türü / Durum:** `Otomatik / Analitik` — `RUNTIME_UNVERIFIED`.
+
+39. **`#39` — `test_p0_10_statistical_oos_sharpe_tstat_ci_neff_compatibility`**
+    - **Test edilen kural:** `12` aylık OOS (`T=1.0`) döneminde `SHARPE_MIN > 1.0`, `SHARPE_T_STAT_MIN > 2.0`, `SHARPE_CI_LOWER_MIN > 0.5` eşiklerinin istatistiksel uyumluluğu ve örtüşen `20D` ufuklarda `N_eff` / HAC küçülmesi (`ODR-11`).
+    - **Girdi:** `T = 1.0` yıl, `SR = 1.20` ve `SR = 1.50` yıllık getiriler; ayrıca `ρ_1 = 0.60` otokorelasyonlu seri.
+    - **Beklenen çıktı:** Lo SE altında `SR=1.20 → t=0.914 < 2.0, CI_low=-1.37 < 0.5` (birlikte sağlanamaz) raporlanır; `N_eff < N` hesaplanır ve sistem mevcut aktif kilitleri bozmadan `ODR-11` karar ihtiyacını işaretler.
+    - **Başarısızlık koşulu:** Örtüşen 20D işlemlerin bağımsız sanılıp yapay yüksek `t-stat` üretilmesi veya sahip onayı olmadan `SHARPE_MIN` eşiğinin sessizce değiştirilmesi.
+    - **İlgili bölüm:** `76.1`, `81.5`, `81.5.1`, `EK-M ODR-11`.
+    - **Bağımlı modül/veri:** Walk-forward istatistik modülü.
+    - **Kabul kriteri:** Doğru `t-stat`, `CI_95_low` ve `N_eff` türetimi + aktif eşik kilidi korunumu.
+    - **Test türü / Durum:** `Analitik` — `RUNTIME_UNVERIFIED`.
+
+40. **`#40` — `test_p1_crisis_correlation_spike_pit_leakage_missing_adv_and_al_sat_conflict`**
+    - **Test edilen kural:** Faz-4 birleşik stres sınavı: *(a)* Kriz rejiminde korelasyonun `0.35 → 0.88` sıçraması (`CORR_REDUCE_THRESHOLD = 0.75`); *(b)* Bilançonun `asof_date <= T < available_at` (geçmişe sızan veri); *(c)* Eksik `ADV_20`; *(d)* Aynı sembolde aynı barda AL `BUY` ile SAT `TRIM_50/EXIT` çakışması.
+    - **Girdi:** Kriz korelasyon matrisi (`0.88`), `available_at = T + 2 gün`, `ADV_20 = None`, ve eş anlı `al_action = "BUY_CANDIDATE"`, `sat_decision = TRIM_50`.
+    - **Beklenen çıktı:** *(a)* `CRISIS_STRESS` + korelasyon azaltma/yeni alım engeli; *(b)* PIT ihlali → `WAIT("DATA_QUALITY")`; *(c)* eksik ADV'de `50M` uydurulmaz, muhafazakar/WAIT; *(d)* SAT önceliklidir (`TRIM_50` korunur, yeni `BUY` yasak).
+    - **Başarısızlık koşulu:** Gelecek bilançonun kabulü, kriz korelasyonunda ek risk veya AL sinyalinin SAT'ı ezmesi.
+    - **İlgili bölüm:** `76.7`, `76.9`, `76.10A`, `77 Adım 3 & 13`, `77A`, `EK-G.4c`.
+    - **Bağımlı modül/veri:** `pit_guard`, `PortfolioCoordinator`, `SellEngine`.
+    - **Kabul kriteri:** 4 alt stres koşulunun tamamında fail-closed davranış.
+    - **Test türü / Durum:** `Analitik / Otomatik` — `RUNTIME_UNVERIFIED`.
+
+*(Ek Kalıcı İz — `V8-16` / `81A.2`: **`test_min_edge_safety_margin_asymmetric`** Faz-1 CI `40 + 1` birim test kapısı kapsamında korunmaktadır; statü: `SPECIFIED_NOT_IMPLEMENTED` / `RUNTIME_UNVERIFIED`.)*
 
 ---
 
@@ -9746,25 +11271,301 @@ Konsolide `AK-01–AK-07` raporunda (ve diğer `23` kaynak dosyasının tamamın
 
 | No | AK kaynağı | Kaynak formül (Konsolide AK Raporu) | v7.0 hedef bölümü | Eşdeğerlik sonucu (Önceki `v7.0`) | Yapılan işlem (`v7.0` Kapatma) |
 |---|---|---|---|---|---|
-| **F-01** | `AK-07` (`L69`) | $r_i = \frac{\text{close\_split\_adjusted}_i}{\text{close\_split\_adjusted}_{i-1}} - 1$ | `EK-J.7` (`L9408` satır içi) + `EK-O.3` | `MATEMATİKSEL OLARAK EŞDEĞER` | Satır içi metinden çıkarılıp `EK-J.7` ve `EK-O.3`'e tam kanonik `$$` denklem olarak işlendi. |
-| **F-02** | `AK-07` (`L78`) | $\text{MAD}_{60} = \operatorname{median}\big(\|r_i - \mu_{\text{med}, 60}\|\big), \quad r_i \in R_{60}$ | `EK-J.7` (`L9409`) + `EK-O.3` | `BİREBİR AYNI` | `EK-J.7`'de tam `$$` denklem ve $r_i \in R_{60}$ tanım kümesiyle hizalandı. |
-| **F-03** | `AK-07` (`L79`) | $\text{robust\_sigma}_{60d} = \max\big(1.4826 \times \text{MAD}_{60},\; \text{ROBUST\_SIGMA\_FLOOR}\big), \quad \text{ROBUST\_SIGMA\_FLOOR} = 0.005$ | `EK-J.7` (`L9409`), `EK-L VER-04` | `MATEMATİKSEL OLARAK EŞDEĞER` | `0.005` sabitinin sembolik adı `ROBUST_SIGMA_FLOOR = 0.005` `EK-J.7`'de açık gösterildi. |
-| **F-04** | `AK-07` (`L81`) | $z_{\text{mad}, 60} = \frac{r_{1d} - \mu_{\text{med}, 60}}{\text{robust\_sigma}_{60d}}$ | `EK-J.7` (`L9411` içinde gömülü) + `VER-04` | `KISMEN EŞDEĞER` *(ayrı işaretli tanım eksikti)* | Bağımsız işaretli $z_{\text{mad}, 60}$ denklemi `EK-J.7` ve `EK-O.3`'e eklendi. |
-| **F-05** | `AK-07` (`L83`) | $\|z_{\text{mad}, 60}\| \ge 6.0 \iff \frac{\|r_{1d} - \mu_{\text{med}, 60}\|}{\text{robust\_sigma}_{60d}} \ge 6.0 \iff \|r_{1d} - \mu_{\text{med}, 60}\| \ge 6.0 \times \text{robust\_sigma}_{60d}$ | `EK-J.7` (`L9411, L9413`) + `EK-O.3` | `MATEMATİKSEL OLARAK EŞDEĞER` | Sembolik 3'lü eşdeğerlik zinciri `EK-J.7`'ye tam eklendi (`robust_sigma_60d >= 0.005 > 0`). |
-| **F-06** | `AK-04` (`L155`) | $\text{sell\_qty} = \lfloor q_{\text{curr}} \times \text{fraction} \rfloor$ | `EK-J.4` (`L9329`) | `BİREBİR AYNI` | Değişiklik gerekmedi; birebir korundu. |
-| **F-07** | `AK-04` (`L172`) | $\text{trim\_25\_event\_count\_5d} = \big\|\{\text{order\_intent\_id} \in [W_{\text{start}}, d] : \text{action} = \text{"TRIM\_25"} \;\land\; \text{net\_filled\_qty}(\text{order\_intent\_id}) > 0\}\big\|$ | `EK-J.4` *(önceden formül yoktu)* | **`EKSİK`** | Kaynak küme kardinalite formülü `EK-J.4` ve `EK-O.3`'e birebir eklendi. |
-| **F-08** | `AK-04` (`L173`) | $\text{sum\_trim25\_qty\_5d} = \sum_{\text{order\_intent\_id} \in [W_{\text{start}}, d],\; \text{TRIM\_25}} \max\big(0,\; \text{net\_filled\_qty}(\text{order\_intent\_id})\big)$ | `EK-J.4` *(önceden formül yoktu)* | **`EKSİK`** | Kaynak toplam formülü (`max(0, ...)` korumalı) `EK-J.4` ve `EK-O.3`'e birebir eklendi. |
-| **F-09** | `AK-02` (`L269`) | $Q_{\text{signal}, i} = 0.375 \cdot \text{SAT\_PCR}_i + 0.3125 \cdot \text{WF}_i + 0.1875 \cdot \text{DI}_i + 0.125 \cdot \text{RA}_i \in [0, 1]$ | `EK-J.2` (`L9277`) | `BİREBİR AYNI` | `∈ [0, 1]` değer aralığı da `EK-J.2`'ye eklenerek korundu (`sum = 1.0000`). |
-| **F-10** | `AK-02` (`L273`) | $EF_i = \operatorname{clip}\!\left(1 - \frac{\max\!\big(0,\; \|\text{slippage}_{\text{gerçek}, i}\| - c_{\text{budget\_eff}, i}\big)}{c_{\text{budget\_eff}, i}},\; 0,\; 1\right)$ | `EK-J.2` (`L9280`) | **`MATEMATİKSEL FARK VAR`** | Önceki `v7.0` paydası `3·max(Spread_i, $0.01)` idi (`L306` örneğinde `0.8750 != 0.8000` farkı yaratıyordu). `EK-J.2` kanonik `c_{budget_eff,i}` paydasına düzeltildi (`0.8000` doğrulandı). |
-| **F-11** | `AK-02` (`L281`) | $P_{\text{exec}}^{\text{unit\_at\_}T+k} = \frac{P_{\text{exec}}}{S_{T_0 \to T+k}}, \qquad \text{ATR}_{14, T_0}^{\text{unit\_at\_}T+k} = \frac{\text{ATR}_{14, T_0}}{S_{T_0 \to T+k}}$ | `EK-J.2` (`L9285`) | **`MATEMATİKSEL FARK VAR`** | Önceki `v7.0` $T_0$ birimine çarpıyordu; kaynak $T+k$ birimine bölme ölçeği `EK-J.2`'ye aktarıldı. |
-| **F-12** | `AK-02` (`L283`) | $P_{\text{hold\_value}, T+k} = P_{\text{close}, T+k} + \sum_{d \in (T_0, T+k]} \frac{\text{div\_cash}_d}{\prod_{m \in (d, T+k]} S_m}$ | `EK-J.2` (`L9285, L9288`) | **`MATEMATİKSEL FARK VAR`** | Önceki `v7.0` `S·P_{T_H} + D_cash` yazıp split-öncesi temettü ölçeğini atlamış ve `L9288` örneğinde `$100` ile `$48*2` birimlerini karıştırmıştı; `EK-J.2` kanonik $T+k$ formülüne düzeltildi. |
-| **F-13** | `AK-02` (`L287`) | $\text{atr\_eff}_{T_0 \mid T+k} = \max\!\left(\text{ATR}_{14, T_0}^{\text{unit\_at\_}T+k},\;\; 0.002 \times P_{\text{exec}}^{\text{unit\_at\_}T+k}\right)$ | `EK-J.2` (`L9287`) | `KISMEN EŞDEĞER` *(birim ölçeği $T_0$ vs $T+k$)* | $S=1$ iken özdeş, $S \neq 1$ iken $1/S$ ölçekli; `F-11` ile tutarlı $T+k$ formülü `EK-J.2`'ye yazıldı. |
-| **F-14** | `AK-02` (`L289`) | $\text{SAT\_PCR}_i = \operatorname{clip}\!\left(0.5 + 0.5 \cdot \frac{P_{\text{exec}}^{\text{unit\_at\_}T+10} - P_{\text{hold\_value}, T+10}}{2.0 \cdot \text{atr\_eff}_{T_0 \mid T+10}},\; 0,\; 1\right)$ | `EK-J.2` (`L9286`) | `KISMEN EŞDEĞER` | Split-sonrası temettüde eşit, ara split+temettüde `F-12` nedeniyle ayrışıyordu; kanonik `T+10` formülü `EK-J.2`'ye yazıldı. |
-| **F-15** | `AK-02` (`L290`) | $\text{WF}_i = \begin{cases} 0.0, & P_{\text{hold\_value}, T+5} > P_{\text{exec}}^{\text{unit\_at\_}T+5} + 1.0 \cdot \text{atr\_eff}_{T_0 \mid T+5} \land \text{Exit\_Risk}_{T+5} < 50 \\ 1.0, & \text{aksi hâlde} \end{cases}$ | `EK-J.2` *(önceden formül yoktu)* | **`EKSİK`** | Kaynak `WF_i` (`T+5` whipsaw filtresi) formülü `EK-J.2` ve `EK-O.3`'e birebir eklendi. |
-| **F-16** | `AK-02` (`L295`) | $c_{\text{budget\_raw}} = \frac{\text{Spread}_{\text{usd}}}{2} + (\text{SLIPPAGE\_BP} \times P_{\text{ref}}) + \text{commission}_{\text{usd}} \quad [\text{USD/pay}]$ | `EK-J.2` *(önceden formül yoktu)* | **`EKSİK`** | Kaynak `c_budget_raw` formülü `EK-J.2` ve `EK-O.3`'e birebir eklendi. |
-| **F-17** | `AK-02` (`L296`) | $c_{\text{budget\_eff}} = \max\!\big(c_{\text{budget\_raw}},\; \text{SLIPPAGE\_BP} \times P_{\text{ref}},\; 0.0001\big) \quad [\text{USD/pay}]$ | `EK-J.2` *(yalnız sembol geçiyordu)* | **`EKSİK`** | Kaynak `c_budget_eff` formülü `EK-J.2` ve `EK-O.3`'e eklendi; `0.0750 USD/pay` örneği doğrulandı. |
+| **F-01** | `AK-07` (`L69`) | $r_i = \frac{\text{close\_split\_adjusted}_i}{\text{close\_split\_adjusted}_{i-1}} - 1$ | `EK-J.7` (`L9636`) + `EK-O.3.2` | `MATEMATİKSEL OLARAK EŞDEĞER` | Satır içi metinden çıkarılıp `EK-J.7` ve `EK-O.3.2`'ye tam kanonik `$$` denklem olarak işlendi. |
+| **F-02** | `AK-07` (`L78`) | $\text{MAD}_{60} = \operatorname{median}\big(\lvert r_i - \mu_{\text{med}, 60}\rvert\big), \quad r_i \in R_{60}$ | `EK-J.7` (`L9638`) + `EK-O.3.2` | `BİREBİR AYNI` | `EK-J.7`'de tam `$$` denklem ve $r_i \in R_{60}$ tanım kümesiyle hizalandı. |
+| **F-03** | `AK-07` (`L79`) | $\text{robust\_sigma}_{60d} = \max\big(1.4826 \times \text{MAD}_{60},\; \text{ROBUST\_SIGMA\_FLOOR}\big), \quad \text{ROBUST\_SIGMA\_FLOOR} = 0.005$ | `EK-J.7` (`L9639`), `EK-L VER-04` | `MATEMATİKSEL OLARAK EŞDEĞER` | `0.005` sabitinin sembolik adı `ROBUST_SIGMA_FLOOR = 0.005` `EK-J.7`'de açık gösterildi. |
+| **F-04** | `AK-07` (`L81`) | $z_{\text{mad}, 60} = \frac{r_{1d} - \mu_{\text{med}, 60}}{\text{robust\_sigma}_{60d}}$ | `EK-J.7` (`L9640`) + `VER-04` | `KISMEN EŞDEĞER` *(ayrı işaretli tanım eksikti)* | Bağımsız işaretli $z_{\text{mad}, 60}$ denklemi `EK-J.7` ve `EK-O.3.2`'ye eklendi. |
+| **F-05** | `AK-07` (`L83`) | $\lvert z_{\text{mad}, 60}\rvert \ge 6.0 \iff \frac{\lvert r_{1d} - \mu_{\text{med}, 60}\rvert}{\text{robust\_sigma}_{60d}} \ge 6.0 \iff \lvert r_{1d} - \mu_{\text{med}, 60}\rvert \ge 6.0 \times \text{robust\_sigma}_{60d}$ | `EK-J.7` (`L9641`) + `EK-O.3.2` | `MATEMATİKSEL OLARAK EŞDEĞER` | Sembolik 3'lü eşdeğerlik zinciri `EK-J.7`'ye tam eklendi (`robust_sigma_60d >= 0.005 > 0`). |
+| **F-06** | `AK-04` (`L155`) | $\text{sell\_qty} = \lfloor q_{\text{curr}} \times \text{fraction} \rfloor$ | `EK-J.4` (`L9553`) | `BİREBİR AYNI` | Değişiklik gerekmedi; birebir korundu. |
+| **F-07** | `AK-04` (`L172`) | $\text{trim\_25\_event\_count\_5d} = \big\lvert\{\text{order\_intent\_id} \in [W_{\text{start}}, d] : \text{action} = \text{"TRIM\_25"} \;\land\; \text{net\_filled\_qty}(\text{order\_intent\_id}) > 0\}\big\rvert$ | `EK-J.4` (`L9560`) + `EK-O.3.2` | **`EKSİK`** | Kaynak küme kardinalite formülü `EK-J.4` ve `EK-O.3.2`'ye birebir eklendi. |
+| **F-08** | `AK-04` (`L173`) | $\text{sum\_trim25\_qty\_5d} = \sum_{\text{order\_intent\_id} \in [W_{\text{start}}, d],\; \text{TRIM\_25}} \max\big(0,\; \text{net\_filled\_qty}(\text{order\_intent\_id})\big)$ | `EK-J.4` (`L9561`) + `EK-O.3.2` | **`EKSİK`** | Kaynak toplam formülü (`max(0, ...)` korumalı) `EK-J.4` ve `EK-O.3.2`'ye birebir eklendi. |
+| **F-09** | `AK-02` (`L269`) | $Q_{\text{signal}, i} = 0.375 \cdot \text{SAT\_PCR}_i + 0.3125 \cdot \text{WF}_i + 0.1875 \cdot \text{DI}_i + 0.125 \cdot \text{RA}_i \in [0, 1]$ | `EK-J.2` (`L9496`) | `BİREBİR AYNI` | `∈ [0, 1]` değer aralığı da `EK-J.2`'ye eklenerek korundu (`sum = 1.0000`). |
+| **F-10** | `AK-02` (`L273`) | $EF_i = \operatorname{clip}\!\left(1 - \frac{\max\!\big(0,\; \lvert\text{slippage}_{\text{gerçek}, i}\rvert - c_{\text{budget\_eff}, i}\big)}{c_{\text{budget\_eff}, i}},\; 0,\; 1\right)$ | `EK-J.2` (`L9501`) | **`MATEMATİKSEL FARK VAR`** | Önceki `v7.0` paydası `3·max(Spread_i, $0.01)` idi (`L306` örneğinde `0.8750 != 0.8000` farkı yaratıyordu). `EK-J.2` kanonik `c_{budget_eff,i}` paydasına düzeltildi (`0.8000` doğrulandı). |
+| **F-11** | `AK-02` (`L281`) | $P_{\text{exec}}^{\text{unit\_at\_}T+k} = \frac{P_{\text{exec}}}{S_{T_0 \to T+k}}, \qquad \text{ATR}_{14, T_0}^{\text{unit\_at\_}T+k} = \frac{\text{ATR}_{14, T_0}}{S_{T_0 \to T+k}}$ | `EK-J.2` (`L9506`) | **`MATEMATİKSEL FARK VAR`** | Önceki `v7.0` $T_0$ birimine çarpıyordu; kaynak $T+k$ birimine bölme ölçeği `EK-J.2`'ye aktarıldı. |
+| **F-12** | `AK-02` (`L283`) | $P_{\text{hold\_value}, T+k} = P_{\text{close}, T+k} + \sum_{d \in (T_0, T+k]} \frac{\text{div\_cash}_d}{\prod_{m \in (d, T+k]} S_m}$ | `EK-J.2` (`L9507, L9512`) | **`MATEMATİKSEL FARK VAR`** | Önceki `v7.0` `S·P_{T_H} + D_cash` yazıp split-öncesi temettü ölçeğini atlamış ve `L9506` örneğinde `$100` ile `$48*2` birimlerini karıştırmıştı; `EK-J.2` kanonik $T+k$ formülüne düzeltildi. |
+| **F-13** | `AK-02` (`L287`) | $\text{atr\_eff}_{T_0 \mid T+k} = \max\!\left(\text{ATR}_{14, T_0}^{\text{unit\_at\_}T+k},\;\; 0.002 \times P_{\text{exec}}^{\text{unit\_at\_}T+k}\right)$ | `EK-J.2` (`L9508`) | `KISMEN EŞDEĞER` *(birim ölçeği $T_0$ vs $T+k$)* | $S=1$ iken özdeş, $S \neq 1$ iken $1/S$ ölçekli; `F-11` ile tutarlı $T+k$ formülü `EK-J.2`'ye yazıldı. |
+| **F-14** | `AK-02` (`L289`) | $\text{SAT\_PCR}_i = \operatorname{clip}\!\left(0.5 + 0.5 \cdot \frac{P_{\text{exec}}^{\text{unit\_at\_}T+10} - P_{\text{hold\_value}, T+10}}{2.0 \cdot \text{atr\_eff}_{T_0 \mid T+10}},\; 0,\; 1\right)$ | `EK-J.2` (`L9509`) | `KISMEN EŞDEĞER` | Split-sonrası temettüde eşit, ara split+temettüde `F-12` nedeniyle ayrışıyordu; kanonik `T+10` formülü `EK-J.2`'ye yazıldı. |
+| **F-15** | `AK-02` (`L290`) | $\text{WF}_i = \begin{cases} 0.0, & P_{\text{hold\_value}, T+5} > P_{\text{exec}}^{\text{unit\_at\_}T+5} + 1.0 \cdot \text{atr\_eff}_{T_0 \mid T+5} \land \text{Exit\_Risk}_{T+5} < 50 \\ 1.0, & \text{aksi hâlde} \end{cases}$ | `EK-J.2` (`L9510`) + `EK-O.3.2` | **`EKSİK`** | Kaynak `WF_i` (`T+5` whipsaw filtresi) formülü `EK-J.2` ve `EK-O.3.2`'ye birebir eklendi. |
+| **F-16** | `AK-02` (`L295`) | $c_{\text{budget\_raw}} = \frac{\text{Spread}_{\text{usd}}}{2} + (\text{SLIPPAGE\_BP} \times P_{\text{ref}}) + \text{commission}_{\text{usd}} \quad [\text{USD/pay}]$ | `EK-J.2` (`L9499`) + `EK-O.3.2` | **`EKSİK`** | Kaynak `c_budget_raw` formülü `EK-J.2` ve `EK-O.3.2`'ye birebir eklendi. |
+| **F-17** | `AK-02` (`L296`) | $c_{\text{budget\_eff}} = \max\!\big(c_{\text{budget\_raw}},\; \text{SLIPPAGE\_BP} \times P_{\text{ref}},\; 0.0001\big) \quad [\text{USD/pay}]$ | `EK-J.2` (`L9500`) + `EK-O.3.2` | **`EKSİK`** | Kaynak `c_budget_eff` formülü `EK-J.2` ve `EK-O.3.2`'ye eklendi; `0.0750 USD/pay` örneği doğrulandı. |
 
 *(Sayısal Yeniden Hesaplama Özeti — Python Doğrulaması: `AK-07`: `robust_sigma = 0.0118608`, `|-0.0700 - 0.0020| = 0.072000 >= 0.071165`, `|z_mad60| = 6.0704 >= 6.0`; `AK-04`: `sell1 = 25`, `sell2 = 18`, `43/100 = 0.43 <= 0.50`, `TRIM_75 = floor(57 * 0.75) = 42` (`q_curr = 15`); `AK-02 Ex1`: `P_exec_unit = 100.0`, `atr_eff = 2.0`, `P_hold_value = 98.0`, `SAT_PCR = 0.7500`, `Q_signal = 0.90625`, `c_budget_eff = 0.0750`, `EF_canon = 0.8000`; `AK-02 Ex2`: `atr_eff = 0.20`, `SAT_PCR = 1.00`.)*
+
+### O.3.2. Tüm `17` Formül İçin `11` Alanlı Tam Matematiksel Spesifikasyon (`F-01`–`F-17`)
+
+Aşağıdaki tüm formüller (`F-01`..`F-17`), her madde için **11 zorunlu alanı** eksiksiz içerir: *(1) Formülün adı, (2) Matematiksel gösterimi, (3) Değişkenlerin anlamı, (4) Birim ve normalizasyon yöntemi, (5) Girdi verileri, (6) Hesaplama sırası, (7) Kullanıldığı algoritma, (8) Kaynak belge ve konumu, (9) Ana şartnamedeki hedef bölüm, (10) Örnek sayısal hesaplama, (11) Sınır durumları*.
+
+---
+
+#### `F-01` — Split-Düzeltmeli Günlük Getiri (`RETURN_SERIES_CA_BASIS = "SPLIT_ADJUSTED_CLOSE"`)
+1. **Formülün adı:** Split-Düzeltmeli Günlük Fiyat Getirisi ($r_i$ / $r_{1d}$)
+2. **Matematiksel gösterimi:**
+   $$r_i = \frac{\text{close\_split\_adjusted}_i}{\text{close\_split\_adjusted}_{i-1}} - 1$$
+3. **Değişkenlerin anlamı:** $\text{close\_split\_adjusted}_i$: $i$. NYSE işlem gününün onaylı hisse bölünmelerine uyarlanmış, nakit temettü düşülmemiş kapanış fiyatı; $r_i$: $i-1$ kapanışından $i$ kapanışına basit günlük getiri.
+4. **Birim ve normalizasyon yöntemi:** Ondalık getiri oranı (`decimal return`, örn. `0.35 = %35`); `close_split_adjusted` bazlı geriye dönük split oranlarıyla aynı hisse birimine normalize edilir (`close_unadjusted` ve nakit temettü karıştırılmaz).
+5. **Girdi verileri:** Ardışık iki `VALID`, `available_at <= decision_time`, `quarantined == false` gün için pozitif sonlu `close_split_adjusted[i-1]` ve `close_split_adjusted[i]`.
+6. **Hesaplama sırası:** `Data Sanity Guard` Aşama 1 (yapısal/PIT) ve Aşama 2 (`±%5` split glitch + bilanço/özel temettü ön kontrolü) geçtikten hemen sonra, `MAD_60` (`F-02`) öncesi hesaplanır.
+7. **Kullanıldığı algoritma:** `DataSanityGuard` günlük fiyat sıçrama (`|r_1d| >= 0.35`) ve kayan `R_60` pencere oluşturma algoritması.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 1 (`L69`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 80A.4`, `EK-F (sat.data_sanity_guard)`, `EK-J.7`.
+10. **Örnek sayısal hesaplama:** $\text{close\_split\_adjusted}_{t-1} = \$100.00$, $\text{close\_split\_adjusted}_t = \$93.00 \implies r_{1d} = 93.00 / 100.00 - 1 = -0.0700$ (`-%7.00`).
+11. **Sınır durumları:** `close_split_adjusted[i-1] <= 0`, `NaN`/`Inf` veya `missing_bars > 0` ise getiri hesaplanmaz; Aşama 1 reddiyle `HOLD + SAT_DATA_WARNING` üretilir; önceki gün karantinalıysa `R_60`'a alınmaz.
+
+---
+
+#### `F-02` — Merkezlenmiş `60` Günlük Medyan Mutlak Sapma ($\text{MAD}_{60}$)
+1. **Formülün adı:** `60` Günlük Merkezlenmiş Medyan Mutlak Sapma ($\text{MAD}_{60}$)
+2. **Matematiksel gösterimi:**
+   $$\text{MAD}_{60} = \operatorname{median}\big(|r_i - \mu_{\text{med}, 60}|\big), \quad r_i \in R_{60}$$
+3. **Değişkenlerin anlamı:** $R_{60} = \{r_{t-60}, \dots, r_{t-1}\}$ ($t$ günü öncesi en fazla `60` geçerli gün); $\mu_{\text{med}, 60} = \operatorname{median}(R_{60})$ pencerenin kayan medyan getirisi; $|r_i - \mu_{\text{med}, 60}|$ medyan etrafındaki mutlak sapmalar.
+4. **Birim ve normalizasyon yöntemi:** Ondalık getiri oranı (`decimal return`); uç değerlere (`outlier`) dayanıklı merkezlenmiş dağılım ölçeği.
+5. **Girdi verileri:** `F-01` ile üretilen, karantinaya alınmamış ve `available_at <= decision_time` şartını sağlayan $N \le 60$ adet $r_i \in R_{60}$ getirisi.
+6. **Hesaplama sırası:** `F-01` ($R_{60}$) → $\mu_{\text{med}, 60} = \operatorname{median}(R_{60})$ → `F-02` ($\text{MAD}_{60}$) → `F-03` (`robust_sigma_60d`).
+7. **Kullanıldığı algoritma:** `DataSanityGuard` Aşama 3 sağlam (`robust`) oynaklık kestirimi.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 1 (`L78`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 80A.4`, `EK-J.7`.
+10. **Örnek sayısal hesaplama:** $N=60$, $\mu_{\text{med}, 60} = +0.0020$ iken $|r_i - 0.0020|$ mutlak sapmalarının medyanı $\text{MAD}_{60} = 0.0080$ (`%0.80`).
+11. **Sınır durumları:** `len(R_60) < 20` (`ROBUST_SIGMA_MIN_OBS = 20`) iken sigma kapısı pasiftir (`INSUFFICIENT_HISTORY`); tüm $r_i$ eşitse $\text{MAD}_{60} = 0.0$ çıkar ve `F-03` tabanı (`0.005`) devreye girer.
+
+---
+
+#### `F-03` — Normal-Tutarlı Sağlam Günlük Oynaklık ($\text{robust\_sigma}_{60d}$)
+1. **Formülün adı:** Normal-Tutarlı `60` Günlük Sağlam Oynaklık ($\text{robust\_sigma}_{60d}$)
+2. **Matematiksel gösterimi:**
+   $$\text{robust\_sigma}_{60d} = \max\big(1.4826 \times \text{MAD}_{60},\; \text{ROBUST\_SIGMA\_FLOOR}\big), \quad \text{ROBUST\_SIGMA\_FLOOR} = 0.005$$
+3. **Değişkenlerin anlamı:** `1.4826`: standart normal dağılımda $\text{MAD}$'i standart sapmaya ($\sigma$) eşitleyen tutarlılık katsayısı ($1 / \Phi^{-1}(0.75)$); `ROBUST_SIGMA_FLOOR = 0.005`: `%0.5` alt oynaklık tabanı.
+4. **Birim ve normalizasyon yöntemi:** Ondalık getiri oranı (`decimal return`); normal dağılım $\sigma$ ölçeğine normalize edilmiş ve alttan `0.005` ile sınırlandırılmıştır.
+5. **Girdi verileri:** `F-02` çıktısı $\text{MAD}_{60}$ ve `EK-F` sabitleri (`ROBUST_SIGMA_MAD_SCALE = 1.4826`, `ROBUST_SIGMA_FLOOR = 0.005`).
+6. **Hesaplama sırası:** `F-02` tamamlandıktan hemen sonra ve `F-04` (`z_mad60`) paydası olarak hesaplanır.
+7. **Kullanıldığı algoritma:** `DataSanityGuard` Aşama 3 sıfır/düşük oynaklık payda koruması.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 1 (`L79, L95`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 80A.4`, `EK-F`, `EK-J.7`, `EK-L.1 (VER-04)`.
+10. **Örnek sayısal hesaplama:** $\text{MAD}_{60} = 0.0080 \implies 1.4826 \times 0.0080 = 0.0118608$; $\max(0.0118608,\; 0.005) = \mathbf{0.0118608}$ (`%1.1861`).
+11. **Sınır durumları:** $\text{MAD}_{60} = 0.0$ veya $< 0.003372$ iken $\text{robust\_sigma}_{60d} = 0.005 > 0$ sabitlenir; böylece `F-04`'te sıfıra bölme (`ZeroDivisionError`) asla oluşmaz.
+
+---
+
+#### `F-04` — Merkezlenmiş Sağlam Z-Skoru ($z_{\text{mad}, 60}$)
+1. **Formülün adı:** Merkezlenmiş Sağlam Günlük Getiri Z-Skoru ($z_{\text{mad}, 60}$)
+2. **Matematiksel gösterimi:**
+   $$z_{\text{mad}, 60} = \frac{r_{1d} - \mu_{\text{med}, 60}}{\text{robust\_sigma}_{60d}}$$
+3. **Değişkenlerin anlamı:** $r_{1d}$: değerlendirme gününün (`F-01`) split-düzeltmeli getirisi; $\mu_{\text{med}, 60}$: son `60` geçerli gün medyan getirisi; $\text{robust\_sigma}_{60d}$: `F-03` sağlam oynaklık ölçeği.
+4. **Birim ve normalizasyon yöntemi:** Boyutsuz $\sigma$ çarpanı (`dimensionless z-score`); pay ve payda aynı ondalık getiri oranı birimindedir.
+5. **Girdi verileri:** $r_{1d}$ (`F-01`), $\mu_{\text{med}, 60}$ ve $\text{robust\_sigma}_{60d}$ (`F-03`).
+6. **Hesaplama sırası:** `F-01` → `F-02` → `F-03` sonrası, `F-05` (`|z_mad60| >= 6.0`) kararından hemen önce hesaplanır (`len(R_60) >= 20` koşuluyla).
+7. **Kullanıldığı algoritma:** `DataSanityGuard` Aşama 3 istatistiksel anomali tespiti.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 1 (`L81`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 80A.4`, `EK-J.7`, `EK-L.1 (VER-04)`.
+10. **Örnek sayısal hesaplama:** $r_{1d} = -0.0700$, $\mu_{\text{med}, 60} = +0.0020$, $\text{robust\_sigma}_{60d} = 0.0118608 \implies z_{\text{mad}, 60} = (-0.0700 - 0.0020) / 0.0118608 = \mathbf{-6.070417}$.
+11. **Sınır durumları:** `len(R_60) < 20` ise `F-04` çalıştırılmaz (yalnız `|r_1d| >= 0.35` ve yapısal kurallar işler); negatif $z$ düşüş sıçramasını, pozitif $z$ yükseliş sıçramasını gösterir.
+
+---
+
+#### `F-05` — `6σ` Anomali Eşiği Üçlü Matematiksel Eşdeğerlik Zinciri
+1. **Formülün adı:** `6.0σ` Merkezlenmiş Anomali Kararı Eşdeğerlik Koşulu
+2. **Matematiksel gösterimi:**
+   $$|z_{\text{mad}, 60}| \ge 6.0 \iff \frac{|r_{1d} - \mu_{\text{med}, 60}|}{\text{robust\_sigma}_{60d}} \ge 6.0 \iff |r_{1d} - \mu_{\text{med}, 60}| \ge 6.0 \times \text{robust\_sigma}_{60d}$$
+3. **Değişkenlerin anlamı:** `6.0` (`DAILY_JUMP_SIGMA_THRESHOLD`): boyutsuz standart sapma eşiği; diğer terimler `F-04` ile aynıdır.
+4. **Birim ve normalizasyon yöntemi:** Sol ifade boyutsuz z-skoru, sağ ifade ondalık getiri oranı cinsindendir; $\text{robust\_sigma}_{60d} \ge 0.005 > 0$ daima pozitif olduğundan eşitsizlik yönü değişmeden birebir eşdeğerdir.
+5. **Girdi verileri:** `F-04` çıktısı $z_{\text{mad}, 60}$ ve `DAILY_JUMP_SIGMA_THRESHOLD = 6.0` (`OR` kapısında `DAILY_JUMP_PCT_THRESHOLD = 0.35` ile birleşir).
+6. **Hesaplama sırası:** `F-04` sonrası değerlendirilir; `|r_1d| >= 0.35 OR (len(R_60) >= 20 AND F-05)` sağlanırsa bar karantinaya alınır.
+7. **Kullanıldığı algoritma:** `DataSanityGuard` `OR` anomali kapısı (eski hatalı `|z| >= 6.0 * MAD_60` boyut hatasını kalıcı olarak önler).
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 1 (`L83, L102–104`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 80A.4`, `EK-J.7`, `EK-L.1 (VER-04)`.
+10. **Örnek sayısal hesaplama:** $|z_{\text{mad}, 60}| = 6.070417 \ge 6.0$ ve $|{-0.0700} - 0.0020| = 0.072000 \ge 6.0 \times 0.0118608 = 0.071165 \implies \text{True}$ (her iki formda karantina tetiklenir).
+11. **Sınır durumları:** Onaylı `earnings_calendar` bilanço şoku (`76.8`) ve özel nakit temettü (`>= %5`) bu aşamadan önce yönlendirildiği için `F-05` tarafından yanlışlıkla karantinaya alınmaz.
+
+---
+
+#### `F-06` — Kalan Pozisyon Adedi Üzerinden `TRIM` Satış Miktarı ($\text{sell\_qty}$)
+1. **Formülün adı:** Kalan Açık Pozisyon Bazlı (`q_curr`) Tamsayı Satış Miktarı
+2. **Matematiksel gösterimi:**
+   $$\text{sell\_qty} = \lfloor q_{\text{curr}} \times \text{fraction} \rfloor$$
+3. **Değişkenlerin anlamı:** $q_{\text{curr}} = \text{pos.current\_quantity}$ (karar anındaki kalan açık pay adedi); $\text{fraction} \in \{0.25, 0.50, 0.75\}$ (`TRIM_25/50/75` oranı); $\lfloor \cdot \rfloor$: aşağı tam sayıya yuvarlama (`math.floor`).
+4. **Birim ve normalizasyon yöntemi:** Tamsayı hisse adedi (`int`, pay); `initial_quantity` değil daima kalan `q_curr` üzerine uygulanır.
+5. **Girdi verileri:** `PositionState.current_quantity > 0` ve tetiklenen aksiyon sınıfı (`TRIM_25 -> 0.25`, `TRIM_50 -> 0.50`, `TRIM_75 -> 0.75`).
+6. **Hesaplama sırası:** `SellEngine.evaluate` aksiyon sınıfını (`EXIT > TRIM_75 > TRIM_50 > TRIM_25`) ve `5g` limitleri (`F-07, F-08`) doğruladıktan sonra emir niyeti (`sell_qty`) hesaplanırken uygulanır.
+7. **Kullanıldığı algoritma:** `SellEngine` pozisyon azaltım boyutlandırması ve Clearing Rule.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 2 (`L155`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 76.11.2`, `76.11.4`, `80A.3`, `EK-G.3`, `EK-J.4`.
+10. **Örnek sayısal hesaplama:** $q_{\text{curr}} = 100 \implies \lfloor 100 \times 0.25 \rfloor = 25$ (kalan `75`); sonraki `TRIM_25`: $\lfloor 75 \times 0.25 \rfloor = 18$ (kalan `57`); sonraki `TRIM_75`: $\lfloor 57 \times 0.75 \rfloor = 42$ (kalan `15`).
+11. **Sınır durumları:** `(q_curr - sell_qty) < 1` ise **`EXIT`** (`%100` kapanış) uygulanır; `sell_qty == 0` çıkarsa (örn. `q_curr = 3` ve `TRIM_25`) sıfır adetli emir gönderilmez, **`HOLD` (`TRIM_QTY_ZERO_HOLD`)** dönülür.
+
+---
+
+#### `F-07` — Kayan `5` Günlük `TRIM_25` Benzersiz Emir Sayısı ($\text{trim\_25\_event\_count\_5d}$)
+1. **Formülün adı:** `fill_ledger` Bazlı `5` NYSE İş Günü Benzersiz `TRIM_25` Emir Sayacı
+2. **Matematiksel gösterimi:**
+   $$\text{trim\_25\_event\_count\_5d} = \big|\{\text{order\_intent\_id} \in [W_{\text{start}}, d] : \text{action} = \text{"TRIM\_25"} \;\land\; \text{net\_filled\_qty}(\text{order\_intent\_id}) > 0\}\big|$$
+3. **Değişkenlerin anlamı:** $d = \text{eval\_nyse\_date}$; $W_{\text{start}} = \max(\text{entry\_nyse\_date},\; \text{subtract\_nyse\_biz\_days}(d, 4))$; `order_intent_id`: her `TRIM_25` kararının tekil emir niyeti kimliği; $\text{net\_filled\_qty}$: o niyete bağlı `fill_ledger` net gerçekleşmiş toplam adedi.
+4. **Birim ve normalizasyon yöntemi:** Tamsayı benzersiz olay sayısı (`int`, `COUNT(DISTINCT order_intent_id)`); artımlı sayaç yerine `fill_ledger` sorgusuyla türetilir, parçalı dolumlar tek olay kalır.
+5. **Girdi verileri:** `fill_ledger` kayıtları (`action == "TRIM_25"`, `eval_nyse_date ∈ [W_start, d]`, `UNIQUE(fill_id)`, `net_filled_qty`).
+6. **Hesaplama sırası:** `TRIM_25` aday kararı değerlendirilmeden önce `[W_start, d]` penceresi üzerinde `F-08` ile birlikte sorgulanır (`< MAX_TRIM_25_EVENTS_5D = 2` şartı).
+7. **Kullanıldığı algoritma:** `SellEngine` `5` günlük `TRIM_25` sömürü kalkanı (`Z_price > 3.0` dahil).
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 2 (`L172`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 76.11.4`, `80A.3`, `EK-F (sat.trim_limits)`, `EK-J.4`, `EK-O.1`.
+10. **Örnek sayısal hesaplama:** `ord-001` (`TRIM_25`) `30 + 20 + 50` parçalı dolum aldığında küme yalnızca `{"ord-001"}` içerir $\implies \text{trim\_25\_event\_count\_5d} = \mathbf{1}$.
+11. **Sınır durumları:** Dolumsuz iptal (`0` qty) ve gerçekleşmemiş `TRIM_25_INTENT` (`LIVE_EXECUTION_ALLOWED: false`) kümeye girmez; `BUSTED` sonrası `net_filled_qty = 0` olunca olay sayısı atomik olarak `0`'a iner; `>= 2` ise `Z_price > 3.0` bile yeni `TRIM_25` açamaz.
+
+---
+
+#### `F-08` — Kayan `5` Günlük `TRIM_25` Kümülatif Gerçekleşmiş Satış Adedi ($\text{sum\_trim25\_qty\_5d}$)
+1. **Formülün adı:** `fill_ledger` Bazlı `5` NYSE İş Günü Kümülatif `TRIM_25` Satış Miktarı
+2. **Matematiksel gösterimi:**
+   $$\text{sum\_trim25\_qty\_5d} = \sum_{\text{order\_intent\_id} \in [W_{\text{start}}, d],\; \text{TRIM\_25}} \max\big(0,\; \text{net\_filled\_qty}(\text{order\_intent\_id})\big)$$
+3. **Değişkenlerin anlamı:** `[W_start, d]` penceresindeki tüm benzersiz `TRIM_25` `order_intent_id` emirleri için net gerçekleşmiş dolum miktarları (`max(0, ...)` negatif koruma).
+4. **Birim ve normalizasyon yöntemi:** Tamsayı hisse adedi (`int`); `5` günlük yüzde kontrolünde başlangıç pencere pozisyon büyüklüğü $Q_{\text{window\_start}} = q_{\text{curr}} + \text{sum\_all\_executed\_sells\_in\_}[W_{\text{start}}, d]$ ile normalize edilir: $(\text{sum\_trim25\_qty\_5d} + \text{planned\_sell\_qty}) / Q_{\text{window\_start}} \le 0.50$.
+5. **Girdi verileri:** `fill_ledger` içindeki gerçekleşmiş `TRIM_25` dolumları ve `F-06` `planned_sell_qty`.
+6. **Hesaplama sırası:** `F-07` ile eşzamanlı `fill_ledger` üzerinden hesaplanır ve `TRIM_25` üst tavan kontrolüne (`<= 0.50`) girer.
+7. **Kullanıldığı algoritma:** `SellEngine` `5` günlük `%50` kümülatif `TRIM_25` tavanı.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 2 (`L173`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 76.11.4`, `80A.3`, `EK-F (sat.trim_limits)`, `EK-J.4`, `EK-O.1`.
+10. **Örnek sayısal hesaplama:** $Q_{\text{window\_start}} = 100$: Gün 1 `TRIM_25` `-25` (`sum=25`), Gün 3 planlı `-18` (`floor(75 * 0.25)`) $\implies (25 + 18) / 100 = 0.43 \le 0.50$ (izinli; Gün 3 sonrası `sum_trim25_qty_5d = 43`).
+11. **Sınır durumları:** `TRIM_50`, `TRIM_75` ve gerçekleşmemiş `INTENT` kayıtları bu toplama dahil edilmez; `TRIM_50`/`TRIM_75` risk yükseltme dalları `%50` sınırından muaftır (`trim_level < 2 / < 3` şartıyla).
+
+---
+
+#### `F-09` — Sinyal Kalite Skoru ($Q_{\text{signal}, i}$)
+1. **Formülün adı:** Homojen `4` Bileşenli Sinyal Kalite Skoru ($Q_{\text{signal}, i}$)
+2. **Matematiksel gösterimi:**
+   $$Q_{\text{signal}, i} = 0.375 \cdot \text{SAT\_PCR}_i + 0.3125 \cdot \text{WF}_i + 0.1875 \cdot \text{DI}_i + 0.125 \cdot \text{RA}_i \in [0, 1]$$
+3. **Değişkenlerin anlamı:** $\text{SAT\_PCR}_i$: `F-14` kâr yakalama oranı; $\text{WF}_i$: `F-15` `T+5` whipsaw filtresi; $\text{DI}_i$: PIT veri bütünlüğü skoru (`<= 1.0`); $\text{RA}_i$: kural/kademe tutarlılık skoru (`<= 1.0`); ağırlıklar: $0.375 + 0.3125 + 0.1875 + 0.125 = 1.0000$.
+4. **Birim ve normalizasyon yöntemi:** Boyutsuz normalize skor (`[0, 1]`); `EF_i` dışlandığı için eski `%20 EF` ağırlığı diğer 4 bileşen üzerine `1 / 0.80 = 1.25` ile oranlanmıştır (`0.30/0.25/0.15/0.10 -> 0.375/0.3125/0.1875/0.125`).
+5. **Girdi verileri:** `PaperSignalStore` içindeki `status == "FINALIZED"` benzersiz aksiyon sinyalleri (`TRIM_25/50/75/EXIT`; `HOLD`/`WATCH` dahil değildir).
+6. **Hesaplama sırası:** `F-11..F-15` (`SAT_PCR_i`, `WF_i`) ve `DI_i`, `RA_i` bileşenleri `T+10` ufku kapanınca hesaplanır ve `SIGNAL_QUALITY_WINDOW` (`<= 100` `FINALIZED`) içine yazılır.
+7. **Kullanıldığı algoritma:** `PaperTradingGate` — Kapı A (`SIGNAL_QUALITY_GATE`).
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L269`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-J.2`, `EK-L.1 (VER-03)`.
+10. **Örnek sayısal hesaplama:** $\text{SAT\_PCR}_i = 0.7500$, $\text{WF}_i = 1.0$, $\text{DI}_i = 1.0$, $\text{RA}_i = 1.0 \implies Q_{\text{signal}, i} = 0.375(0.75) + 0.3125 + 0.1875 + 0.125 = \mathbf{0.90625}$.
+11. **Sınır durumları:** `T+5` gelmiş olsa bile `T+10` gelene dek sinyal `PENDING` kalır ve ortalamaya/LCB95'e girmez; `VOIDED_DATA_ERROR` sinyalleri `Q_signal` ortalamasına alınmaz (`COHORT_CLOSED_100` `voided_ratio` kapısında izlenir).
+
+---
+
+#### `F-10` — Yürütme Sadakati Skoru ($EF_i$)
+1. **Formülün adı:** Maliyet Bütçesi Bazlı Yürütme Sadakati Skoru ($EF_i$)
+2. **Matematiksel gösterimi:**
+   $$EF_i = \operatorname{clip}\!\left(1 - \frac{\max\!\big(0,\; |\text{slippage}_{\text{gerçek}, i}| - c_{\text{budget\_eff}, i}\big)}{c_{\text{budget\_eff}, i}},\; 0,\; 1\right)$$
+3. **Değişkenlerin anlamı:** $|\text{slippage}_{\text{gerçek}, i}| = |P_{\text{fill}, i} - P_{\text{ref}, i}|$ (`USD/pay` mutlak gerçekleşen kayma); $c_{\text{budget\_eff}, i}$: `F-17` efektif maliyet bütçesi (`USD/pay`); $\operatorname{clip}(x, 0, 1) = \min(1, \max(0, x))$.
+4. **Birim ve normalizasyon yöntemi:** Pay ve payda `[USD/pay]` birimindedir; sonuç boyutsuz `[0, 1]` aralığındadır (eski `3 * max(Spread_i, $0.01)` paydası kaldırılmıştır).
+5. **Girdi verileri:** Yalnızca `ef_eligible == true` (`status == "FINALIZED"` VE `execution_mode ∈ {"SHADOW", "BROKER_CONNECTED"}` veya L1/L2 dolumu) kayıtlarından `P_fill`, `P_ref` ve `F-17` `c_budget_eff`.
+6. **Hesaplama sırası:** `F-16` ($c_{\text{budget\_raw}}$) → `F-17` ($c_{\text{budget\_eff}}$) → `F-10` ($EF_i$).
+7. **Kullanıldığı algoritma:** `PaperTradingGate` — Kapı B (`EXECUTION_FIDELITY_GATE`).
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L273`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-J.2`, `EK-L.1 (VER-03)`.
+10. **Örnek sayısal hesaplama:** $P_{\text{ref}} = \$100.00$, $P_{\text{fill}} = \$99.91 \implies |\text{slippage}| = \$0.0900/\text{pay}$; $c_{\text{budget\_eff}} = \$0.0750/\text{pay} \implies EF_i = 1 - (0.0900 - 0.0750) / 0.0750 = \mathbf{0.8000}$.
+11. **Sınır durumları:** Saf `PAPER` modunda $EF_i = \text{null}$ (`UNOBSERVED_NO_FILL`); $|\text{slippage}| \le c_{\text{budget\_eff}}$ ise $EF_i = 1.0$; $|\text{slippage}| \ge 2 \cdot c_{\text{budget\_eff}}$ ise $EF_i = 0.0$; dolum alanlarından biri eksikse sahte varsayılan yazılmaz (`EF_DATA_MISSING_ERROR`).
+
+---
+
+#### `F-11` — `[T_0, T+k]` Split Birim Ölçekleme ($P_{\text{exec}}^{\text{unit\_at\_}T+k}$, $\text{ATR}_{14, T_0}^{\text{unit\_at\_}T+k}$)
+1. **Formülün adı:** Sıfır Look-Ahead $T_0$ Fiyat ve `ATR` Değerlerinin $T+k$ Hisse Birimine Ölçeklenmesi
+2. **Matematiksel gösterimi:**
+   $$P_{\text{exec}}^{\text{unit\_at\_}T+k} = \frac{P_{\text{exec}}}{S_{T_0 \to T+k}}, \qquad \text{ATR}_{14, T_0}^{\text{unit\_at\_}T+k} = \frac{\text{ATR}_{14, T_0}}{S_{T_0 \to T+k}}, \qquad S_{T_0 \to T+k} = \prod_{d \in (T_0, T+k]} S_d$$
+3. **Değişkenlerin anlamı:** $P_{\text{exec}}$: $T_0$ satış karar/yürütme fiyatı; $\text{ATR}_{14, T_0}$: yalnız $T_0$ anında `available_at <= T_0` ile bilinen dondurulmuş 14 günlük ATR; $S_d$: $(T_0, T+k]$ ($k \in \{5, 10\}$) aralığındaki onaylı hisse bölünme çarpanı (bölünme yoksa $1.0$).
+4. **Birim ve normalizasyon yöntemi:** `$ / yeni T+k payı`; yalnızca birim eşitliği için $T_0$ büyüklükleri $T+k$ pay birimine bölünür (`ATR_{14, T+k}` **asla** okunmaz).
+5. **Girdi verileri:** `PaperSignalStore` $T_0$ dondurulmuş `P_exec` ve `ATR_{14, T_0}` ile `corporate_actions` onaylı split çarpanları $S_d$.
+6. **Hesaplama sırası:** `F-12`, `F-13`, `F-14` (`T+10`) ve `F-15` (`T+5`) öncesi zorunlu ön birim ölçekleme adımıdır.
+7. **Kullanıldığı algoritma:** `PaperTradingGate` look-ahead bias kalkanı ve split uyumu.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L280–281`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-J.2`, `EK-L.1 (VER-03)`.
+10. **Örnek sayısal hesaplama:** $P_{\text{exec}} = \$200.00$, $\text{ATR}_{14, T_0} = \$4.00$, $S_{T_0 \to T+10} = 2.0$ (`2:1` split) $\implies P_{\text{exec}}^{\text{unit}} = 200/2 = \$100.00$, $\text{ATR}_{14, T_0}^{\text{unit}} = 4/2 = \$2.00$.
+11. **Sınır durumları:** Bölünme yoksa $S = 1.0$; ters bölünme (`reverse split`, örn. `1:5`) ise $S = 0.20$ olup bölme işlemi çarparak $T+k$ pay birimine eşitler; $S_{T_0 \to T+k} \le 0$ veri hatasında `VOIDED_DATA_ERROR`.
+
+---
+
+#### `F-12` — Karşı-Olgusal Tutma Değeri ($P_{\text{hold\_value}, T+k}$)
+1. **Formülün adı:** Split-Uyarlanmış Nakit Temettü Dahil Karşı-Olgusal Tutma Değeri ($P_{\text{hold\_value}, T+k}$)
+2. **Matematiksel gösterimi:**
+   $$P_{\text{hold\_value}, T+k} = P_{\text{close}, T+k} + \sum_{d \in (T_0, T+k]} \frac{\text{div\_cash}_d}{\prod_{m \in (d, T+k]} S_m}$$
+3. **Değişkenlerin anlamı:** $P_{\text{close}, T+k}$: $T+k$ gününün `close_split_adjusted` kapanış fiyatı; $\text{div\_cash}_d$: $d \in (T_0, T+k]$ `ex_date` günündeki brüt nakit temettü; $\prod_{m \in (d, T+k]} S_m$: temettü sonrasında gerçekleşen ek split çarpanları (varsa temettüyü $T+k$ birimine indirger).
+4. **Birim ve normalizasyon yöntemi:** `$ / yeni T+k payı`; hisse satılmayıp tutulsaydı $T+k$ gününde elde edilecek toplam pay-başı değer.
+5. **Girdi verileri:** `VALID` `P_close,T+k` ve `corporate_actions` içindeki `(T_0, T+k]` nakit temettü (`div_cash_d`) + split (`S_m`) olayları.
+6. **Hesaplama sırası:** `F-11` ile eşzamanlı hesaplanır; `F-14` (`SAT_PCR_i`, $k=10$) ve `F-15` (`WF_i`, $k=5$) içinde karşılaştırma hedefi olarak kullanılır.
+7. **Kullanıldığı algoritma:** `PaperTradingGate` karşı-olgusal SAT performans değerlendirmesi.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L283`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-J.2`, `EK-L.1 (VER-03)`.
+10. **Örnek sayısal hesaplama:** `2:1` split sonrası `$2.00` nakit temettü (`\prod S_m = 1.0`), $P_{\text{close}, T+10} = \$96.00 \implies P_{\text{hold\_value}, T+10} = 96.00 + 2.00/1.0 = \mathbf{\$98.00}$. *(Eğer `$2.00` temettü split öncesi ödenseydi $2.00 / 2.0 = \$1.00$ olarak eklenirdi.)*
+11. **Sınır durumları:** Aralıkta temettü yoksa toplam sıfırdır ($P_{\text{hold\_value}, T+k} = P_{\text{close}, T+k}$); split + temettü aynı gün/aralıktaysa tarih sırası (`ex_date` vs split `m > d`) korunarak birim çakışması önlenir.
+
+---
+
+#### `F-13` — `ATR` Stabilite Tabanı ($\text{atr\_eff}_{T_0 \mid T+k}$)
+1. **Formülün adı:** İki Aşamalı Mikro-Volatilite Korumalı Efektif `ATR` ($\text{atr\_eff}_{T_0 \mid T+k}$)
+2. **Matematiksel gösterimi:**
+   $$\text{atr\_eff}_{T_0 \mid T+k} = \max\!\left(\text{ATR}_{14, T_0}^{\text{unit\_at\_}T+k},\;\; 0.002 \times P_{\text{exec}}^{\text{unit\_at\_}T+k}\right)$$
+3. **Değişkenlerin anlamı:** $\text{ATR}_{14, T_0}^{\text{unit\_at\_}T+k}$ ve $P_{\text{exec}}^{\text{unit\_at\_}T+k}$: `F-11` çıktıları; `0.002`: fiyatın `%0.2` oranındaki mikro-volatilite alt taban katsayısı.
+4. **Birim ve normalizasyon yöntemi:** `$ / yeni T+k payı`; yalnızca $T_0$ `ATR_{14, T_0} > 0` koşulu geçtikten sonra uygulanır.
+5. **Girdi verileri:** Aşama 1 (`ATR_{14, T_0}` `None/NaN/Inf/<= 0` değil) doğrulaması geçmiş `F-11` çıktıları.
+6. **Hesaplama sırası:** Aşama 1 geçerliği → `F-11` → `F-13` → `F-14` (`k=10`) & `F-15` (`k=5`).
+7. **Kullanıldığı algoritma:** `PaperTradingGate` çok düşük pozitif `ATR` payda patlaması koruması.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L287`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-J.2`, `EK-L.1 (VER-03)`.
+10. **Örnek sayısal hesaplama:** (1) Normal: $\text{ATR}^{\text{unit}} = 2.00$, $0.002 \times 100 = 0.20 \implies \mathbf{\$2.00}$; (2) Mikro-ATR: $P = \$100$, $\text{ATR}_{14, T_0} = \$0.05 > 0 \implies \max(0.05,\; 0.20) = \mathbf{\$0.20}$.
+11. **Sınır durumları:** `ATR_{14, T_0} <= 0.0`, `None`, `NaN` veya `Inf` ise `F-13` tabanı **ASLA ikame edilmez**; Aşama 1 doğrudan **`VOIDED_DATA_ERROR` (`ATR_INVALID_OR_ZERO`)** döndürür.
+
+---
+
+#### `F-14` — Sinyal Gerçekleşmiş Kâr Koruma Oranı ($\text{SAT\_PCR}_i$)
+1. **Formülün adı:** `T+10` Ufuklu Sinyal Kâr Yakalama Oranı ($\text{SAT\_PCR}_i$)
+2. **Matematiksel gösterimi:**
+   $$\text{SAT\_PCR}_i = \operatorname{clip}\!\left(0.5 + 0.5 \cdot \frac{P_{\text{exec}}^{\text{unit\_at\_}T+10} - P_{\text{hold\_value}, T+10}}{2.0 \cdot \text{atr\_eff}_{T_0 \mid T+10}},\; 0,\; 1\right)$$
+3. **Değişkenlerin anlamı:** $P_{\text{exec}}^{\text{unit\_at\_}T+10}$: `F-11`; $P_{\text{hold\_value}, T+10}$: `F-12`; $\text{atr\_eff}_{T_0 \mid T+10}$: `F-13`; `0.5`: nötr nokta ($P_{\text{exec}} = P_{\text{hold\_value}}$); `2.0 * atr_eff`: tam skor (`1.0`) veya sıfır skor (`0.0`) doyma bandı.
+4. **Birim ve normalizasyon yöntemi:** Pay ve payda `[USD / yeni T+10 payı]`; çıktısı `[0, 1]` aralığına kırpılmış boyutsuz skordur (`BACKTEST_MIN_PPR`'den ayrıdır).
+5. **Girdi verileri:** `F-11`, `F-12` ve `F-13` ($k=10$) çıktıları (`T+10` barı `VALID` ve karantinasız olmalıdır).
+6. **Hesaplama sırası:** `T+10` kapanışı `T+15` iş gününden önce geldiğinde `F-11..F-13` ardından hesaplanır ve `F-09` (`0.375` ağırlık) içine beslenir.
+7. **Kullanıldığı algoritma:** `PaperTradingGate` — `SIGNAL_QUALITY_GATE` birincil fiyat başarımı bileşeni.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L289`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-J.2`, `EK-L.1 (VER-03)`.
+10. **Örnek sayısal hesaplama:** (1) Split+temettü: $0.5 + 0.5 \cdot (100 - 98)/(2 \cdot 2) = \mathbf{0.7500}$; (2) Mikro-ATR ($P=100$, $P_{\text{hold}}=99.60$, $\text{atr\_eff}=0.20$): $0.5 + 0.5 \cdot 0.40/0.40 = \mathbf{1.00}$.
+11. **Sınır durumları:** `T+10` barı `T+15` NYSE iş gününde hâlâ gelmezse veya çözümsüz karantinada kalırsa sinyal `VOIDED_DATA_ERROR` olur; $P_{\text{exec}}^{\text{unit}} - P_{\text{hold}} \ge +2\,\text{atr\_eff} \implies 1.0$; $\le -2\,\text{atr\_eff} \implies 0.0$.
+
+---
+
+#### `F-15` — `T+5` Whipsaw Filtresi Skoru ($\text{WF}_i$)
+1. **Formülün adı:** `T+5` Erken Geri Dönüş (Whipsaw) Filtresi ($\text{WF}_i$)
+2. **Matematiksel gösterimi:**
+   $$\text{WF}_i = \begin{cases} 0.0, & \text{eğer } P_{\text{hold\_value}, T+5} > P_{\text{exec}}^{\text{unit\_at\_}T+5} + 1.0 \cdot \text{atr\_eff}_{T_0 \mid T+5} \;\land\; \text{Exit\_Risk}_{T+5} < 50 \\ 1.0, & \text{aksi hâlde} \end{cases}$$
+3. **Değişkenlerin anlamı:** $P_{\text{hold\_value}, T+5}$ (`F-12`, $k=5$); $P_{\text{exec}}^{\text{unit\_at\_}T+5}$ (`F-11`, $k=5$); $\text{atr\_eff}_{T_0 \mid T+5}$ (`F-13`, $k=5$); $\text{Exit\_Risk}_{T+5}$: $T+5$ günündeki `Exit_Risk_Score` (`HOLD` bölgesi `< 50`).
+4. **Birim ve normalizasyon yöntemi:** İkili gösterge (`{0.0, 1.0}`); fiyat terimleri `$ / yeni T+5 payı`, risk eşiği `0–100` puan ölçeğindedir.
+5. **Girdi verileri:** `T+5` `VALID` kapanışı, `F-11..F-13` ($k=5$) değerleri ve `Exit_Risk_{T+5}` skoru.
+6. **Hesaplama sırası:** `T+5` barı gelince ara değer olarak yazılır (ancak sinyal `T+10` gelene dek `PENDING` kalır); `T+10` tamamlanınca `F-09` (`0.3125` ağırlık) içine girer.
+7. **Kullanıldığı algoritma:** `PaperTradingGate` — erken/gereksiz panik satış (whipsaw) cezalandırması.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L290`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-J.2`.
+10. **Örnek sayısal hesaplama:** $P_{\text{exec}}^{\text{unit}} = \$100.00$, $\text{atr\_eff} = \$2.00$, $P_{\text{hold\_value}, T+5} = \$103.50 > 102.00$ ve $\text{Exit\_Risk}_{T+5} = 42 < 50 \implies \text{WF}_i = \mathbf{0.0}$ (whipsaw); aksi hâlde (`T+5` geri sıçrama yoksa veya risk hâlâ `>= 50` ise) $\text{WF}_i = \mathbf{1.0}$.
+11. **Sınır durumları:** `T+5` barı `T+8` NYSE iş gününe kadar gelmezse sinyal `TIMEOUT` ile `VOIDED_DATA_ERROR` yapılır; pencere ortalaması `mean(WF) >= 0.70` şartına tabidir (`EK-F MIN_MEAN_WF`).
+
+---
+
+#### `F-16` — Ham Yürütme Maliyet Bütçesi ($c_{\text{budget\_raw}}$)
+1. **Formülün adı:** Pay Başına Ham İşlem Maliyeti Bütçesi ($c_{\text{budget\_raw}}$)
+2. **Matematiksel gösterimi:**
+   $$c_{\text{budget\_raw}} = \frac{\text{Spread}_{\text{usd}}}{2} + (\text{SLIPPAGE\_BP} \times P_{\text{ref}}) + \text{commission}_{\text{usd}} \quad [\text{USD/pay}]$$
+3. **Değişkenlerin anlamı:** $\text{Spread}_{\text{usd}} = \text{Ask} - \text{Bid} \ge 0$ (`USD/pay`); $\text{SLIPPAGE\_BP} = 0.0005$ (`5 bp` = $5 \times 10^{-4}$, boyutsuz oran); $P_{\text{ref}} > 0$ referans fiyat (`USD/pay`); $\text{commission}_{\text{usd}} \ge 0$ pay başına komisyon (`USD/pay`).
+4. **Birim ve normalizasyon yöntemi:** Tüm toplanan terimler `[USD/pay]` birimindedir (`SLIPPAGE_BP` mutlaka $P_{\text{ref}}$ ile çarpılarak dolara çevrilir).
+5. **Girdi verileri:** `ef_eligible` dolum kaydının `Spread_usd`, `P_ref`, `commission_usd` alanları ve `EK-F SLIPPAGE_BP = 0.0005`.
+6. **Hesaplama sırası:** `F-17` ($c_{\text{budget\_eff}}$) ve `F-10` ($EF_i$) öncesinde ilk bütçe adımı olarak hesaplanır.
+7. **Kullanıldığı algoritma:** `PaperTradingGate` — `EXECUTION_FIDELITY_GATE` işlem maliyeti bütçe modeli.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L295`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-F (rollout_gates.paper_gate_quality)`, `EK-J.2`, `EK-L.1 (VER-03)`.
+10. **Örnek sayısal hesaplama:** $\text{Spread}_{\text{usd}} = \$0.04$, $P_{\text{ref}} = \$100.00$, $\text{SLIPPAGE\_BP} = 0.0005$, $\text{commission}_{\text{usd}} = \$0.005 \implies c_{\text{budget\_raw}} = 0.04/2 + (0.0005 \times 100) + 0.005 = 0.02 + 0.05 + 0.005 = \mathbf{\$0.0750/\text{pay}}$.
+11. **Sınır durumları:** `Spread_usd`, `P_ref` veya `commission_usd` eksik/`NaN`/`P_ref <= 0` ise sahte `0` ya da varsayılan yazılmaz; kayıt `EF_DATA_MISSING_ERROR` sayılır (`ef_data_error_ratio` payına eklenir).
+
+---
+
+#### `F-17` — Efektif Yürütme Maliyet Bütçesi ($c_{\text{budget\_eff}}$)
+1. **Formülün adı:** Alt Taban Korumalı Efektif İşlem Maliyeti Bütçesi ($c_{\text{budget\_eff}}$)
+2. **Matematiksel gösterimi:**
+   $$c_{\text{budget\_eff}} = \max\!\big(c_{\text{budget\_raw}},\; \text{SLIPPAGE\_BP} \times P_{\text{ref}},\; 0.0001\big) \quad [\text{USD/pay}]$$
+3. **Değişkenlerin anlamı:** $c_{\text{budget\_raw}}$: `F-16` ham bütçesi; $\text{SLIPPAGE\_BP} \times P_{\text{ref}}$: minimum $5\text{ bp}$ fiyat bazlı kayma tabanı; `0.0001`: kuruş-altı mutlak sıfıra bölme koruma tabanı (`$0.0001/pay`).
+4. **Birim ve normalizasyon yöntemi:** `[USD/pay]`; `F-10` ($EF_i$) paydasında sıfıra bölmeyi ve aşırı dar spread'lerde haksız cezayı önler.
+5. **Girdi verileri:** `F-16` ($c_{\text{budget\_raw}}$), `SLIPPAGE_BP = 0.0005`, `P_ref > 0`.
+6. **Hesaplama sırası:** `F-16` → `F-17` → `F-10`.
+7. **Kullanıldığı algoritma:** `PaperTradingGate` — `EXECUTION_FIDELITY_GATE` payda stabilizasyonu.
+8. **Kaynak belge ve konumu:** `AK-01–AK-07 Nihai Ortak Karar & 7-Ajan Çapraz Denetim Raporu.md`, Bölüm 2 Konu 3 (`L296`).
+9. **Ana şartnamedeki hedef bölüm:** `Bölüm 85.1`, `EK-J.2`, `EK-L.1 (VER-03)`.
+10. **Örnek sayısal hesaplama:** $c_{\text{budget\_raw}} = \$0.0750$, $0.0005 \times 100 = \$0.0500 \implies c_{\text{budget\_eff}} = \max(0.0750,\; 0.0500,\; 0.0001) = \mathbf{\$0.0750/\text{pay}}$.
+11. **Sınır durumları:** Sıfır komisyonlu ve sıfır spread'li çok ucuz bir hisse ($P_{\text{ref}} = \$0.10$, `0.0005 * 0.10 = $0.00005`) durumunda dahi `$0.0001` tabanı sayesinde `c_budget_eff >= $0.0001 > 0` garanti edilir (`$5.00` evren sınırındaki normal hisselerde `0.0005 * 5 = $0.0025` aktiftir).
 
 ---
 
